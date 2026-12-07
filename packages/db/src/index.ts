@@ -15,6 +15,13 @@ export {
 } from "./schema/opportunities";
 export { EVENT_CATEGORIES, EVENT_VISIBILITIES } from "./schema/events";
 export { CLUB_CATEGORIES, CLUB_MEMBER_ROLES, type ClubMentor } from "./schema/clubs";
+export {
+  PRODUCT_CATEGORIES,
+  PRODUCT_STAGES,
+  type ProductCategory,
+  type ProductStage,
+  type ProductStatus,
+} from "./schema/products";
 export { newId } from "./id";
 export { JOBS_SCHEMA, JOB_QUEUES, JOB_RETRY_POLICY } from "./job-config";
 export {

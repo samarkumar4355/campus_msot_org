@@ -1,10 +1,11 @@
 # Project Handoff: Campus MSOT (Interview Practice in progress)
 
 **Date:** 2026-12-07 (Asia/Kolkata)
-**Verdict:** **Phases 1–24 PASS; Phase 25 remains BLOCKED; Interview Practice initial slice is in progress.** The previous Phase 25 audit evidence is historical and does not include this slice. No commit, push, image publication, staging/production deployment, or non-local DB operation has been performed.
+**Verdict:** **Phases 1–24 PASS; Phase 25 remains BLOCKED; Interview Practice initial slice is in progress.** The previous Phase 25 audit evidence is historical and does not include this slice. No image publication, staging/production deployment, or non-local DB operation has been performed.
 
-Branch `main`, HEAD `7443518` (`origin/main`). Interview Practice changes have been reapplied and
-reconciled; recovery stashes remain retained.
+Branch `feature/interview-practice-preview` includes `origin/main` at `573fdc6`; PR #3 remains open.
+The Products routes/schema are retained, and Interview Practice is migration `0044_big_prism.sql`
+after `0043_products`. Recovery stashes remain retained.
 
 ## Post-merge change: campus manager roles (2026-12-07, branch `campus-roles`)
 
@@ -68,7 +69,8 @@ Planned follow-ups: built in "campus manager roles" above (fees/phone privacy dr
 `main` was fast-forwarded from `85cadb8` to `7443518`, including the campus-manager/no-approval
 updates and the Supabase + Vercel, no-Docker setup. Local Interview Practice previews were reapplied.
 The upstream `0042_campus_manager_roles` migration is retained; the practice migration was regenerated
-as `0043_sloppy_hulk.sql`. The pre-pull work is also retained in `stash@{0}` as a recovery copy.
+as `0044_big_prism.sql` after Products migration `0043_products`. The pre-pull work is also retained
+in `stash@{0}` as a recovery copy.
 
 ## 1. Architecture summary
 
@@ -133,8 +135,8 @@ pnpm e2e
 The owner authorized incremental local Interview Practice work despite the original deferral.
 Phase 25 remains `BLOCKED`; this is not launch approval. The public catalogue, category/topic
 outlines, and question/roadmap index previews are implemented. The draft-safe schema and rights
-policy are in generated migration `0043_sloppy_hulk.sql`, after upstream `0042_campus_manager_roles`.
-Migration `0043` is not applied; CMS/API workflows and public published-only reads are not built.
+policy are in generated migration `0044_big_prism.sql`, after upstream `0043_products`.
+Migration `0044_big_prism.sql` is not applied; CMS/API workflows and public published-only reads are not built.
 Anonymous field projections exclude every database-backed practice topic and content version,
 including topics marked published; public previews use static catalogue data.
 

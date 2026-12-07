@@ -84,6 +84,8 @@ describe("nav config", () => {
       "/admin/blogs",
       "/admin/meetings",
       "/hq/meetings",
+      "/admin/products",
+      "/hq/products",
       "/admin/rankings/leetcode",
       "/hq/rankings/leetcode",
       "/hq/jobs",
@@ -162,6 +164,7 @@ describe("nav config", () => {
       "clubs",
       "blogs",
       "meetings",
+      "products",
       "team",
     ]);
     expect(visibleNav(items, { includePlanned: true })).toHaveLength(items.length);

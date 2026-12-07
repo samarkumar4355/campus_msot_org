@@ -73,7 +73,7 @@ content launch or deployment.
 `/practice/[category]`, 18 topic-outline previews at `/practice/[category]/[topic]`, and index
 previews at `/practice/questions` and `/practice/roadmaps`. All are labelled as previews. Added the
 first content foundation: practice category/topic/content-version schemas, draft and rights-review
-publication gates, field projection rules, and migration `0043_sloppy_hulk.sql`. Every database-backed
+publication gates, field projection rules, and migration `0044_big_prism.sql`. Every database-backed
 practice topic and content version remains private to anonymous projections, including published
 rows, until a published-only reader exists; public previews use static catalogue data. No lessons,
 questions, answer keys, roadmap steps, usage counts, student data, progress tracking, or code
@@ -92,8 +92,8 @@ covers load lazily.
 - `pnpm exec vitest run --project unit packages/core/src/authz/authz.test.ts`: **1 file, 20 passed**.
 - `pnpm test:authz`: blocked before tests when test-database migration could not create the `drizzle`
   schema; the test database is unavailable.
-- `pnpm db:generate`: **passed**; practice migration is `0043_sloppy_hulk.sql`, after upstream
-  `0042_campus_manager_roles`.
+- `pnpm db:generate`: **passed**; practice migration is `0044_big_prism.sql`, after upstream
+  `0043_products`.
 - `pnpm build`: blocked by sandbox port-binding denial during Turbopack parsing
   (`Operation not permitted`); no workaround attempted.
 - `pnpm test`: Vitest global setup failed before collecting tests when test-database migration

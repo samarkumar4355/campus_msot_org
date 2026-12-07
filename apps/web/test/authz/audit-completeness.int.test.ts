@@ -21,6 +21,7 @@ import { insertProbeImportJob } from "./import-probes";
 
 import type * as AuthRuntime from "@campus-msot/core/auth";
 import type * as Authz from "@campus-msot/core/authz";
+import type * as Storage from "@campus-msot/core/storage";
 
 import { changePasswordAction, revokeAllSessionsAction } from "@/lib/settings-actions";
 
@@ -39,6 +40,11 @@ const instrumentation = vi.hoisted((): Instrumentation => ({
 vi.mock("@campus-msot/core/auth", async (importOriginal) => {
   const original = await importOriginal<typeof AuthRuntime>();
   return { ...original, getAuth: () => instrumentation.auth ?? original.getAuth() };
+});
+// Product image uploads reach Supabase Storage; tests run without it, so the upload succeeds here.
+vi.mock("@campus-msot/core/storage", async (importOriginal) => {
+  const original = await importOriginal<typeof Storage>();
+  return { ...original, uploadFile: (_bucket: string, path: string) => Promise.resolve(path) };
 });
 vi.mock("@campus-msot/core/authz", async (importOriginal) => {
   const original = await importOriginal<typeof Authz>();

@@ -566,6 +566,10 @@ describe("Field registry and project()", () => {
       "blog_post",
       "campus_blog_post",
       "presidents_meeting",
+      // Products are shown to every member through fixed DTOs (name, campus, profile link only).
+      "product",
+      "product_screenshot",
+      "product_member",
     ]);
 
     const registeredTableSet = new Set<string>(

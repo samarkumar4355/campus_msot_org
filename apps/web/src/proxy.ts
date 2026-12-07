@@ -22,7 +22,7 @@ function buildCspHeader(nonce: string, isDev: boolean, isHttps: boolean): string
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
     `style-src 'self' ${isDev ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
     "style-src-attr 'unsafe-inline'",
-    "img-src 'self' blob: data:",
+    `img-src 'self' blob: data:${supabaseOrigin()}`,
     "font-src 'self'",
     `connect-src 'self'${sentryOrigin()}`,
     "object-src 'none'",
@@ -32,6 +32,16 @@ function buildCspHeader(nonce: string, isDev: boolean, isHttps: boolean): string
     ...(isHttps ? ["upgrade-insecure-requests"] : []),
   ];
   return directives.join("; ");
+}
+
+/** Product images are served from Supabase Storage as short-lived signed URLs (ADR-0009). */
+function supabaseOrigin(): string {
+  if (!process.env.SUPABASE_URL) return "";
+  try {
+    return ` ${new URL(process.env.SUPABASE_URL).origin}`;
+  } catch {
+    return "";
+  }
 }
 
 function sentryOrigin(): string {

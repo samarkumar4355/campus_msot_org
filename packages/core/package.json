@@ -46,6 +46,7 @@
     "./blogs": "./src/blogs/index.ts",
     "./clubs": "./src/clubs/index.ts",
     "./community": "./src/community/index.ts",
+    "./products": "./src/products/index.ts",
     "./community/input": "./src/community/input.ts",
     "./clubs/input": "./src/clubs/input.ts",
     "./landing": "./src/landing/index.ts",
