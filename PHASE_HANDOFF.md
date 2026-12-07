@@ -1,9 +1,11 @@
-# Final Project Handoff: Campus MSOT (Phase 25 · Prompt 25.5)
+# Project Handoff: Campus MSOT (Interview Practice in progress)
 
-**Date:** 2026-12-05 (Asia/Kolkata)
-**Verdict:** **Phases 1–24 PASS; Phase 25 BLOCKED on missing owner inputs** (not `PASS`). All current-scope local builds, security/IDOR/audit suites, container/runtime checks, encrypted restore drill, and full uninterrupted E2E (`189 passed`, `2` existing mobile gallery skips, `0` failures) pass. No commit, push, image publication, staging/production deployment, or non-local DB operation has been performed.
+**Date:** 2026-12-07 (Asia/Kolkata)
+**Verdict:** **Phases 1–24 PASS; Phase 25 remains BLOCKED; Interview Practice initial slice is in progress.** The previous Phase 25 audit evidence is historical and does not include this slice. No image publication, staging/production deployment, or non-local DB operation has been performed.
 
-Branch `phase-15-progress`, HEAD `3bf9151c3bf4adc5bf3759652f371b02678f75d6`.
+Branch `feature/interview-practice-preview` includes `origin/main` at `573fdc6`; PR #3 remains open.
+The Products routes/schema are retained, and Interview Practice is migration `0044_big_prism.sql`
+after `0043_products`. Recovery stashes remain retained.
 
 ## Post-merge change: campus manager roles (2026-12-07, branch `campus-roles`)
 
@@ -62,13 +64,21 @@ Run `pnpm test && pnpm e2e` (Supabase dev/test projects + `mailpit`) before depl
 
 Planned follow-ups: built in "campus manager roles" above (fees/phone privacy dropped).
 
+## Upstream pull and reconciliation (2026-12-07)
+
+`main` was fast-forwarded from `85cadb8` to `7443518`, including the campus-manager/no-approval
+updates and the Supabase + Vercel, no-Docker setup. Local Interview Practice previews were reapplied.
+The upstream `0042_campus_manager_roles` migration is retained; the practice migration was regenerated
+as `0044_big_prism.sql` after Products migration `0043_products`. The pre-pull work is also retained
+in `stash@{0}` as a recovery copy.
+
 ## 1. Architecture summary
 
 pnpm TypeScript (`strict`) monorepo targeting Node `>=22.13` and PostgreSQL `>=16` (local/CI PostgreSQL `17`):
 
-- **`apps/web`** — Next.js `16.4.6` App Router + React `19.3.1` + Tailwind v4 + Radix UI. Uses `src/proxy.ts` for zone guards (`/app` student portal, `/admin` campus admin, `/hq` Super Admin, `/mfa/*` enforcement, legacy `308` redirects, `/blogs*` `410`, and `RESERVED_PRACTICE_ROUTES` redirects to `/practice`). Standalone production build runs via `apps/web/scripts/start-production.ts` (pre-validates env before booting Next) (deployed on Vercel since ADR-0009), exposing `/api/health` and DB-checked `/api/ready`.
-- **`apps/worker`** — Standalone `pg-boss` worker bundled via `esbuild`, run as a plain Node process (`pnpm -F worker start`; host to be chosen, ADR-0009). Executes background email notifications, Codeforces/GitHub sync jobs, readiness recomputation (with 60 s debounce) and quarterly snapshots, PDF export rendering (bytes purged after 5 min, metadata expired at 24 h), and daily maintenance purge jobs.
-- **`packages/db`** — Drizzle ORM schema across tenancy, identity/auth, students, academics, assessments, work/verification, platforms/GitHub/metrics, readiness/snapshots, opportunities, events/clubs/landing, exports, notifications, and operations. `40` migrations (`0000`–`0039`), including `0039_session_token_digests` (irreversible SHA-256 session-token digest backfill; never downgrade to plaintext-session code). Separate `release-migrate.ts` entry point uses `DATABASE_URL_MIGRATOR`; runtime `campus_app` role has no DDL rights and cannot `UPDATE`/`DELETE`/`TRUNCATE` `audit_log`. Guarded `db:reset:local` refuses non-local or non-`_dev`/`_test` databases; `seed:prod-bootstrap` seeds only `14` settings and `9` assessment types with `0` users/students.
+- **`apps/web`** — Next.js `16.4.6` App Router + React `19.3.1` + Tailwind v4 + Radix UI. Public practice pages show the catalogue, track/topic previews, and question/roadmap indexes. Production hosting is Vercel (ADR-0009); health endpoints include `/api/health` and DB-checked `/api/ready`.
+- **`apps/worker`** — Standalone `pg-boss` worker bundled via `esbuild` and run as a plain Node process (`pnpm -F worker start`); its hosting provider remains an open ADR-0009 item. It handles notifications, Codeforces/GitHub sync, readiness recomputation and snapshots, PDF exports, and daily maintenance purges.
+- **`packages/db`** — Drizzle/PostgreSQL schema across identity, students, SGPA, work, integrations, readiness, opportunities, events, blogs, exports, notifications, operations, and Interview Practice. Migration history includes `0039_session_token_digests`, `0040_sgpa_only`, `0041_blog_posts`, `0042_campus_manager_roles`, and the local practice migration being renumbered to `0043`. Development database and file storage use Supabase; the guarded local reset accepts configured dev/test project refs. Runtime `campus_app` has no DDL rights and cannot mutate `audit_log`.
 - **`packages/core`** — Domain logic and Data Access Layer (`dal/`), Better Auth integration (`auth/`), RBAC/ABAC authorization (`authz/`: `getViewer`, `can`, `scopeFor`, branded `Scope`, `action()`, `route-handler.ts`, `route-manifest.ts`, `audit-denied.ts`, field projectors), readiness scoring engine (`scoring/`), CSV/PDF export registry (`exports/`, 46 `ListDefinition`s + subject own-data export), dry-run/transactional CSV imports (`imports/`), structured pino logging with request-ID correlation and PII redaction (`log/`), and Sentry scrubbing (`observability/`).
 - **`packages/integrations`** — Provider adapter contracts (`adapters/`, `data-state.ts`, `sync/`), public-API Codeforces client + canary, and GitHub OAuth/sync client. LeetCode/CodeChef/GFG/HackerRank default to manual-verified mode.
 - **`packages/config`** — Shared ESLint, Prettier, `tsconfig.base.json`, and strict Zod env validation (`loadServerEnv` / `loadPublicEnv`, failing with missing variable names only).
@@ -93,7 +103,7 @@ pnpm TypeScript (`strict`) monorepo targeting Node `>=22.13` and PostgreSQL `>=1
 
 ## 3. Deferred roadmap pointers (unimplemented in current build)
 
-- **Interview Practice (`prompts.md` §12; `plan.md` §11.14–§11.15):** Milestones **IP-1 through IP-8** (CMS/content library, topic/question bank, mock-test engine, browser IDE, practice widgets, isolated Judge0 >= 1.13.1 runner, coding judge/contests, optional readiness integration). Current build keeps only the honest public placeholder `/practice` (`apps/web/src/app/(public)/practice/page.tsx`), `RESERVED_PRACTICE_ROUTES` redirects, the `content_editor` role shell boundary, and [`ADR-0006`](docs/adr/0006-interview-practice-boundary.md).
+- **Interview Practice (`prompts.md` §12; `plan.md` §11.14–§11.15):** Milestones **IP-1 through IP-8** remain incomplete. The current slice provides `/practice`, six track outlines at `/practice/[category]`, 18 topic previews at `/practice/[category]/[topic]`, and index previews at `/practice/questions` and `/practice/roadmaps`. No published questions, roadmap steps, progress, CMS, IDE, or runner exists. `/ide`, `/mock-tests`, `/contests`, and `/learn` paths remain reserved redirects. See [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md) and [`ADR-0006`](docs/adr/0006-interview-practice-boundary.md).
 - **Automated Opportunity Ingestion (`prompts.md` §13; `plan.md` §11.6):** Milestones **OI-1 through OI-5** (Adzuna India API, ATS boards/RSS, deduplication/moderation queue, partner feeds). `opportunity_source` and `opportunity_candidate` tables are uncreated; manual opportunity CRUD and auto-archive are implemented and verified.
 - **Conditional Adapters (`prompts.md` §13 & §14 OQ-06):** Automated LeetCode/CodeChef adapters remain deferred behind explicit owner/legal policy approval.
 - **Retained Security/Architecture Debt:** Deferred PostgreSQL RLS ([`ADR-0007`](docs/adr/0007-postgresql-row-level-security.md)) and optional audit log hash-chain ([`ADR-0008`](docs/adr/0008-audit-hash-chain.md)).
@@ -119,3 +129,41 @@ pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
 pnpm test:authz
 pnpm e2e
 ```
+
+## Current resume point (2026-12-07)
+
+The owner authorized incremental local Interview Practice work despite the original deferral.
+Phase 25 remains `BLOCKED`; this is not launch approval. The public catalogue, category/topic
+outlines, and question/roadmap index previews are implemented. The draft-safe schema and rights
+policy are in generated migration `0044_big_prism.sql`, after upstream `0043_products`.
+Migration `0044_big_prism.sql` is not applied; CMS/API workflows and public published-only reads are not built.
+Anonymous field projections exclude every database-backed practice topic and content version,
+including topics marked published; public previews use static catalogue data.
+
+The navy/blue/white Practice UI refresh is verified: format, lint, typecheck, and 80 unit/DOM test
+files (971 tests) pass. All 27 Practice routes returned HTTP 200 in the integrated browser; selected
+pages have no horizontal overflow at 320, 390, 768, 1024, or 1440 px. All 12 track-card photos
+loaded with decorative alt text. The first question-bank cover is eager-loaded with sizes matched to
+its two-column layout; other covers stay lazy. A fresh question-bank reload showed no image preload
+or LCP warnings; an existing Next.js font-preload warning appeared in an earlier browser check. No
+browser page errors were observed. `pnpm test` stopped in Vitest global setup because test-database
+migration could not create the `drizzle` schema; database integration tests and the full Playwright
+E2E suite remain unrun. Production build is blocked by sandbox port-binding denial. No Supabase or
+other non-local database was accessed.
+The focused authz projector test passes (20 tests); `pnpm test:authz` also stops at the unavailable
+test-database migration, before collecting integration tests.
+
+Owner decisions recorded in `prompts.md` §3: author only original unpublished drafts pending owner
+rights review; anonymous mock-test tokens last 7 days and attempt rows purge after 30 days; use
+browser-only JavaScript/TypeScript/Python execution with no server judge; create original accessible
+diagrams from `plan.md`; disable public leaderboards and promotions (promotions require recorded
+ownership and speaker consent); and keep practice scores separate from campus readiness. CMS access
+remains unresolved: `practice:manage` permits Super Admin and `content_editor`; wait for owner
+confirmation before granting access or exposing CMS workflows.
+
+Next: configure a disposable Supabase dev/test project as documented in `docs/setup/supabase.md`,
+then apply and verify migration `0043`. Implement the owner-approved CMS access policy with edit-time
+rights-review invalidation and published-only public reads. Then build question/roadmap content,
+mock-test retention, and the isolated browser-only IDE. Contests must remain quiz-only; do not add
+server execution, public leaderboards, promotions, or readiness integration. See `prompts.md` §12 and
+`IMPLEMENTATION_STATUS.md` for the staged roadmap and blockers.

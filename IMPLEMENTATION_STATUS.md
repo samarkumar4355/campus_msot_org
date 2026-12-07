@@ -1,10 +1,10 @@
 # Implementation Status: Campus MSOT
 
-|                    |                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------ |
-| **Overall status** | **Phases 1–24 PASS; Phase 25 BLOCKED on owner inputs (local build/checks PASS).**    |
-| **Last updated**   | 2026-12-05 (Phase 25 Prompt 25.5 final audit)                                        |
-| **How to proceed** | Resolve the listed owner inputs and launch actions before staging/production deploy. |
+|                    |                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| **Overall status** | **Phases 1–24 PASS; Phase 25 BLOCKED; Interview Practice preview routes in progress.** |
+| **Last updated**   | 2026-12-07 (upstream `7443518` pulled; Interview Practice changes reconciled)          |
+| **How to proceed** | Continue Interview Practice incrementally; resolve launch inputs before deployment.    |
 
 ## Post-merge change: campus manager roles (2026-12-07, branch `campus-roles`)
 
@@ -62,6 +62,67 @@ Checks on 2026-12-07: format, lint, typecheck, unit + DOM tests (974 passed) and
 Run `pnpm test && pnpm e2e` (Supabase dev/test projects + `mailpit`) before deploying.
 
 Planned follow-ups: built in "campus manager roles" above (fees/phone privacy dropped).
+
+## Owner-authorized Interview Practice development (in progress)
+
+The owner asked to begin Interview Practice despite the prior deferral. This authorizes incremental
+local implementation only; it does not mark Phase 25 `PASS`, clear its owner inputs, or authorize a
+content launch or deployment.
+
+**Delivered in this slice:** the public `/practice` catalogue, six category outlines at
+`/practice/[category]`, 18 topic-outline previews at `/practice/[category]/[topic]`, and index
+previews at `/practice/questions` and `/practice/roadmaps`. All are labelled as previews. Added the
+first content foundation: practice category/topic/content-version schemas, draft and rights-review
+publication gates, field projection rules, and migration `0044_big_prism.sql`. Every database-backed
+practice topic and content version remains private to anonymous projections, including published
+rows, until a published-only reader exists; public previews use static catalogue data. No lessons,
+questions, answer keys, roadmap steps, usage counts, student data, progress tracking, or code
+execution are presented as live. Unsupported category or topic slugs return 404; `/ide`,
+`/mock-tests`, `/contests`, and `/learn` remain reserved redirects. The route manifest and
+authorization matrix include all implemented routes. The hub and question-bank track cards now use
+six distinct local stock-photo covers in place of numbered tiles; their source and license are
+recorded in [track-photo-sources.md](apps/web/src/components/practice/track-photo-sources.md). The
+first question-bank cover loads eagerly with sizes matched to its two-column layout; remaining
+covers load lazily.
+
+**Verification after pulling and reconciling upstream `7443518`:**
+
+- `pnpm format:check`, `pnpm lint`, and `pnpm typecheck`: **passed**.
+- `pnpm exec vitest run --project unit --project dom`: **80 files, 971 passed**.
+- `pnpm exec vitest run --project unit packages/core/src/authz/authz.test.ts`: **1 file, 20 passed**.
+- `pnpm test:authz`: blocked before tests when test-database migration could not create the `drizzle`
+  schema; the test database is unavailable.
+- `pnpm db:generate`: **passed**; practice migration is `0044_big_prism.sql`, after upstream
+  `0043_products`.
+- `pnpm build`: blocked by sandbox port-binding denial during Turbopack parsing
+  (`Operation not permitted`); no workaround attempted.
+- `pnpm test`: Vitest global setup failed before collecting tests when test-database migration
+  could not create the `drizzle` schema. The unit/DOM suite passed separately; no database
+  integration tests ran, and this session did not connect to Supabase or another non-local
+  database.
+- Integrated-browser verification: all 27 Practice routes returned HTTP 200 with one page heading
+  and no horizontal overflow at 390 px. The hub, a topic, question bank, and roadmap also had no
+  overflow at 320, 390, 768, 1024, or 1440 px. All 12 track-card photos loaded and use decorative
+  alt text. A fresh question-bank reload showed no image preload or LCP warnings after correcting
+  the first cover's responsive `sizes`; an existing Next.js font-preload warning appeared in an
+  earlier browser check. No browser page errors were observed. The full Playwright E2E suite remains
+  unrun.
+
+**Owner-approved implementation boundaries (2026-12-07):** original lesson/question content may be
+authored only as unpublished drafts until the owner reviews rights and approves publication.
+Anonymous mock-test result tokens last 7 days and anonymous attempt rows are purged after 30 days.
+JavaScript, TypeScript, and Python execution is browser-only; no server runner or server judge is
+approved. Diagrams may be original and based on `plan.md`, with accessible descriptions. Public
+leaderboards and promotions are disabled; promotions require recorded content ownership and speaker
+consent. Practice scores remain separate from campus readiness. CMS access remains unresolved:
+existing `practice:manage` authorization permits Super Admin and `content_editor`; do not grant roles
+or expose CMS workflows until the owner confirms the policy.
+
+**Still gated/incomplete:** OQ-09 remains a public-publishing gate, not a blocker to private draft
+authoring. CMS/API workflows, questions, roadmap steps, mock tests, browser IDE, quiz-only contests,
+interactive diagrams, and local progress remain unimplemented. Migration `0043` is generated but
+not applied; no seed data was added. Do not add a server runner, public leaderboard, promotional
+content, or readiness linkage without a new owner decision.
 
 ## Phase list
 

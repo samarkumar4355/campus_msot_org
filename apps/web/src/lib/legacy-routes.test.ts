@@ -18,7 +18,7 @@ describe("legacy routing", () => {
     ["/opportunities", "/app/opportunities"],
     ["/hackathons", "/app/opportunities/hackathons"],
     ["/profile/demo-member", "/app/students/demo-member"],
-    ["/communities", "/practice/roadmaps"],
+    ["/communities", "/practice"],
     ["/register", "/activate"],
     ["/admin/settings", "/hq/settings"],
   ])("maps %s to %s", (input, expected) => expect(legacyDestination(input)).toBe(expected));

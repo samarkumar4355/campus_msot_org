@@ -9,7 +9,7 @@ const direct: Readonly<Record<string, string>> = {
   "/leaderboard": "/app/programming/leetcode",
   "/opportunities": "/app/opportunities",
   "/hackathons": "/app/opportunities/hackathons",
-  "/communities": "/practice/roadmaps",
+  "/communities": "/practice",
   "/register": "/activate",
 };
 const hqOnly = ["campuses", "admins", "audit", "jobs", "settings", "readiness/snapshots"] as const;

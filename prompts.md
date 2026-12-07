@@ -5,9 +5,10 @@
 | **Purpose** | The execution manual for building the Campus MSOT portal phase by phase in Claude Code. |
 | **Planning pass date** | 2026-11-27 |
 | **Source of truth** | `plan.md` (repo root; 21 sections plus appendix, 2,756 lines). The execution master prompt *"Build Phases and Execution Prompts"* overrides it where stated in §3. |
-| **Status** | Planning only. **No phase has started.** See `IMPLEMENTATION_STATUS.md`. |
+| **Status** | Phases 1–24 PASS; Phase 25 BLOCKED. See `IMPLEMENTATION_STATUS.md` and `PHASE_HANDOFF.md`. |
 
-> **Do not start implementation until the user explicitly starts Phase 1 by pasting Prompt 1.1 into a new Claude Code chat.**
+> Do not begin a later phase until the current phase's final audit records PASS. Interview Practice
+> development is separately authorized in §3; it does not change Phase 25's BLOCKED status.
 >
 > **One phase = one fresh Claude Code chat.** Run that phase's prompts in order, in the same chat. Start the next phase in a **new** chat, and only after the current phase's final audit records **PASS**.
 
@@ -133,7 +134,7 @@ Next prompt readiness: READY | NOT READY (why)
 | **Campus Admin console** (Campus Manager, Faculty Coordinator, President, Vice President), limited to one campus | **Build now** |
 | **Mirai HQ / Super Admin console**: campuses, admins, academic marks, readiness configuration and snapshots, cross-campus reports, settings | **Build now** |
 | **Public pages**: landing, public campus pages, public events, legal/help, plus the **Interview Practice placeholder** | **Build now** (placeholder only for practice) |
-| **Interview Practice product**: IDE, runner, content library, practice mock tests, contests, diagrams | **Deferred** (§12) |
+| **Interview Practice product**: IDE, runner, content library, practice mock tests, contests, diagrams | **Separate milestone (§12); incremental local implementation is authorized, but the feature and release acceptance remain incomplete.** |
 | **Automated opportunity ingestion** (external APIs and feeds) | **Deferred and conditional** (§13). Manual opportunities are built now. |
 
 ---
@@ -163,13 +164,28 @@ Next prompt readiness: READY | NOT READY (why)
 | ID | Decision (from the execution master prompt) | Effect on plan.md |
 |---|---|---|
 | **D-1** | **Build now:** all core student, campus-admin and HQ functionality in plan.md. | Unchanged scope for all requirement IDs except those listed below. |
-| **D-2** | **Interview Practice is deferred** to a separate later milestone. Deferred items: online IDE and runner, runtimes and sandboxing, topic libraries and learning paths, practice mock tests, contests, interactive diagrams, practice CMS, practice landing widgets. | plan.md IP-01…IP-11, PUB-01 (except the placeholder), §11.14–§11.15, roadmap Phases 5a/5b, AC-PUB-01…05, 07, 08 and the practice half of AC-PUB-09 all move to §12. **Kept now:** the route boundary, a public `/practice` placeholder, reserved route names, and the access rule. |
-| **D-3** | **Narrow public exception:** only the designated Interview Practice landing route(s) (`/practice`, and the reserved practice paths that redirect to it) are public. Everything else that involves students needs authentication. | The other public routes come from the plan.md route map and contain no student data: `/`, `/campuses/[slug]`, `/events` (public events only, CR-16), `/about`, `/help`, `/privacy`, `/terms`, and the auth pages. |
+| **D-2** | **Interview Practice was initially deferred** to a separate later milestone. The owner later authorized incremental local implementation of the full Interview Practice product. Content must remain draft-only until the owner reviews rights and approves publication. | The feature roadmap remains in §12. Local implementation does not pass Phase 25, authorize publication of unreviewed content, or authorize deployment; see the verified slice in `IMPLEMENTATION_STATUS.md`. |
+| **D-3** | **Public practice content only:** `/practice` and implemented category outlines may be public when they contain no student data. Unfinished routes stay reserved or return 404; any user-specific practice data requires authenticated server-side authorization. | The other public routes come from the plan.md route map and contain no student data: `/`, `/campuses/[slug]`, `/events` (public events only, CR-16), `/about`, `/help`, `/privacy`, `/terms`, and the auth pages. |
 | **D-4** | **Opportunities:** full manual module now. **Automated ingestion is a separate conditional sub-phase.** | plan.md §6.7, §11.6 imports, §12.1 opportunity sources, T4.4, AC-OPP-04 (import part), and the `opportunity_source` / `opportunity_candidate` tables move to §13. Manual CRUD, eligibility, filters, targeting, bookmarks and the lifecycle (auto-archive) stay in Phase 18. |
 | **D-5** | **Auth:** only an approved Mirai student email domain can activate. **Do not guess the domain.** | plan.md records `msot-hiet.org` as an *observed, unconfirmed* candidate (OQ-01). Implementation uses a DB-managed allowlist (`allowed_email_domain`). Dev and test use `mirai.test`. The production value is an owner input (§14). |
 | **D-6** | Super Admin has global access. Campus admins (including the President) have full permitted access to their assigned campus only. Students see their own private data plus what the product rules allow. Public visitors see only public routes and fields. All of this is enforced on the server. | Matches plan.md §4. The permission matrix (§4.3) and field visibility (§4.5) are kept unchanged. |
 | **D-7** | Readiness assessment scores (aptitude, mock interview, GD, DSA, OS, DBMS, CN, OOP, SD) are **not** the deferred practice module. They are admin-entered records (plan.md CR-14) and are **built now** (Phase 15). | Online practice tests feeding readiness (OQ-20) are deferred together with Interview Practice. |
 | **D-8** | **No Docker (2026-12-07).** Database and file storage are Supabase only (dev/test/production projects, app databases `campus_msot_*` owned by `campus_owner`); the web app is hosted on Vercel; development email uses native Mailpit. See ADR-0009, `docs/setup/supabase.md`, `docs/setup/vercel.md`. | Overrides every Docker/Compose, container-image, `infra/`, `pg_dump`/age backup, restore-drill and release-adapter instruction in plan.md and in this file (including Phase 25 prompts). CI keeps throwaway Postgres/Mailpit service containers only. |
+
+**Owner authorization (2026-12-07):** Work on Interview Practice may proceed incrementally despite the original D-2 deferral. This is local feature development only: Phase 25 remains `BLOCKED`, and no deployment is authorized.
+
+**Interview Practice decisions (2026-12-07):**
+
+| Area | Approved implementation boundary |
+|---|---|
+| Content | Create original drafts, but keep them unpublished until the owner reviews content rights and approves publication. |
+| Mock-test attempts | Anonymous result tokens are valid for 7 days; anonymous attempt rows are purged after 30 days. |
+| Code execution | Browser-only JavaScript, TypeScript, and Python. Do not build a server runner or server judge. |
+| Diagrams | Create original accessible diagrams from `plan.md`; a separate handwritten diagram is not required. |
+| Leaderboards | Do not expose a public leaderboard. |
+| Promotions | Keep promotional content disabled until ownership and speaker consent are recorded. |
+| Readiness | Practice scores remain separate from campus readiness; do not feed practice attempts into readiness. |
+| CMS access (pending owner confirmation) | Existing `practice:manage` authorization permits Super Admin and `content_editor`. Do not grant either role or expose CMS workflows until the owner confirms the intended access policy. |
 
 ---
 
@@ -178,7 +194,7 @@ Next prompt readiness: READY | NOT READY (why)
 | Category | Items |
 |---|---|
 | **In scope now** | Foundation; data layer; design system; authentication and activation; authorization and route boundaries; HQ structure and admin management; student records, CSV export and import; onboarding and profiles; the integration framework; Codeforces; GitHub and the Open Source Tracker; work items and verification; manual LeetCode, CodeChef and GFG stats and the programming leaderboards; academics and assessments; the readiness engine, dashboard and snapshots; opportunities (manual); events, clubs and the public events page; directory and profile view; campus-admin overview; HQ overview and reports; PDF exports; hardening; release readiness. |
-| **Deferred (§12)** | The Interview Practice product (IDE, runner, content, practice mock tests, contests, diagrams, practice landing widgets, practice leaderboard), OQ-20, OQ-27, the practice part of OQ-28. |
+| **Deferred (§12)** | The remaining Interview Practice product (published learning content, IDE/runner, practice mock tests, contests, diagrams, widgets and personal progress), OQ-20, OQ-27, the practice part of OQ-28. The initial local hub and track-outline slice is separately authorized above. |
 | **Deferred and conditional (§13)** | Automated opportunity ingestion (Adzuna, ATS boards, RSS, partner feeds), with its review queue and deduplication pipeline. |
 | **Conditional, behind owner decisions** | Automated LeetCode adapter (OQ-06; default manual), CodeChef adapter (only if CodeChef grants API access), Google/Microsoft SSO (OQ-02c), blogs and newsletters (OQ-19), PostgreSQL RLS as defence in depth (decided in Phase 24). |
 | **External dependencies** | GitHub OAuth App plus a GitHub App or fine-grained token (Phase 12); the Codeforces public API (Phase 11); an SMTP or transactional email provider (Mailpit locally; production in Phase 25); hosting, managed Postgres and backups (Phase 25); Sentry (Phase 25). |
@@ -3410,17 +3426,20 @@ The whole project is done for the current scope when every **in-scope** row belo
 
 ## 12. Deferred: Interview Practice roadmap
 
-### 12.1 Prepared in the current build (Phase 5)
+### 12.1 Existing boundary and current implementation status
 
-- **Public placeholder:** `/practice` is public and honest. It describes the plan, the status, and the fact that it will be free with no login. It contains no fake IDE, contests, results or controls.
-- **Reserved routes:** `/practice/*`, `/ide`, `/ide/*`, `/mock-tests*`, `/contests*` and `/learn*` redirect (307) to `/practice`. They are listed in `apps/web/src/lib/routes.ts` as `RESERVED_PRACTICE_ROUTES`. `proxy.ts` treats them as public.
-- **ADR-0006** fixes the rules for the future module:
-  - It lives in an `(practice)` route group, plus a future `packages/practice`.
-  - It may use only public route handlers, with rate limits.
-  - Signed-in extras call member APIs with `private, no-store`, never baked into cached public HTML (plan.md CR-17).
-  - It must not import member DAL functions except through new, explicitly authorized, projected endpoints.
-  - It must not weaken the `/app`, `/admin` or `/hq` guards.
-- **Navigation:** the public header shows only a "Practice" entry, which leads to the placeholder. There are no IDE, contest or mock-test nav items until those features exist.
+The owner authorized incremental local Interview Practice work despite D-2. This does not change Phase 25's `BLOCKED` status or authorize a production launch.
+
+- **Implemented:** `/practice` is a public track catalogue; `/practice/[category]` and `/practice/[category]/[topic]` display track/topic outlines; and `/practice/questions` and `/practice/roadmaps` provide clearly labelled index previews. The current slice has no published lessons, questions, answer keys, roadmap steps, counts, student data, progress tracking, or code execution.
+- **Initial content foundation (not end-to-end):** migration `0044_big_prism.sql` adds practice categories, topics, immutable content versions, and a database publication constraint requiring rights metadata and owner review. It follows migration `0043_products`; the practice migration is not applied. CMS/API workflows and published-only public reads are not implemented or database-verified.
+- **Not implemented:** `/practice/questions/[slug]`, `/practice/roadmaps/[track]`, and `/app/practice`. These paths are not advertised; unsupported category or topic slugs return 404.
+- **Still reserved:** `/ide`, `/ide/*`, `/mock-tests*`, `/contests*` and `/learn*` redirect (307) to `/practice`. They are listed in `apps/web/src/lib/routes.ts` as `RESERVED_PRACTICE_ROUTES`.
+- **ADR-0006** preserves the module boundary:
+  - Public pages contain no student data; signed-in extras use member APIs with `private, no-store`, never cached public HTML (plan.md CR-17).
+  - Practice code must not import member/student DAL functions directly; member data requires explicitly authorized, projected endpoints.
+  - The implementation must not weaken the `/app`, `/admin` or `/hq` guards.
+- **Navigation:** the public header's "Practice" link points to the catalogue. IDE, contest and mock-test links remain absent until those features exist.
+- **Approved boundaries:** original content may be authored only as unpublished drafts pending owner rights review; anonymous mock-test tokens last 7 days and attempt rows are purged after 30 days; JavaScript/TypeScript/Python execution is browser-only; diagrams are original and accessible; public leaderboards and promotions are disabled; practice scores never feed readiness.
 
 ### 12.2 Future milestone phases
 
@@ -3428,14 +3447,14 @@ Full prompts are generated by a new planning pass when the milestone is schedule
 
 | Milestone phase | Scope (plan.md refs) | Depends on | Owner inputs | Size |
 |---|---|---|---|---|
-| IP-1 Content engine and CMS | plan.md §9.10 content tables, §11.14.8, `content_version`; the `content_editor` role (DS-6) with the editor fixture | Phases 5, 7, 24 patterns | OQ-09 (content ownership and licensing) | L |
-| IP-2 Public catalogue, topics, question bank, diagrams | plan.md §11.14.2–§11.14.4, §11.14.6; server-side MCQ and short-answer grading; answer keys never in payloads | IP-1 | OQ-09 content targets; OQ-18 (handwritten diagram) | L |
-| IP-3 Mock-test engine | plan.md §11.14.5; `test_paper`, `test_attempt`; anonymous token; AC-PUB-02 | IP-2 | OQ-10 (anonymous result retention) | M |
-| IP-4 In-browser IDE (former 5a) | plan.md §11.15 Phase 5a; CodeMirror 6; JS/TS worker; Pyodide; CSP updates; AC-PUB-03 (browser part) | IP-2 | — | M |
-| IP-5 Practice landing and widgets | plan.md §11.14.1 (promo carousel, tracks with counts, language cards, right rail); `promo_banner`, `whats_new_item`, `practice_stats_current`; `/api/v1/me/practice-summary`; CR-17; AC-PUB-08, 09 | IP-2, IP-3 | OQ-27 (public leaderboard), OQ-28 (speaker consent) | M |
-| IP-6 Isolated Judge0 runner (former 5b) | plan.md §11.15 Phase 5b, §12.1 code execution row; a dedicated VM with no egress; Judge0 ≥ 1.13.1; a gateway with rate limits and Turnstile; AC-PUB-04 | IP-4 | OQ-08 (languages and budget), OQ-15 (infrastructure), Turnstile keys | L |
-| IP-7 Coding judge and contests | plan.md §11.14.4 (Submit), §11.14.7; hidden tests; ICPC and points scoring; AC-PUB-03 (server part), 05, 07 | IP-6 | — | L |
-| IP-8 Optional: practice tests feeding readiness | plan.md CR-14, OQ-20 (`counts_for_readiness` papers in scheduled windows) | IP-3, Phase 16 | OQ-20 | S |
+| IP-1 Content engine and CMS | plan.md §9.10 content tables, §11.14.8, `content_version`; Super Admin default access, draft/review workflow, no publish before rights approval | Phases 5, 7, 24 patterns | OQ-09 still gates publication | L |
+| IP-2 Public catalogue, topics, question bank, diagrams | plan.md §11.14.2–§11.14.4, §11.14.6; server-side grading; answer keys never in payloads; original accessible diagrams | IP-1 | Owner approval still gates public content | L |
+| IP-3 Mock-test engine | plan.md §11.14.5; `test_paper`, `test_attempt`; anonymous token is valid 7 days and rows purge after 30 days; AC-PUB-02 | IP-2 | None for the approved retention policy | M |
+| IP-4 In-browser IDE | plan.md §11.15 browser-only path; CodeMirror 6; JavaScript/TypeScript worker; Pyodide; CSP updates; AC-PUB-03 browser part | IP-2 | None for browser-only execution | M |
+| IP-5 Practice landing and widgets | plan.md §11.14.1 and CR-17; no public leaderboard, no promotional content until ownership/consent, and no readiness linkage | IP-2, IP-3 | Promo activation requires recorded ownership and consent | M |
+| IP-6 Server runner | Not approved; no Judge0, runner gateway, or server execution in this implementation | — | Separate owner authorization would be required to revisit | Out of scope |
+| IP-7 Contests | plan.md §11.14.7 limited to quiz/MCQ participation; no server-judged coding submissions or public leaderboard | IP-2 | None for quiz-only contests | M |
+| IP-8 Readiness integration | Excluded: practice scores remain separate from campus readiness | — | Not in the approved scope | Out of scope |
 
 None of these blocks the current portal.
 

@@ -32,6 +32,7 @@
     "./oss": "./src/oss/index.ts",
     "./work": "./src/work/index.ts",
     "./notifications": "./src/notifications/index.ts",
+    "./practice": "./src/practice/index.ts",
     "./manual-stats": "./src/manual-stats/index.ts",
     "./coding-metrics": "./src/coding-metrics/index.ts",
     "./verification": "./src/verification/index.ts",
