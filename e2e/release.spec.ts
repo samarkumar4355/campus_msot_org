@@ -37,9 +37,16 @@ test("legacy routes return permanent local redirects and preserve private bounda
   const practice = await request.get("/practice/roadmaps", { maxRedirects: 0 });
   expect(practice.status()).toBe(307);
   expect(new URL(practice.headers().location!, baseURL).href).toBe(`${baseURL}/practice`);
-  // President blogs are live again (public list); an unknown post is a plain 404.
+  // Both community blogs and president blogs are live (public list); unknown posts 404.
   expect((await request.get("/blogs")).status()).toBe(200);
   expect((await request.get("/blogs/no-such-post")).status()).toBe(404);
+  expect((await request.get("/campus-blogs")).status()).toBe(200);
+  expect((await request.get("/campus-blogs/no-such-post")).status()).toBe(404);
+  for (const path of ["/blogs-old"]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(410);
+    expect(response.headers()["x-robots-tag"]).toContain("noindex");
+  }
 });
 
 test("readiness is a minimal no-store database probe with a server-generated request ID", async ({

@@ -18,9 +18,9 @@ function findWorkspaceRoot(start: string): string {
 
 const workspaceRoot = findWorkspaceRoot(process.cwd());
 
-// Next.js loads .env* files only from apps/web. Docker Compose and the worker share one .env at the
+// Next.js loads .env* files only from apps/web. The worker and tests share one .env at the
 // workspace root, so load it here as well. Variables that are already set (the real environment, or
-// apps/web/.env*) are never overridden. Deployed environments set real variables and have no .env.
+// apps/web/.env*) are never overridden. Vercel sets real variables and has no .env.
 const rootEnvFile = path.join(workspaceRoot, ".env");
 if (existsSync(rootEnvFile)) process.loadEnvFile(rootEnvFile);
 

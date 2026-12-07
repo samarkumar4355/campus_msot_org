@@ -31,14 +31,14 @@ export default async function EditBlogPage({ params }: Props) {
       </Link>
       <h1 className="text-2xl font-semibold">Edit post</h1>
       <p>
-        <Link className="underline" href={`/blogs/${post.slug}`}>
+        <Link className="underline" href={`/campus-blogs/${post.slug}`}>
           View the public post
         </Link>
       </p>
       <BlogForm post={post} />
       <section className="rounded-card border border-danger-border p-4">
         <h2 className="mb-2 font-semibold">Delete</h2>
-        <p className="mb-3 text-sm">The post is removed from /blogs straight away.</p>
+        <p className="mb-3 text-sm">The post is removed from /campus-blogs straight away.</p>
         <DeleteBlogForm id={post.id} />
       </section>
     </div>

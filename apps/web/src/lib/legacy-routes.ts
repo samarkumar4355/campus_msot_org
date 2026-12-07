@@ -44,7 +44,7 @@ export function legacyDestination(pathname: string): string | null {
   if (
     !campus ||
     reserved.has(campus) ||
-    ["api", "_next", "dev", "profile", "blogs"].includes(campus)
+    ["api", "_next", "dev", "profile", "blogs", "campus-blogs"].includes(campus)
   )
     return null;
   if (parts.length === 1) return `/campuses/${campus}`;

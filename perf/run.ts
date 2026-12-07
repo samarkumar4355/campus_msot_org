@@ -30,7 +30,10 @@ import type { WriteStream } from "node:fs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 if (existsSync(join(root, ".env"))) process.loadEnvFile(join(root, ".env"));
-const image = "grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276";
+// k6 is installed natively (`brew install k6`); the version is recorded with the results.
+const k6Version = spawnSync("k6", ["version"], { encoding: "utf8" });
+if (k6Version.status !== 0) throw new Error("k6 is not installed (brew install k6).");
+const k6 = k6Version.stdout.trim();
 const label = process.argv.find((arg) => arg.startsWith("--label="))?.slice(8) ?? "current";
 if (!/^[a-z0-9-]+$/.test(label)) throw new Error("Invalid result label.");
 const out = join(root, "test-results", "performance", label);
@@ -50,7 +53,7 @@ if (
   throw new Error("Runtime and owner must target the same disposable database.");
 if (!new URL(url).pathname.endsWith("_dev"))
   throw new Error("Performance runner requires the disposable dev DB.");
-const baseURL = "http://localhost:3300";
+const baseURL = "http://127.0.0.1:3300";
 let server: ChildProcess | undefined;
 let serverLog: WriteStream | undefined;
 // Synthetic load must never send telemetry to the owner's external Sentry project.
@@ -320,7 +323,7 @@ try {
     const { createWriteStream } = await import("node:fs");
     serverLog = createWriteStream(join(out, `server-${count}.log`));
     const launcher = join(root, "apps/web/.next/standalone/apps/web/start-production.mjs");
-    server = spawn(process.execPath, [launcher, "--hostname", "0.0.0.0", "--port", "3300"], {
+    server = spawn(process.execPath, [launcher, "--hostname", "127.0.0.1", "--port", "3300"], {
       cwd: join(root, "apps/web"),
       env: {
         ...process.env,
@@ -361,7 +364,7 @@ try {
     await writeFile(
       contextPath,
       JSON.stringify({
-        baseURL: "http://host.docker.internal:3300",
+        baseURL,
         hqCookie: f.hqCookie,
         memberCookie: f.memberCookie,
         expectedRows: count,
@@ -384,28 +387,26 @@ try {
         await response.arrayBuffer();
       }
       const result = spawnSync(
-        "docker",
+        "k6",
         [
-          "run",
-          "--rm",
-          "--user",
-          `${process.getuid?.() ?? 0}:${process.getgid?.() ?? 0}`,
-          "-v",
-          `${join(root, "perf/k6")}:/scripts:ro`,
-          "-v",
-          `${scratch}:/data`,
-          "-e",
-          `WORKLOAD=${workload}`,
-          "-e",
-          "K6_NO_USAGE_REPORT=true",
-          image,
           "run",
           "--no-usage-report",
           "--summary-export",
-          `/data/${workload}.json`,
-          "/scripts/load.ts",
+          join(scratch, `${workload}.json`),
+          join(root, "perf/k6/load.ts"),
         ],
-        { encoding: "utf8", maxBuffer: 10 * 1024 * 1024 },
+        {
+          encoding: "utf8",
+          maxBuffer: 10 * 1024 * 1024,
+          // Only what k6 needs: no database URLs or secrets.
+          env: {
+            PATH: process.env.PATH ?? "",
+            HOME: process.env.HOME ?? "",
+            WORKLOAD: workload,
+            CONTEXT_FILE: contextPath,
+            K6_NO_USAGE_REPORT: "true",
+          },
+        },
       );
       await writeFile(join(out, `${workload}.log`), `${result.stdout ?? ""}${result.stderr ?? ""}`);
       const file = join(out, `${workload}.json`);
@@ -429,7 +430,7 @@ await writeFile(
   join(out, "results.json"),
   JSON.stringify(
     {
-      image,
+      k6,
       summaries,
       metric:
         "Full HTTP response duration, including local network and body completion; conservative upper bound on server time.",

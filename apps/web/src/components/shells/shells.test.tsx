@@ -58,6 +58,7 @@ describe("nav config", () => {
       "practice",
       "events",
       "blogs",
+      "campus-blogs",
       "about",
       "help",
       "privacy",
@@ -185,29 +186,39 @@ describe("shells", () => {
     expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    // Skip + Practice + Events + Blogs + Sign In + 4 footer links = 9 live links.
+    // Skip + Practice + Events + Blogs + President Blogs + Sign In + 4 footer links = 10 live links.
     const links = screen.getAllByRole("link");
-    expect(links).toHaveLength(9);
-    expect(screen.getByRole("link", { name: "Blogs" })).toHaveAttribute("href", "/blogs");
+    expect(links).toHaveLength(10);
     expect(screen.getByRole("link", { name: "Student Sign In" })).toHaveAttribute("href", "/login");
     expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("href", "/practice");
     expect(screen.getByRole("link", { name: "Events" })).toHaveAttribute("href", "/events");
+    expect(screen.getByRole("link", { name: "Blogs" })).toHaveAttribute("href", "/blogs");
+    expect(screen.getByRole("link", { name: "President Blogs" })).toHaveAttribute(
+      "href",
+      "/campus-blogs",
+    );
     await expectNoSeriousAxeViolations(container);
   });
 
   it("PublicShell gallery mode shows planned entries as inert text and Practice/Events/Sign In as live links", () => {
     const navWithPlanned: NavItem[] = [
       ...PUBLIC_NAV,
-      { id: "future", label: "Future", href: "/future", status: "planned", deliveredBy: "Later" },
+      {
+        id: "roadmaps",
+        label: "Roadmaps",
+        href: "/roadmaps",
+        status: "planned",
+        deliveredBy: "OQ-19",
+      },
     ];
     render(
       <PublicShell pathname="/" includePlanned nav={navWithPlanned}>
         <p>x</p>
       </PublicShell>,
     );
-    const planned = screen.getByText("Future");
+    const planned = screen.getByText("Roadmaps");
     expect(planned.closest("a")).toBeNull();
-    expect(planned.closest("[aria-disabled='true']")).toHaveTextContent("Future(planned)");
+    expect(planned.closest("[aria-disabled='true']")).toHaveTextContent("Roadmaps(planned)");
 
     expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("href", "/practice");
     expect(screen.getByRole("link", { name: "Events" })).toHaveAttribute("href", "/events");

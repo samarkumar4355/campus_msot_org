@@ -1,10 +1,42 @@
 /**
  * Connection-URL helpers, including the safety guard for destructive local operations (G3).
  * Pure functions: no I/O, so they are unit-tested without a database.
+ *
+ * "Local" here means a developer's own dev/test database: either loopback (CI's Postgres service)
+ * or a Supabase DEV/TEST project listed in DB_RESET_ALLOWED_PROJECTS (ADR-0009).
  */
 
-/** Hosts considered local: loopback, plus the Docker Compose service name. */
-export const LOCAL_DB_HOSTS: readonly string[] = ["localhost", "127.0.0.1", "db"];
+/** Loopback hosts, e.g. the Postgres service in CI. */
+export const LOCAL_DB_HOSTS: readonly string[] = ["localhost", "127.0.0.1"];
+
+/** A Supabase project ref: the 20-character id in `https://<ref>.supabase.co`. */
+const SUPABASE_REF = /^[a-z0-9]{20}$/;
+
+/** Allowed Supabase project refs from DB_RESET_ALLOWED_PROJECTS (comma-separated). */
+export function allowedSupabaseProjects(
+  raw: string | undefined = process.env.DB_RESET_ALLOWED_PROJECTS,
+): string[] {
+  return (raw ?? "")
+    .split(",")
+    .map((ref) => ref.trim())
+    .filter((ref) => SUPABASE_REF.test(ref));
+}
+
+/**
+ * The Supabase project ref of a connection, if it is a Supabase host:
+ *  - direct connection: host `db.<ref>.supabase.co`;
+ *  - Supavisor pooler: host `*.pooler.supabase.com`, user `<role>.<ref>`.
+ */
+export function supabaseProjectRef(target: DatabaseTarget): string | undefined {
+  const direct = /^db\.([a-z0-9]{20})\.supabase\.co$/.exec(target.host);
+  if (direct) return direct[1];
+  if (/^[a-z0-9-]+\.pooler\.supabase\.com$/.test(target.host)) {
+    const dot = target.user.lastIndexOf(".");
+    const ref = dot > 0 ? target.user.slice(dot + 1) : "";
+    if (SUPABASE_REF.test(ref)) return ref;
+  }
+  return undefined;
+}
 
 /** A disposable database name ends in `_dev` or `_test`. */
 export const DISPOSABLE_DB_NAME = /^[a-z0-9_]+_(dev|test)$/;
@@ -52,13 +84,17 @@ export function describeDatabaseUrl(rawUrl: string): string {
 }
 
 /**
- * Throws {@link UnsafeDatabaseError} unless the URL points at a LOCAL host AND a DISPOSABLE database
- * (name ends in `_dev` or `_test`). Used by `db:reset:local`, truncation helpers and the test
- * harness before anything destructive happens.
+ * Throws {@link UnsafeDatabaseError} unless the URL points at a LOCAL host (loopback, or a Supabase
+ * project listed in `allowedProjects`) AND a DISPOSABLE database (name ends in `_dev` or `_test`).
+ * Used by `db:reset:local`, truncation helpers and the test harness before anything destructive
+ * happens.
  */
 export function assertLocalDisposableDatabase(
   rawUrl: string,
-  options: { allowed?: "dev-or-test" | "test-only" } = {},
+  options: {
+    allowed?: "dev-or-test" | "test-only";
+    allowedProjects?: readonly string[];
+  } = {},
 ): DatabaseTarget {
   const target = parseDatabaseUrl(rawUrl);
   const url = new URL(rawUrl);
@@ -69,9 +105,17 @@ export function assertLocalDisposableDatabase(
     }
   }
   if (!LOCAL_DB_HOSTS.includes(target.host)) {
-    throw new UnsafeDatabaseError(
-      `refused: host "${target.host}" is not local (allowed: ${LOCAL_DB_HOSTS.join(", ")})`,
-    );
+    const ref = supabaseProjectRef(target);
+    // Never honour the allowlist in production, even if the variable leaked into the environment.
+    const allowedProjects =
+      options.allowedProjects ??
+      (process.env.NODE_ENV === "production" ? [] : allowedSupabaseProjects());
+    if (!ref || !allowedProjects.includes(ref)) {
+      throw new UnsafeDatabaseError(
+        `refused: host "${target.host}" is not local (allowed: ${LOCAL_DB_HOSTS.join(", ")}, ` +
+          "or a Supabase project listed in DB_RESET_ALLOWED_PROJECTS)",
+      );
+    }
   }
   const pattern = options.allowed === "test-only" ? /^[a-z0-9_]+_test$/ : DISPOSABLE_DB_NAME;
   if (!pattern.test(target.database)) {

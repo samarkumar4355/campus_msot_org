@@ -87,12 +87,12 @@ export interface PublicBlogPost extends PublicBlogSummary {
 }
 
 const publicBlogColumns = {
-  slug: schema.blogPost.slug,
-  title: schema.blogPost.title,
-  summary: schema.blogPost.summary,
+  slug: schema.campusBlogPost.slug,
+  title: schema.campusBlogPost.title,
+  summary: schema.campusBlogPost.summary,
   campusName: schema.campus.name,
   authorName: schema.user.name,
-  publishedAt: schema.blogPost.publishedAt,
+  publishedAt: schema.campusBlogPost.publishedAt,
 };
 
 /** Every campus's blog posts, newest first. Public: no personal data beyond the author's name. */
@@ -102,16 +102,16 @@ export async function listPublicBlogs(
 ): Promise<readonly PublicBlogSummary[]> {
   return db
     .select(publicBlogColumns)
-    .from(schema.blogPost)
-    .innerJoin(schema.campus, eq(schema.campus.id, schema.blogPost.campusId))
-    .innerJoin(schema.user, eq(schema.user.id, schema.blogPost.authorUserId))
+    .from(schema.campusBlogPost)
+    .innerJoin(schema.campus, eq(schema.campus.id, schema.campusBlogPost.campusId))
+    .innerJoin(schema.user, eq(schema.user.id, schema.campusBlogPost.authorUserId))
     .where(
       and(
         eq(schema.campus.status, "active"),
         options.campusSlug ? eq(schema.campus.slug, options.campusSlug) : undefined,
       ),
     )
-    .orderBy(desc(schema.blogPost.publishedAt))
+    .orderBy(desc(schema.campusBlogPost.publishedAt))
     .limit(100);
 }
 
@@ -120,11 +120,11 @@ export async function getPublicBlog(
   db: Executor = getDb(),
 ): Promise<PublicBlogPost | null> {
   const [row] = await db
-    .select({ ...publicBlogColumns, bodyMd: schema.blogPost.bodyMd })
-    .from(schema.blogPost)
-    .innerJoin(schema.campus, eq(schema.campus.id, schema.blogPost.campusId))
-    .innerJoin(schema.user, eq(schema.user.id, schema.blogPost.authorUserId))
-    .where(and(eq(schema.blogPost.slug, slug), eq(schema.campus.status, "active")))
+    .select({ ...publicBlogColumns, bodyMd: schema.campusBlogPost.bodyMd })
+    .from(schema.campusBlogPost)
+    .innerJoin(schema.campus, eq(schema.campus.id, schema.campusBlogPost.campusId))
+    .innerJoin(schema.user, eq(schema.user.id, schema.campusBlogPost.authorUserId))
+    .where(and(eq(schema.campusBlogPost.slug, slug), eq(schema.campus.status, "active")))
     .limit(1);
   return row ?? null;
 }
@@ -140,7 +140,7 @@ function assertManagerReadScope(scope: Scope): string {
   return scope.campusIds[0];
 }
 
-export type ManagedBlog = typeof schema.blogPost.$inferSelect;
+export type ManagedBlog = typeof schema.campusBlogPost.$inferSelect;
 
 /** The campus manager's own campus posts (any author on that campus). */
 export async function listCampusBlogs(
@@ -150,9 +150,9 @@ export async function listCampusBlogs(
   const campusId = assertManagerReadScope(scope);
   return db
     .select()
-    .from(schema.blogPost)
-    .where(eq(schema.blogPost.campusId, campusId))
-    .orderBy(desc(schema.blogPost.publishedAt));
+    .from(schema.campusBlogPost)
+    .where(eq(schema.campusBlogPost.campusId, campusId))
+    .orderBy(desc(schema.campusBlogPost.publishedAt));
 }
 
 export async function getCampusBlog(
@@ -163,8 +163,8 @@ export async function getCampusBlog(
   const campusId = assertManagerReadScope(scope);
   const [row] = await db
     .select()
-    .from(schema.blogPost)
-    .where(and(eq(schema.blogPost.id, id), eq(schema.blogPost.campusId, campusId)))
+    .from(schema.campusBlogPost)
+    .where(and(eq(schema.campusBlogPost.id, id), eq(schema.campusBlogPost.campusId, campusId)))
     .limit(1);
   if (!row) throw new NotFoundError("Blog post not found.");
   return row;
@@ -172,9 +172,9 @@ export async function getCampusBlog(
 
 async function ensureSlugFree(slug: string, excludeId: string | null, db: Executor) {
   const [row] = await db
-    .select({ id: schema.blogPost.id })
-    .from(schema.blogPost)
-    .where(eq(schema.blogPost.slug, slug))
+    .select({ id: schema.campusBlogPost.id })
+    .from(schema.campusBlogPost)
+    .where(eq(schema.campusBlogPost.slug, slug))
     .limit(1);
   if (row && row.id !== excludeId)
     throw new ValidationError("Another post already uses this web address.", [
@@ -185,8 +185,10 @@ async function ensureSlugFree(slug: string, excludeId: string | null, db: Execut
 async function lockBlog(policy: ManagerPolicy, id: string, tx: Executor): Promise<ManagedBlog> {
   const [row] = await tx
     .select()
-    .from(schema.blogPost)
-    .where(and(eq(schema.blogPost.id, id), eq(schema.blogPost.campusId, policy.campusId)))
+    .from(schema.campusBlogPost)
+    .where(
+      and(eq(schema.campusBlogPost.id, id), eq(schema.campusBlogPost.campusId, policy.campusId)),
+    )
     .for("update");
   if (!row) throw new NotFoundError("Blog post not found.");
   return row;
@@ -197,14 +199,14 @@ export const createBlogAction = action<typeof blogCreateSchema, ManagerPolicy, M
     key: "blog.create",
     module: "blogs",
     policy: (viewer, _input, ctx) => managerPolicy(viewer, ctx, "blogs"),
-    audit: audit("blog.create", "blog_post"),
+    audit: audit("blog.create", "campus_blog_post"),
   },
   blogCreateSchema,
   async ({ viewer, input, policy, tx }) => {
     if (!viewer.authenticated) throw new UnauthenticatedError();
     await ensureSlugFree(input.fields.slug, null, tx);
     const [row] = await tx
-      .insert(schema.blogPost)
+      .insert(schema.campusBlogPost)
       .values({ ...input.fields, campusId: policy.campusId, authorUserId: viewer.userId })
       .returning();
     if (!row) throw new Error("Blog insert returned no row.");
@@ -217,16 +219,16 @@ export const updateBlogAction = action<typeof blogUpdateSchema, ManagerPolicy, M
     key: "blog.update",
     module: "blogs",
     policy: (viewer, _input, ctx) => managerPolicy(viewer, ctx, "blogs"),
-    audit: audit("blog.update", "blog_post"),
+    audit: audit("blog.update", "campus_blog_post"),
   },
   blogUpdateSchema,
   async ({ input, policy, tx }) => {
     const before = await lockBlog(policy, input.id, tx);
     await ensureSlugFree(input.fields.slug, before.id, tx);
     const [row] = await tx
-      .update(schema.blogPost)
+      .update(schema.campusBlogPost)
       .set(input.fields)
-      .where(eq(schema.blogPost.id, before.id))
+      .where(eq(schema.campusBlogPost.id, before.id))
       .returning();
     if (!row) throw new Error("Blog update returned no row.");
     return { id: row.id, campusId: row.campusId, before, after: row };
@@ -238,12 +240,12 @@ export const deleteBlogAction = action<typeof blogDeleteSchema, ManagerPolicy, M
     key: "blog.delete",
     module: "blogs",
     policy: (viewer, _input, ctx) => managerPolicy(viewer, ctx, "blogs"),
-    audit: audit("blog.delete", "blog_post"),
+    audit: audit("blog.delete", "campus_blog_post"),
   },
   blogDeleteSchema,
   async ({ input, policy, tx }) => {
     const before = await lockBlog(policy, input.id, tx);
-    await tx.delete(schema.blogPost).where(eq(schema.blogPost.id, before.id));
+    await tx.delete(schema.campusBlogPost).where(eq(schema.campusBlogPost.id, before.id));
     return { id: before.id, campusId: before.campusId, before, after: null };
   },
 );

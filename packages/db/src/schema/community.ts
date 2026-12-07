@@ -7,10 +7,10 @@ import { campus } from "./tenancy";
 
 /**
  * Blog posts written by campus presidents (the campus manager account). Published on save: there
- * is no approval step. Public at /blogs; the author's campus manages them.
+ * is no approval step. Public at /campus-blogs; the author's campus manages them.
  */
-export const blogPost = pgTable(
-  "blog_post",
+export const campusBlogPost = pgTable(
+  "campus_blog_post",
   {
     id: idColumn(),
     campusId: uuid("campus_id")
@@ -27,10 +27,10 @@ export const blogPost = pgTable(
     ...timestamps(),
   },
   (t) => [
-    unique("blog_post_slug_key").on(t.slug),
-    index("blog_post_published_idx").on(t.publishedAt),
-    index("blog_post_campus_idx").on(t.campusId, t.publishedAt),
-    check("blog_post_slug_format_check", sql`${t.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
+    unique("campus_blog_post_slug_key").on(t.slug),
+    index("campus_blog_post_published_idx").on(t.publishedAt),
+    index("campus_blog_post_campus_idx").on(t.campusId, t.publishedAt),
+    check("campus_blog_post_slug_format_check", sql`${t.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`),
   ],
 );
 

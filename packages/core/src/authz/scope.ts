@@ -54,11 +54,17 @@ export interface ScopeForOptions {
   readonly studentContext?: boolean;
 }
 
-const PUBLIC_MODULES: ReadonlySet<Module> = new Set(["public", "campus_public", "practice"]);
+const PUBLIC_MODULES: ReadonlySet<Module> = new Set([
+  "public",
+  "campus_public",
+  "practice",
+  "blogs",
+]);
 const INCOMPLETE_PROFILE_ALLOWED_MODULES: ReadonlySet<Module> = new Set([
   "public",
   "campus_public",
   "practice",
+  "blogs",
   "auth",
   "activation",
   "profile",

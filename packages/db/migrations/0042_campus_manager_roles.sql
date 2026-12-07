@@ -1,4 +1,4 @@
-CREATE TABLE "blog_post" (
+CREATE TABLE "campus_blog_post" (
 	"id" uuid PRIMARY KEY NOT NULL,
 	"campus_id" uuid NOT NULL,
 	"author_user_id" uuid NOT NULL,
@@ -9,8 +9,8 @@ CREATE TABLE "blog_post" (
 	"published_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
-	CONSTRAINT "blog_post_slug_key" UNIQUE("slug"),
-	CONSTRAINT "blog_post_slug_format_check" CHECK ("blog_post"."slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$')
+	CONSTRAINT "campus_blog_post_slug_key" UNIQUE("slug"),
+	CONSTRAINT "campus_blog_post_slug_format_check" CHECK ("campus_blog_post"."slug" ~ '^[a-z0-9]+(-[a-z0-9]+)*$')
 );
 --> statement-breakpoint
 CREATE TABLE "presidents_meeting" (
@@ -27,16 +27,17 @@ CREATE TABLE "presidents_meeting" (
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
-ALTER TABLE "blog_post" ADD CONSTRAINT "blog_post_campus_id_campus_id_fk" FOREIGN KEY ("campus_id") REFERENCES "public"."campus"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "blog_post" ADD CONSTRAINT "blog_post_author_user_id_user_id_fk" FOREIGN KEY ("author_user_id") REFERENCES "public"."user"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "campus_blog_post" ADD CONSTRAINT "campus_blog_post_campus_id_campus_id_fk" FOREIGN KEY ("campus_id") REFERENCES "public"."campus"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "campus_blog_post" ADD CONSTRAINT "campus_blog_post_author_user_id_user_id_fk" FOREIGN KEY ("author_user_id") REFERENCES "public"."user"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "presidents_meeting" ADD CONSTRAINT "presidents_meeting_campus_id_campus_id_fk" FOREIGN KEY ("campus_id") REFERENCES "public"."campus"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "presidents_meeting" ADD CONSTRAINT "presidents_meeting_created_by_user_id_fk" FOREIGN KEY ("created_by") REFERENCES "public"."user"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "presidents_meeting" ADD CONSTRAINT "presidents_meeting_updated_by_user_id_fk" FOREIGN KEY ("updated_by") REFERENCES "public"."user"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
-CREATE INDEX "blog_post_published_idx" ON "blog_post" USING btree ("published_at");--> statement-breakpoint
-CREATE INDEX "blog_post_campus_idx" ON "blog_post" USING btree ("campus_id","published_at");--> statement-breakpoint
+CREATE INDEX "campus_blog_post_published_idx" ON "campus_blog_post" USING btree ("published_at");--> statement-breakpoint
+CREATE INDEX "campus_blog_post_campus_idx" ON "campus_blog_post" USING btree ("campus_id","published_at");--> statement-breakpoint
 CREATE INDEX "presidents_meeting_held_on_idx" ON "presidents_meeting" USING btree ("held_on");--> statement-breakpoint
-GRANT SELECT, INSERT, UPDATE, DELETE ON blog_post, presidents_meeting TO campus_app;--> statement-breakpoint
-CREATE TRIGGER blog_post_set_updated_at BEFORE UPDATE ON blog_post FOR EACH ROW EXECUTE FUNCTION set_updated_at();--> statement-breakpoint
+CREATE INDEX "presidents_meeting_campus_idx" ON "presidents_meeting" USING btree ("campus_id","held_on");--> statement-breakpoint
+GRANT SELECT, INSERT, UPDATE, DELETE ON blog_post, campus_blog_post, presidents_meeting TO campus_app;--> statement-breakpoint
+CREATE TRIGGER campus_blog_post_set_updated_at BEFORE UPDATE ON campus_blog_post FOR EACH ROW EXECUTE FUNCTION set_updated_at();--> statement-breakpoint
 CREATE TRIGGER presidents_meeting_set_updated_at BEFORE UPDATE ON presidents_meeting FOR EACH ROW EXECUTE FUNCTION set_updated_at();--> statement-breakpoint
 -- Leaderboards are always open to every student across all campuses: the setting is gone.
 DELETE FROM "system_setting" WHERE "key" = 'leaderboard.studentScope';--> statement-breakpoint

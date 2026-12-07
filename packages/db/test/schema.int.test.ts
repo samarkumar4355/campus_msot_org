@@ -765,6 +765,7 @@ describe("plan.md §9.1 conventions", () => {
       "batch_session_year",
       "blog_post",
       "campus",
+      "campus_blog_post",
       "certificate",
       "club",
       "club_membership",

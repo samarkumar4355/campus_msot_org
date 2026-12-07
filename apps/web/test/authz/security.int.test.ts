@@ -360,6 +360,11 @@ const ROUTE_IDENTIFIERS: Readonly<Record<string, string>> = {
   "route.hq.oss_detail": "oss",
   "route.hq.campus": "campus",
   "route.public.blog_detail": "Public blog slug; only published posts render, unknown slugs 404",
+  "route.public.blog_edit": "Author-only blog edit route; redirects non-authors to /blogs/[slug]",
+  "route.public.campus_blog_detail":
+    "Public campus president blog slug; only active campuses render, unknown slugs 404",
+  "api.blogs.item":
+    "Blog post ID or slug; public GET by slug, author-only PATCH, admin-only DELETE",
   "route.admin.blogs_detail": "Blog ID; loaded only within the manager's own campus, else 404",
   "route.admin.meetings_detail":
     "Presidents' meeting ID; every campus manager reads it, only the adding campus edits it",

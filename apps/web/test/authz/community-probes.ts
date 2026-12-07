@@ -31,7 +31,7 @@ const blogFields = () => {
 
 async function seedBlog(ctx: ProbeContext) {
   const [row] = await ctx.tx
-    .insert(schema.blogPost)
+    .insert(schema.campusBlogPost)
     .values({
       ...blogFields(),
       campusId: viewerCampusId(ctx),

@@ -22,17 +22,29 @@ staff, see and edit phone; fees are unchanged).
   correction actions are removed.
 - **Leaderboards cover every campus** for every student, with a "My campus" filter. The
   `leaderboard.studentScope` setting is gone.
-- **President blogs** (`/blogs`, `/admin/blogs`) and a **weekly presidents' meeting page**
-  (`/admin/meetings`, read-only `/hq/meetings`). Only the campus that added a meeting entry can
-  edit it.
+- **President blogs** (`/campus-blogs`, `/admin/blogs`, alongside community blogs at `/blogs`) and a
+  **weekly presidents' meeting page** (`/admin/meetings`, read-only `/hq/meetings`). Only the campus
+  that added a meeting entry can edit it.
 - **President handover** at `/admin/team`: the president gives access to an activated student on
   their campus and can remove access. They cannot remove themselves or the last holder. Fresh
   sign-in is required.
-- Migrations `0041_campus_manager_roles` (blog and meeting tables) and `0042_meeting_campus_index`.
+- Migrations `0041_blog_posts` (`blog_post`) and `0042_campus_manager_roles` (`campus_blog_post`,
+  `presidents_meeting`, `presidents_meeting_campus_idx`).
 
-Checks on 2026-12-07 (Docker Postgres 17): format, lint, typecheck, unit + DOM (889 passed),
-integration (419 passed, 64 files), build PASS. Playwright e2e: specs updated; not yet run, because
-a running `pnpm dev` blocks the e2e dev server (Next 16.4 allows one dev server per app folder).
+## Post-merge change: no Docker, Supabase + Vercel (2026-12-07, ADR-0009)
+
+Docker is removed for developers and users. Deleted: both compose files, `.dockerignore`, both
+Dockerfiles, `infra/`, `docs/production-local.md`, `scripts/backup/*`, `scripts/release/*`,
+`.github/workflows/release.yml` and the worker's Docker-only `standalone.mjs`. Database and file
+storage are Supabase only: one project per environment, each with an app database owned by
+`campus_owner` (`campus_msot_dev`, `campus_msot_test`), created by
+`packages/db/setup/roles-and-database.sql`. New env: `DB_RESET_ALLOWED_PROJECTS` (dev/test project
+refs the reset guard accepts; refused in production), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+New server-only helper `@campus-msot/core/storage` (`@supabase/supabase-js`). Web hosting is Vercel;
+the worker stays a plain Node process with its host still to be chosen. Development email uses
+native Mailpit. CI keeps throwaway Postgres/Mailpit service containers and drops image builds and
+backup-script checks. `pnpm perf` runs k6 natively. Setup: `docs/setup/supabase.md`,
+`docs/setup/vercel.md`. Open items: ADR-0009.
 
 ## Post-merge change: SGPA only (2026-12-07, merge of PR #1)
 
@@ -46,7 +58,7 @@ hackathons 10.
 
 Checks on 2026-12-07: format, lint, typecheck, unit + DOM tests (974 passed) and build PASS.
 **Not run** (no Docker on the merge machine): integration (`*.int.test.ts`) and Playwright e2e.
-Run `docker compose up -d && pnpm test && pnpm e2e` before deploying.
+Run `pnpm test && pnpm e2e` (Supabase dev/test projects + `mailpit`) before deploying.
 
 Planned follow-ups: built in "campus manager roles" above (fees/phone privacy dropped).
 
@@ -54,8 +66,8 @@ Planned follow-ups: built in "campus manager roles" above (fees/phone privacy dr
 
 pnpm TypeScript (`strict`) monorepo targeting Node `>=22.13` and PostgreSQL `>=16` (local/CI PostgreSQL `17`):
 
-- **`apps/web`** — Next.js `16.4.6` App Router + React `19.3.1` + Tailwind v4 + Radix UI. Uses `src/proxy.ts` for zone guards (`/app` student portal, `/admin` campus admin, `/hq` Super Admin, `/mfa/*` enforcement, legacy `308` redirects, `/blogs*` `410`, and `RESERVED_PRACTICE_ROUTES` redirects to `/practice`). Standalone production build runs via `apps/web/scripts/start-production.ts` (pre-validates env before booting Next) in a multi-stage non-root (`node`, UID `1000`) image (`apps/web/Dockerfile`), exposing `/api/health` and DB-checked `/api/ready`.
-- **`apps/worker`** — Standalone `pg-boss` worker bundled via `esbuild` in a multi-stage non-root (`node`, UID `1000`) image (`apps/worker/Dockerfile`). Executes background email notifications, Codeforces/GitHub sync jobs, readiness recomputation (with 60 s debounce) and quarterly snapshots, PDF export rendering (bytes purged after 5 min, metadata expired at 24 h), and daily maintenance purge jobs.
+- **`apps/web`** — Next.js `16.4.6` App Router + React `19.3.1` + Tailwind v4 + Radix UI. Uses `src/proxy.ts` for zone guards (`/app` student portal, `/admin` campus admin, `/hq` Super Admin, `/mfa/*` enforcement, legacy `308` redirects, `/blogs*` `410`, and `RESERVED_PRACTICE_ROUTES` redirects to `/practice`). Standalone production build runs via `apps/web/scripts/start-production.ts` (pre-validates env before booting Next) (deployed on Vercel since ADR-0009), exposing `/api/health` and DB-checked `/api/ready`.
+- **`apps/worker`** — Standalone `pg-boss` worker bundled via `esbuild`, run as a plain Node process (`pnpm -F worker start`; host to be chosen, ADR-0009). Executes background email notifications, Codeforces/GitHub sync jobs, readiness recomputation (with 60 s debounce) and quarterly snapshots, PDF export rendering (bytes purged after 5 min, metadata expired at 24 h), and daily maintenance purge jobs.
 - **`packages/db`** — Drizzle ORM schema across tenancy, identity/auth, students, academics, assessments, work/verification, platforms/GitHub/metrics, readiness/snapshots, opportunities, events/clubs/landing, exports, notifications, and operations. `40` migrations (`0000`–`0039`), including `0039_session_token_digests` (irreversible SHA-256 session-token digest backfill; never downgrade to plaintext-session code). Separate `release-migrate.ts` entry point uses `DATABASE_URL_MIGRATOR`; runtime `campus_app` role has no DDL rights and cannot `UPDATE`/`DELETE`/`TRUNCATE` `audit_log`. Guarded `db:reset:local` refuses non-local or non-`_dev`/`_test` databases; `seed:prod-bootstrap` seeds only `14` settings and `9` assessment types with `0` users/students.
 - **`packages/core`** — Domain logic and Data Access Layer (`dal/`), Better Auth integration (`auth/`), RBAC/ABAC authorization (`authz/`: `getViewer`, `can`, `scopeFor`, branded `Scope`, `action()`, `route-handler.ts`, `route-manifest.ts`, `audit-denied.ts`, field projectors), readiness scoring engine (`scoring/`), CSV/PDF export registry (`exports/`, 46 `ListDefinition`s + subject own-data export), dry-run/transactional CSV imports (`imports/`), structured pino logging with request-ID correlation and PII redaction (`log/`), and Sentry scrubbing (`observability/`).
 - **`packages/integrations`** — Provider adapter contracts (`adapters/`, `data-state.ts`, `sync/`), public-API Codeforces client + canary, and GitHub OAuth/sync client. LeetCode/CodeChef/GFG/HackerRank default to manual-verified mode.
@@ -65,8 +77,8 @@ pnpm TypeScript (`strict`) monorepo targeting Node `>=22.13` and PostgreSQL `>=1
 
 ### Operations runbooks (`docs/ops/`)
 
-- [`docs/ops/deploy.md`](docs/ops/deploy.md) — Staging release, separate migration step (`release-migrate.ts`), rolling rollout, migration `0039` constraints, and rollback procedure.
-- [`docs/ops/restore.md`](docs/ops/restore.md) — Encrypted logical backups (`age`), PITR target configuration, and recovery steps (RTO `4 h` / RPO `15 min` pending owner confirmation).
+- [`docs/ops/deploy.md`](docs/ops/deploy.md) — Vercel release, separate migration step (`release-migrate.ts`), migration `0039` constraints, and rollback procedure.
+- [`docs/ops/restore.md`](docs/ops/restore.md) — Supabase backups/PITR configuration to confirm, and recovery steps (RTO `4 h` / RPO `15 min` pending owner confirmation).
 - [`docs/ops/incident-response.md`](docs/ops/incident-response.md) — Triage, containment, severity escalation, and required OQ-14 operator contacts.
 - [`docs/ops/platform-api-breakage.md`](docs/ops/platform-api-breakage.md) — Inspecting `/hq/jobs`, preserving last-known-good metrics/freshness on Codeforces/GitHub outages, and manual-mode handling.
 - [`docs/ops/credential-rotation.md`](docs/ops/credential-rotation.md) — Inventory and rotation procedures for `BETTER_AUTH_SECRET`, DB, SMTP, GitHub, and Sentry credentials (noting no automatic MFA rekey tool).
@@ -75,8 +87,8 @@ pnpm TypeScript (`strict`) monorepo targeting Node `>=22.13` and PostgreSQL `>=1
 
 ### Automation, local production, ADRs, and QA
 
-- **CI/CD & scripts:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (checks, tests, ops tests, image builds), [`.github/workflows/release.yml`](.github/workflows/release.yml) (disabled-by-default manual release orchestration), [`scripts/release/rollout.sh`](scripts/release/rollout.sh), [`scripts/backup/pg-dump.sh`](scripts/backup/pg-dump.sh) (encrypted `age` dump, 30 daily / 12 monthly retention), [`scripts/backup/restore-drill.mjs`](scripts/backup/restore-drill.mjs), [`compose.production.yml`](compose.production.yml), and [`docs/production-local.md`](docs/production-local.md).
-- **Architecture Decision Records (`docs/adr/`):** [`0001`](docs/adr/0001-stack-and-monorepo.md) stack/monorepo, [`0002`](docs/adr/0002-postgresql-and-drizzle.md) PostgreSQL/Drizzle, [`0003`](docs/adr/0003-better-auth-and-db-sessions.md) Better Auth/DB sessions, [`0004`](docs/adr/0004-pg-boss-worker.md) pg-boss worker, [`0005`](docs/adr/0005-integration-policy.md) integration policy, [`0006`](docs/adr/0006-interview-practice-boundary.md) Interview Practice boundary, [`0007`](docs/adr/0007-postgresql-row-level-security.md) deferred PostgreSQL RLS, [`0008`](docs/adr/0008-audit-hash-chain.md) deferred optional audit hash-chain.
+- **CI/CD & setup:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (checks, tests, E2E with throwaway Postgres/Mailpit services), [`packages/db/setup/roles-and-database.sql`](packages/db/setup/roles-and-database.sql), [`docs/setup/supabase.md`](docs/setup/supabase.md), [`docs/setup/vercel.md`](docs/setup/vercel.md). The image builds, release workflow, rollout and backup scripts were removed with Docker (ADR-0009).
+- **Architecture Decision Records (`docs/adr/`):** [`0001`](docs/adr/0001-stack-and-monorepo.md) stack/monorepo, [`0002`](docs/adr/0002-postgresql-and-drizzle.md) PostgreSQL/Drizzle, [`0003`](docs/adr/0003-better-auth-and-db-sessions.md) Better Auth/DB sessions, [`0004`](docs/adr/0004-pg-boss-worker.md) pg-boss worker, [`0005`](docs/adr/0005-integration-policy.md) integration policy, [`0006`](docs/adr/0006-interview-practice-boundary.md) Interview Practice boundary, [`0007`](docs/adr/0007-postgresql-row-level-security.md) deferred PostgreSQL RLS, [`0008`](docs/adr/0008-audit-hash-chain.md) deferred optional audit hash-chain, [`0009`](docs/adr/0009-supabase-vercel-no-docker.md) Supabase + Vercel, no Docker.
 - **QA & final reports:** [`docs/qa/keyboard.md`](docs/qa/keyboard.md), [`docs/reports/phase-25-prompt-25.5.md`](docs/reports/phase-25-prompt-25.5.md), [`docs/reports/phase-25-final-audit.json`](docs/reports/phase-25-final-audit.json), [`docs/reports/phase-25-acceptance.json`](docs/reports/phase-25-acceptance.json), [`docs/reports/phase-25-restore-drill.json`](docs/reports/phase-25-restore-drill.json).
 
 ## 3. Deferred roadmap pointers (unimplemented in current build)
@@ -90,7 +102,7 @@ pnpm TypeScript (`strict`) monorepo targeting Node `>=22.13` and PostgreSQL `>=1
 
 Phase 25 cannot be marked `PASS` until the owner provides and verifies:
 
-1. **OQ-15** — Hosting, managed PostgreSQL provider, region, budget, independent encrypted backup storage, and provider rollout adapter implementation/rehearsal (`P25-AC-2`, `P25-AC-5`, `G-16`).
+1. **OQ-15** — Partly answered by ADR-0009 (Vercel + Supabase). Still open: region, budget/plan, PITR, worker host (`P25-AC-2`, `P25-AC-5`, `G-16`).
 2. **OQ-22** — Production SMTP/provider credentials in secret storage, verified sender, SPF/DKIM/DMARC DNS records, and institutional delivery test.
 3. **OQ-01** — Approved production student/staff email domain allowlists and production application domain/TLS configuration.
 4. **OQ-24** — Approved privacy, terms, help/about, consent, retention, and alumni-policy copy to replace the four draft banners (`P25-AC-4`).
@@ -101,7 +113,7 @@ Phase 25 cannot be marked `PASS` until the owner provides and verifies:
 ## 5. Local verification commands
 
 ```sh
-docker compose up -d
+mailpit &   # native; .env points at the Supabase dev/test projects (docs/setup/supabase.md)
 pnpm db:reset:local && pnpm db:migrate && pnpm db:seed:prod-bootstrap && pnpm db:seed:dev
 pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
 pnpm test:authz

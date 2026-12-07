@@ -23,17 +23,29 @@ staff, see and edit phone; fees are unchanged).
   correction actions are removed.
 - **Leaderboards cover every campus** for every student, with a "My campus" filter. The
   `leaderboard.studentScope` setting is gone.
-- **President blogs** (`/blogs`, `/admin/blogs`) and a **weekly presidents' meeting page**
-  (`/admin/meetings`, read-only `/hq/meetings`). Only the campus that added a meeting entry can
-  edit it.
+- **President blogs** (`/campus-blogs`, `/admin/blogs`, alongside community blogs at `/blogs`) and a
+  **weekly presidents' meeting page** (`/admin/meetings`, read-only `/hq/meetings`). Only the campus
+  that added a meeting entry can edit it.
 - **President handover** at `/admin/team`: the president gives access to an activated student on
   their campus and can remove access. They cannot remove themselves or the last holder. Fresh
   sign-in is required.
-- Migrations `0041_campus_manager_roles` (blog and meeting tables) and `0042_meeting_campus_index`.
+- Migrations `0041_blog_posts` (`blog_post`) and `0042_campus_manager_roles` (`campus_blog_post`,
+  `presidents_meeting`, `presidents_meeting_campus_idx`).
 
-Checks on 2026-12-07 (Docker Postgres 17): format, lint, typecheck, unit + DOM (889 passed),
-integration (419 passed, 64 files), build PASS. Playwright e2e: specs updated; not yet run, because
-a running `pnpm dev` blocks the e2e dev server (Next 16.4 allows one dev server per app folder).
+## Post-merge change: no Docker, Supabase + Vercel (2026-12-07, ADR-0009)
+
+Docker is removed for developers and users. Deleted: both compose files, `.dockerignore`, both
+Dockerfiles, `infra/`, `docs/production-local.md`, `scripts/backup/*`, `scripts/release/*`,
+`.github/workflows/release.yml` and the worker's Docker-only `standalone.mjs`. Database and file
+storage are Supabase only: one project per environment, each with an app database owned by
+`campus_owner` (`campus_msot_dev`, `campus_msot_test`), created by
+`packages/db/setup/roles-and-database.sql`. New env: `DB_RESET_ALLOWED_PROJECTS` (dev/test project
+refs the reset guard accepts; refused in production), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+New server-only helper `@campus-msot/core/storage` (`@supabase/supabase-js`). Web hosting is Vercel;
+the worker stays a plain Node process with its host still to be chosen. Development email uses
+native Mailpit. CI keeps throwaway Postgres/Mailpit service containers and drops image builds and
+backup-script checks. `pnpm perf` runs k6 natively. Setup: `docs/setup/supabase.md`,
+`docs/setup/vercel.md`. Open items: ADR-0009.
 
 ## Post-merge change: SGPA only (2026-12-07, merge of PR #1)
 
@@ -47,7 +59,7 @@ hackathons 10.
 
 Checks on 2026-12-07: format, lint, typecheck, unit + DOM tests (974 passed) and build PASS.
 **Not run** (no Docker on the merge machine): integration (`*.int.test.ts`) and Playwright e2e.
-Run `docker compose up -d && pnpm test && pnpm e2e` before deploying.
+Run `pnpm test && pnpm e2e` (Supabase dev/test projects + `mailpit`) before deploying.
 
 Planned follow-ups: built in "campus manager roles" above (fees/phone privacy dropped).
 

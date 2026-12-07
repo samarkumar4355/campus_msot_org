@@ -31,8 +31,8 @@ export default async function AdminBlogsPage({ searchParams }: Props) {
           <h1 className="text-2xl font-semibold">Blogs</h1>
           <p className="text-text-muted">
             Posts from {access.data.campusName}. They are public at{" "}
-            <Link className="underline" href="/blogs">
-              /blogs
+            <Link className="underline" href="/campus-blogs">
+              /campus-blogs
             </Link>{" "}
             as soon as you publish.
           </p>
@@ -52,7 +52,7 @@ export default async function AdminBlogsPage({ searchParams }: Props) {
                 </Link>
               </p>
               <p className="text-sm text-text-muted">
-                /blogs/{post.slug} · {DATE.format(post.publishedAt)}
+                /campus-blogs/{post.slug} · {DATE.format(post.publishedAt)}
               </p>
             </li>
           ))}

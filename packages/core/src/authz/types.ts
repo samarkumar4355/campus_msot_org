@@ -86,6 +86,7 @@ export type Module =
   | "review_notes"
   | "opportunities"
   | "events_clubs"
+  | "blogs"
   | "academics"
   | "readiness"
   | "admin_team"
@@ -96,7 +97,6 @@ export type Module =
   | "audit"
   | "integrations"
   | "reports"
-  | "blogs"
   | "meetings";
 
 export type ScopeIntent = "read" | "write";
@@ -136,6 +136,10 @@ export type Action =
   | "opportunities:manage_global"
   | "events_clubs:read"
   | "events_clubs:manage"
+  | "blogs:read"
+  | "blogs:create"
+  | "blogs:update"
+  | "blogs:delete"
   | "academics:read"
   | "academics:mutate"
   | "readiness:read"

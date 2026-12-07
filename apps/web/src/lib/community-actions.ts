@@ -28,7 +28,7 @@ const idForm = z.object({ id: z.uuid() });
 
 function refreshBlogs() {
   revalidatePath("/admin/blogs");
-  revalidatePath("/blogs", "layout");
+  revalidatePath("/campus-blogs", "layout");
 }
 function refreshMeetings() {
   revalidatePath("/admin/meetings");

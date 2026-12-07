@@ -54,7 +54,7 @@ export const REQUIRED_IN_PRODUCTION = [
 ] as const;
 
 const nonempty = z.string().trim().min(1);
-const localHosts = new Set(["localhost", "127.0.0.1", "[::1]", "host.docker.internal"]);
+const localHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
 const sentryDsn = z.string().refine((value) => {
   try {
     const url = new URL(value);
@@ -92,6 +92,26 @@ export const serverEnvSchema = z
     TEST_DATABASE_URL: optionalString(postgresUrl),
     /** Owner (`campus_owner`) connection to the same test database; used to migrate it. */
     TEST_DATABASE_URL_MIGRATOR: optionalString(postgresUrl),
+    /**
+     * Comma-separated Supabase project refs (the 20-character id in the project URL) of the DEV and
+     * TEST projects. `pnpm db:reset:local`, the test harness and e2e fixtures refuse any remote
+     * database outside this list. Never list a production project; refused in production.
+     */
+    DB_RESET_ALLOWED_PROJECTS: optionalString(
+      z
+        .string()
+        .regex(
+          /^[a-z0-9]{20}(,[a-z0-9]{20})*$/,
+          "must be comma-separated 20-character project refs",
+        ),
+    ),
+    /** Supabase project URL (https://<ref>.supabase.co). Used only for Supabase Storage. */
+    SUPABASE_URL: optionalString(z.url({ protocol: /^https$/ })),
+    /**
+     * Supabase service-role key. Server-only: it bypasses Storage policies, so it must never reach
+     * browser code or a NEXT_PUBLIC_ variable.
+     */
+    SUPABASE_SERVICE_ROLE_KEY: optionalString(nonempty),
     LOG_LEVEL: optionalString(z.enum(LOG_LEVELS)).default("info"),
     /** Enables development-only routes such as the component gallery. Refused in production. */
     ENABLE_DEV_ROUTES: optionalString(booleanFlag).default(false),
@@ -119,7 +139,7 @@ export const serverEnvSchema = z
     BETTER_AUTH_TELEMETRY_ENDPOINT: optionalString(
       z.never({ error: "must not be set (telemetry is not allowed)" }),
     ),
-    /** SMTP transport configuration (Mailpit locally; production provider in Phase 25). */
+    /** SMTP transport configuration (native Mailpit locally; production provider in Phase 25). */
     SMTP_HOST: optionalString(z.string().trim().min(1)),
     SMTP_PORT: optionalString(portNumber),
     SMTP_USER: optionalString(z.string().min(1)),
@@ -173,6 +193,13 @@ export const serverEnvSchema = z
           message: "must be an HTTPS origin (HTTP is local-only)",
         });
       }
+    }
+    if (env.DB_RESET_ALLOWED_PROJECTS) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["DB_RESET_ALLOWED_PROJECTS"],
+        message: "must not be set in production",
+      });
     }
     if (env.ENABLE_DEV_ROUTES) {
       ctx.addIssue({

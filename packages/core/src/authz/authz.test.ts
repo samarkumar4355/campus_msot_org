@@ -561,6 +561,7 @@ describe("Field registry and project()", () => {
       "landing_card",
       // Campus content, not student records: the DAL returns fixed DTOs (blogs are public).
       "blog_post",
+      "campus_blog_post",
       "presidents_meeting",
     ]);
 

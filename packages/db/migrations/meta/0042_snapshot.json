@@ -1,6 +1,6 @@
 {
-  "id": "72b17ead-6ffe-4438-8ceb-da17c2be9bb3",
-  "prevId": "63836805-aac8-48d7-8631-bc02d3df1349",
+  "id": "1af2ee89-93e3-4cc5-8d99-c3625fc59a2a",
+  "prevId": "ce7e54be-0882-4d14-9938-74fe1f4204aa",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -8940,8 +8940,8 @@
       },
       "isRLSEnabled": false
     },
-    "public.blog_post": {
-      "name": "blog_post",
+    "public.campus_blog_post": {
+      "name": "campus_blog_post",
       "schema": "",
       "columns": {
         "id": {
@@ -9009,8 +9009,8 @@
         }
       },
       "indexes": {
-        "blog_post_published_idx": {
-          "name": "blog_post_published_idx",
+        "campus_blog_post_published_idx": {
+          "name": "campus_blog_post_published_idx",
           "columns": [
             {
               "expression": "published_at",
@@ -9024,8 +9024,8 @@
           "method": "btree",
           "with": {}
         },
-        "blog_post_campus_idx": {
-          "name": "blog_post_campus_idx",
+        "campus_blog_post_campus_idx": {
+          "name": "campus_blog_post_campus_idx",
           "columns": [
             {
               "expression": "campus_id",
@@ -9047,9 +9047,9 @@
         }
       },
       "foreignKeys": {
-        "blog_post_campus_id_campus_id_fk": {
-          "name": "blog_post_campus_id_campus_id_fk",
-          "tableFrom": "blog_post",
+        "campus_blog_post_campus_id_campus_id_fk": {
+          "name": "campus_blog_post_campus_id_campus_id_fk",
+          "tableFrom": "campus_blog_post",
           "tableTo": "campus",
           "columnsFrom": [
             "campus_id"
@@ -9060,9 +9060,9 @@
           "onDelete": "no action",
           "onUpdate": "no action"
         },
-        "blog_post_author_user_id_user_id_fk": {
-          "name": "blog_post_author_user_id_user_id_fk",
-          "tableFrom": "blog_post",
+        "campus_blog_post_author_user_id_user_id_fk": {
+          "name": "campus_blog_post_author_user_id_user_id_fk",
+          "tableFrom": "campus_blog_post",
           "tableTo": "user",
           "columnsFrom": [
             "author_user_id"
@@ -9076,8 +9076,8 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "blog_post_slug_key": {
-          "name": "blog_post_slug_key",
+        "campus_blog_post_slug_key": {
+          "name": "campus_blog_post_slug_key",
           "nullsNotDistinct": false,
           "columns": [
             "slug"
@@ -9086,9 +9086,9 @@
       },
       "policies": {},
       "checkConstraints": {
-        "blog_post_slug_format_check": {
-          "name": "blog_post_slug_format_check",
-          "value": "\"blog_post\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'"
+        "campus_blog_post_slug_format_check": {
+          "name": "campus_blog_post_slug_format_check",
+          "value": "\"campus_blog_post\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$'"
         }
       },
       "isRLSEnabled": false
@@ -9249,6 +9249,162 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.blog_post": {
+      "name": "blog_post",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "excerpt": {
+          "name": "excerpt",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content": {
+          "name": "content",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tags": {
+          "name": "tags",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "cover_image": {
+          "name": "cover_image",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "author_id": {
+          "name": "author_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "blog_post_created_at_idx": {
+          "name": "blog_post_created_at_idx",
+          "columns": [
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "blog_post_author_id_created_at_idx": {
+          "name": "blog_post_author_id_created_at_idx",
+          "columns": [
+            {
+              "expression": "author_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "blog_post_author_id_user_id_fk": {
+          "name": "blog_post_author_id_user_id_fk",
+          "tableFrom": "blog_post",
+          "tableTo": "user",
+          "columnsFrom": [
+            "author_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "blog_post_slug_key": {
+          "name": "blog_post_slug_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "blog_post_slug_format_check": {
+          "name": "blog_post_slug_format_check",
+          "value": "\"blog_post\".\"slug\" ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$' AND char_length(\"blog_post\".\"slug\") BETWEEN 2 AND 180"
+        },
+        "blog_post_title_check": {
+          "name": "blog_post_title_check",
+          "value": "char_length(trim(\"blog_post\".\"title\")) BETWEEN 1 AND 200"
+        },
+        "blog_post_excerpt_check": {
+          "name": "blog_post_excerpt_check",
+          "value": "char_length(trim(\"blog_post\".\"excerpt\")) BETWEEN 1 AND 500"
+        },
+        "blog_post_content_check": {
+          "name": "blog_post_content_check",
+          "value": "char_length(trim(\"blog_post\".\"content\")) >= 1"
+        },
+        "blog_post_cover_image_url_check": {
+          "name": "blog_post_cover_image_url_check",
+          "value": "\"blog_post\".\"cover_image\" IS NULL OR \"blog_post\".\"cover_image\" ~ '^https?://[^[:space:]]+$'"
+        }
+      },
       "isRLSEnabled": false
     }
   },

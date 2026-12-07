@@ -54,7 +54,7 @@ export function BlogForm({ post }: { readonly post?: BlogFormValues }) {
       />
       <Input
         label="Web address"
-        hint="Lowercase letters, numbers and hyphens, for example tech-club-hackathon-recap. The post appears at /blogs/<web address>."
+        hint="Lowercase letters, numbers and hyphens, for example tech-club-hackathon-recap. The post appears at /campus-blogs/<web address>."
         required
         maxLength={80}
         {...field(state, prefix, "slug", post?.slug)}

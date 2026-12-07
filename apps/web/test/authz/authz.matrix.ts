@@ -432,7 +432,7 @@ const MATRIX_ROWS: readonly AuthzMatrixRow[] = [
     outcomes: { ...outcomesForAll("deny"), caG: "allow", presG: "allow", caJ: "404", sa: "allow" },
   },
   // President blogs (public) and the weekly presidents' meeting.
-  ...["route.public.blogs", "route.public.blog_detail"].map((key) => ({
+  ...["route.public.campus_blogs", "route.public.campus_blog_detail"].map((key) => ({
     key,
     kind: "route" as const,
     module: "blogs" as const,
@@ -580,6 +580,30 @@ const MATRIX_ROWS: readonly AuthzMatrixRow[] = [
     notes: "Active campus public projector only; inactive campuses return 404.",
   },
   { key: "route.public.practice", kind: "route", module: "practice", outcomes: PUBLIC_ALLOW_ALL },
+  {
+    key: "route.public.blogs",
+    kind: "route",
+    module: "blogs",
+    outcomes: PUBLIC_ALLOW_ALL,
+  },
+  {
+    key: "route.public.blogs_new",
+    kind: "route",
+    module: "blogs",
+    outcomes: PUBLIC_ALLOW_ALL,
+  },
+  {
+    key: "route.public.blog_detail",
+    kind: "route",
+    module: "blogs",
+    outcomes: PUBLIC_ALLOW_ALL,
+  },
+  {
+    key: "route.public.blog_edit",
+    kind: "route",
+    module: "blogs",
+    outcomes: PUBLIC_ALLOW_ALL,
+  },
   {
     key: "route.public.events",
     kind: "route",
@@ -1002,6 +1026,32 @@ const MATRIX_ROWS: readonly AuthzMatrixRow[] = [
       campus_admin_student: ME_API_AUTHENTICATED_FORBIDDEN_KEYS,
       campus_admin_staff: ME_API_AUTHENTICATED_FORBIDDEN_KEYS,
       super_admin: ME_API_AUTHENTICATED_FORBIDDEN_KEYS,
+    },
+  },
+  {
+    key: "api.blogs",
+    kind: "route",
+    module: "blogs",
+    outcomes: PUBLIC_ALLOW_ALL,
+    forbiddenKeys: {
+      anonymous: PUBLIC_API_FORBIDDEN_KEYS,
+      members: PUBLIC_API_FORBIDDEN_KEYS,
+      campus_admin_student: PUBLIC_API_FORBIDDEN_KEYS,
+      campus_admin_staff: PUBLIC_API_FORBIDDEN_KEYS,
+      super_admin: PUBLIC_API_FORBIDDEN_KEYS,
+    },
+  },
+  {
+    key: "api.blogs.item",
+    kind: "route",
+    module: "blogs",
+    outcomes: PUBLIC_ALLOW_ALL,
+    forbiddenKeys: {
+      anonymous: PUBLIC_API_FORBIDDEN_KEYS,
+      members: PUBLIC_API_FORBIDDEN_KEYS,
+      campus_admin_student: PUBLIC_API_FORBIDDEN_KEYS,
+      campus_admin_staff: PUBLIC_API_FORBIDDEN_KEYS,
+      super_admin: PUBLIC_API_FORBIDDEN_KEYS,
     },
   },
   {
