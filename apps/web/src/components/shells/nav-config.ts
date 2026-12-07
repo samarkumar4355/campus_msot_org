@@ -29,6 +29,7 @@ export const PUBLIC_NAV: readonly NavItem[] = [
     deliveredBy: "Phase 5 (placeholder; full module deferred, prompts.md §12)",
   },
   { id: "events", label: "Events", href: "/events", status: "live", deliveredBy: "Phase 19" },
+  { id: "blogs", label: "Blogs", href: "/blogs", status: "live", deliveredBy: "Blog" },
 ];
 
 /** The header's call to action. */

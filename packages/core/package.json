@@ -41,6 +41,7 @@
     "./opportunities": "./src/opportunities/index.ts",
     "./events": "./src/events/index.ts",
     "./events/input": "./src/events/input.ts",
+    "./blogs": "./src/blogs/index.ts",
     "./clubs": "./src/clubs/index.ts",
     "./clubs/input": "./src/clubs/input.ts",
     "./landing": "./src/landing/index.ts",

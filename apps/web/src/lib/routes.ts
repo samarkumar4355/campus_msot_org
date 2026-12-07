@@ -4,6 +4,7 @@ export const PUBLIC_ROUTES = [
   "/",
   "/practice",
   "/events",
+  "/blogs",
   "/campuses",
   "/about",
   "/help",

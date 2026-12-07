@@ -86,7 +86,7 @@ export function proxy(request: NextRequest) {
   const noIndex = isNoIndexPath(pathname);
 
   log.info({ event: "http.request", requestId, method: request.method }, "request received");
-  if (pathname.startsWith("/blogs")) {
+  if (pathname === "/blogs-old" || pathname.startsWith("/blogs-old/")) {
     const response = new NextResponse("This page is no longer available.", { status: 410 });
     applySecurityHeaders(response.headers, { requestId, csp, isProd, noIndex: true });
     return response;

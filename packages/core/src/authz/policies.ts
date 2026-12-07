@@ -211,6 +211,27 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
     module: "events_clubs",
     allowedRoles: ["campus_admin", "super_admin"],
   },
+  "blogs:read": {
+    module: "blogs",
+    allowAnonymous: true,
+    allowIncompleteProfile: true,
+    allowedRoles: ["anonymous", "student", "campus_admin", "super_admin", "content_editor"],
+  },
+  "blogs:create": {
+    module: "blogs",
+    allowIncompleteProfile: true,
+    allowedRoles: ["student", "campus_admin", "super_admin", "content_editor"],
+  },
+  "blogs:update": {
+    module: "blogs",
+    allowIncompleteProfile: true,
+    allowedRoles: ["student", "campus_admin", "super_admin", "content_editor"],
+  },
+  "blogs:delete": {
+    module: "blogs",
+    allowIncompleteProfile: true,
+    allowedRoles: ["campus_admin", "super_admin"],
+  },
   "academics:read": {
     module: "academics",
     allowedRoles: ["student", "campus_admin", "super_admin"],

@@ -288,6 +288,13 @@
       "when": 1796625542264,
       "tag": "0040_sgpa_only",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796642426122,
+      "tag": "0041_blog_posts",
+      "breakpoints": true
     }
   ]
 }
