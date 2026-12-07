@@ -350,6 +350,22 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
     module: "meetings",
     allowedRoles: ["campus_admin"],
   },
+  // Products: every signed-in member reads all campuses' products. The owner student edits their
+  // own; the president of the owner's campus edits, hides or deletes it. HQ is view-only.
+  "products:read": {
+    module: "products",
+    allowedRoles: ["student", "campus_admin", "super_admin"],
+    openToAllCampuses: true,
+  },
+  "products:mutate_own": {
+    module: "products",
+    allowedRoles: ["student"],
+    requireOwnership: true,
+  },
+  "products:moderate": {
+    module: "products",
+    allowedRoles: ["campus_admin"],
+  },
 };
 
 function deny(layer: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8, reason: DenyReason, message: string): Decision {

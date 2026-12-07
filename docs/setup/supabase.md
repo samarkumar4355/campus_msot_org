@@ -85,9 +85,17 @@ If migration 0000 fails on `CREATE EXTENSION`, report it (ADR-0009, open item 3)
 
 ## 5. Storage
 
-In the dev project open **Storage** and create the buckets a feature needs (none exist yet). Keep
-buckets **private** unless the files are meant to be public; the app hands out short-lived signed
-URLs through `@campus-msot/core/storage`. Create the same buckets in production at launch.
+In the dev project open **Storage** and create the buckets a feature needs. Keep buckets
+**private** unless the files are meant to be public; the app hands out short-lived signed URLs
+through `@campus-msot/core/storage`. Create the same buckets in production at launch.
+
+| Bucket          | Access  | Used by                                                                |
+| --------------- | ------- | ---------------------------------------------------------------------- |
+| `product-media` | Private | Product logos (≤1 MB) and screenshots (≤2 MB, up to 5): PNG, JPG, WebP |
+
+Product images are shown through 10-minute signed URLs, so the web app's Content Security Policy
+allows images from `SUPABASE_URL`. Without `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` the product
+pages still work, just without images, and uploads show "Image storage is not available".
 
 ## 6. Share access with the team
 

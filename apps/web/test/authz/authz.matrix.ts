@@ -463,6 +463,61 @@ const MATRIX_ROWS: readonly AuthzMatrixRow[] = [
     module: "meetings" as const,
     outcomes: CAMPUS_MANAGER_ACTION_OUTCOMES,
   })),
+  // Products: members read every campus's products in /app, presidents in /admin, HQ in /hq.
+  ...[
+    "route.app.products",
+    "route.app.products_new",
+    "route.app.product_detail",
+    "route.app.product_edit",
+  ].map((key): AuthzMatrixRow => ({
+    key,
+    kind: "route",
+    module: "products",
+    outcomes: {
+      anon: "redirect_login",
+      stuG1: "allow",
+      stuG2: "allow",
+      stuG3: "allow",
+      stuJ1: "allow",
+      caG: "deny",
+      presG: "allow",
+      caJ: "deny",
+      sa: "deny",
+    },
+  })),
+  ...["route.admin.products", "route.admin.product_detail"].map((key) => ({
+    key,
+    kind: "route" as const,
+    module: "products" as const,
+    outcomes: ADMIN_ROUTE_OUTCOMES,
+  })),
+  ...["route.hq.products", "route.hq.product_detail"].map((key) => ({
+    key,
+    kind: "route" as const,
+    module: "products" as const,
+    outcomes: HQ_ROUTE_OUTCOMES,
+  })),
+  {
+    key: "product.create",
+    kind: "action",
+    module: "products",
+    outcomes: OWN_HANDLE_OUTCOMES,
+    notes: "Students (and a president with a student record) add their own products.",
+  },
+  ...[
+    "product.update",
+    "product.visibility",
+    "product.delete",
+    "product.image_upload",
+    "product.image_remove",
+  ].map((key) => ({
+    key,
+    kind: "action" as const,
+    module: "products" as const,
+    outcomes: { ...AUTH_REQUIRED_ACTION_OUTCOMES, sa: "deny" as const },
+    notes:
+      "Probe seeds the viewer's own product (students) or one on the admin's campus; HQ is view-only.",
+  })),
   ...["team.handover", "team.revoke"].map((key) => ({
     key,
     kind: "action" as const,

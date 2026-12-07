@@ -97,6 +97,22 @@ export default async function MemberHomePage() {
           </Link>
         </div>
       </section>
+      <section aria-labelledby="products-heading" className="space-y-2">
+        <h2 id="products-heading" className="text-xl font-semibold">
+          Products
+        </h2>
+        <p className="text-sm text-text-muted">
+          See what students across every campus are building, and share your own.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <Link href="/app/products" className="text-accent-text underline">
+            Browse products
+          </Link>
+          <Link href="/app/products/new" className="text-accent-text underline">
+            Add your product
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
