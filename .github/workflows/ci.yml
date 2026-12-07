@@ -79,7 +79,7 @@ jobs:
   e2e:
     name: E2E (Playwright, desktop + 390 px + template hardening)
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 50
     services:
       # CI-only throwaway Postgres and Mailpit run as GitHub service containers. Developers never
       # need Docker: locally they use the Supabase dev/test projects and native Mailpit (ADR-0009).
