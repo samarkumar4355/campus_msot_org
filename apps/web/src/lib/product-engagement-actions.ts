@@ -12,6 +12,7 @@ import {
   replyReviewAction,
   reportProductAction,
   resolveReportAction,
+  restoreReviewAction,
   saveReviewAction,
   setReviewVisibilityAction,
   voteProductAction,
@@ -88,7 +89,27 @@ export async function deleteReviewFormAction(_prev: FormState, form: FormData): 
       return result;
     },
     {
-      successPath: (result) => memberPath(result, "review_deleted", "#reviews"),
+      // The product page offers Undo for the review named in `undo`.
+      successPath: (result) => `${memberPath(result, "review_deleted")}&undo=${result.id}#reviews`,
+      reauthNext: "/app/products",
+    },
+  );
+}
+
+export async function restoreReviewFormAction(
+  _prev: FormState,
+  form: FormData,
+): Promise<FormState> {
+  return submitForm(
+    reviewTargetForm,
+    form,
+    async (input) => {
+      const result = await restoreReviewAction(input, { headers: await headers() });
+      refresh();
+      return result;
+    },
+    {
+      successPath: (result) => memberPath(result, "review_restored", "#reviews"),
       reauthNext: "/app/products",
     },
   );

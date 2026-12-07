@@ -18,6 +18,8 @@ export interface NavItem {
   status: NavStatus;
   /** Which phase or module makes this entry live (documentation for later phases). */
   deliveredBy: string;
+  /** Left out of the phone bottom tab bar, which keeps the five plan.md §15.2 tabs. */
+  desktopOnly?: boolean;
 }
 
 export const PUBLIC_NAV: readonly NavItem[] = [
@@ -55,7 +57,10 @@ export const PUBLIC_FOOTER_NAV: readonly NavItem[] = [
   { id: "terms", label: "Terms", href: "/terms", status: "live", deliveredBy: "Phase 5" },
 ];
 
-/** Student portal; on mobile these five are the bottom tab bar (plan.md §15.2). */
+/**
+ * Student portal. On phones the entries without `desktopOnly` are the bottom tab bar: the five
+ * plan.md §15.2 tabs. Products is reached there from the Overview page.
+ */
 export const MEMBER_NAV: readonly NavItem[] = [
   {
     id: "overview",
@@ -84,6 +89,14 @@ export const MEMBER_NAV: readonly NavItem[] = [
     href: "/app/opportunities",
     status: "live",
     deliveredBy: "Phase 18",
+  },
+  {
+    id: "products",
+    label: "Products",
+    href: "/app/products",
+    status: "live",
+    deliveredBy: "Products (2026-12)",
+    desktopOnly: true,
   },
   { id: "me", label: "Me", href: "/app/me/profile", status: "live", deliveredBy: "Phase 10" },
 ];

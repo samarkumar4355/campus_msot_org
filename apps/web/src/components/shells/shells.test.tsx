@@ -86,6 +86,7 @@ describe("nav config", () => {
       "/hq/meetings",
       "/admin/products",
       "/hq/products",
+      "/app/products",
       "/admin/rankings/leetcode",
       "/hq/rankings/leetcode",
       "/hq/jobs",
@@ -129,7 +130,7 @@ describe("nav config", () => {
   });
 
   it("the member bottom bar has the five plan.md §15.2 tabs", () => {
-    expect(MEMBER_NAV.map((i) => i.label)).toEqual([
+    expect(MEMBER_NAV.filter((i) => !i.desktopOnly).map((i) => i.label)).toEqual([
       "Overview",
       "Programming",
       "Open Source",
@@ -229,7 +230,11 @@ describe("shells", () => {
   });
 
   it("MemberShell: live entries become links with aria-current, plus a bottom tab bar", async () => {
-    const nav = [live("overview", "/app"), live("programming", "/app/programming")];
+    const nav = [
+      live("overview", "/app"),
+      live("programming", "/app/programming"),
+      { ...live("products", "/app/products"), desktopOnly: true },
+    ];
     const { container } = render(
       <MemberShell pathname="/app/programming/leetcode" nav={nav}>
         <h1>Programming</h1>
@@ -242,7 +247,9 @@ describe("shells", () => {
     expect(within(tabs).getByRole("link", { name: "Live overview" })).not.toHaveAttribute(
       "aria-current",
     );
-    expect(screen.getByRole("navigation", { name: "Portal" })).toBeInTheDocument();
+    const portal = screen.getByRole("navigation", { name: "Portal" });
+    expect(within(portal).getByRole("link", { name: "Live products" })).toBeInTheDocument();
+    expect(within(tabs).queryByRole("link", { name: "Live products" })).toBeNull();
     await expectNoSeriousAxeViolations(container);
   });
 

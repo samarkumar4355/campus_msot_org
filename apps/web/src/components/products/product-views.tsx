@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import type { ProductCard, ProductDetail } from "@campus-msot/core/products";
 
+import { ProductImage } from "@/components/products/product-image";
 import { SafeExternalLink } from "@/components/ui/safe-external-link";
 import {
   CATEGORY_LABELS,
@@ -25,9 +26,12 @@ function Logo({ name, url, size }: { name: string; url?: string; size: "sm" | "l
       </div>
     );
   return (
-    // Signed Supabase URLs expire, so next/image caching does not apply.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={url} alt={`${name} logo`} className={`${box} shrink-0 rounded-card object-cover`} />
+    <ProductImage
+      src={url}
+      alt={`${name} logo`}
+      className={`${box} rounded-card object-cover`}
+      placeholderClassName={box}
+    />
   );
 }
 
@@ -53,7 +57,7 @@ export function ProductStats({
   readonly product: Pick<ProductCard, "score" | "reviewCount" | "averageRating">;
 }) {
   return (
-    <p className="text-sm text-text-muted">
+    <p className="text-sm text-text-muted tabular-nums">
       <span aria-label={`Score ${product.score}`}>▲ {product.score}</span>
       {" · "}
       {product.reviewCount
@@ -165,7 +169,7 @@ export function ProductGrid({
               size="sm"
             />
             <div className="min-w-0">
-              <p className="font-semibold [overflow-wrap:anywhere]">
+              <p className="font-semibold text-balance [overflow-wrap:anywhere]">
                 <Link className="underline" href={hrefFor(product)}>
                   {product.name}
                 </Link>
@@ -220,7 +224,9 @@ export function ProductDetailView({
           size="lg"
         />
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold [overflow-wrap:anywhere]">{product.name}</h1>
+          <h1 className="text-2xl font-semibold text-balance [overflow-wrap:anywhere]">
+            {product.name}
+          </h1>
           <p className="text-text-muted [overflow-wrap:anywhere]">{product.tagline}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <span className={pill}>{CATEGORY_LABELS[product.category]}</span>
@@ -243,12 +249,12 @@ export function ProductDetailView({
           {product.screenshots.map((shot) => {
             const url = imageUrls.get(shot.path);
             return url ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <ProductImage
                 key={shot.id}
                 src={url}
                 alt={`${product.name} screenshot ${shot.position + 1}`}
-                className="h-56 shrink-0 rounded-card border border-border-subtle object-contain"
+                className="h-56 rounded-card border border-border-subtle object-contain"
+                placeholderClassName="h-56 w-80"
               />
             ) : null;
           })}

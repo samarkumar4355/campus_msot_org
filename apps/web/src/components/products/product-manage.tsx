@@ -7,6 +7,7 @@ import {
   RemoveImageForm,
   VisibilityForm,
 } from "@/components/products/product-forms";
+import { ProductImage } from "@/components/products/product-image";
 import { productFormValues } from "@/lib/products-page";
 
 const MAX_SCREENSHOTS = 5;
@@ -35,11 +36,11 @@ export function ProductManage({
         <h2 className="text-xl font-semibold">Logo and screenshots</h2>
         <div className="flex flex-wrap items-start gap-4">
           {product.logoPath && imageUrls.get(product.logoPath) ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={imageUrls.get(product.logoPath)}
+            <ProductImage
+              src={imageUrls.get(product.logoPath) ?? ""}
               alt={`${product.name} logo`}
               className="size-20 rounded-card object-cover"
+              placeholderClassName="size-20"
             />
           ) : null}
           <div className="flex flex-col gap-2">
@@ -60,11 +61,11 @@ export function ProductManage({
             {product.screenshots.map((shot) => (
               <li key={shot.id} className="flex flex-col gap-1">
                 {imageUrls.get(shot.path) ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={imageUrls.get(shot.path)}
+                  <ProductImage
+                    src={imageUrls.get(shot.path) ?? ""}
                     alt={`Screenshot ${shot.position + 1}`}
                     className="h-32 rounded-card border border-border-subtle object-contain"
+                    placeholderClassName="h-32 w-48"
                   />
                 ) : (
                   <p className="text-sm text-text-muted">Screenshot {shot.position + 1}</p>

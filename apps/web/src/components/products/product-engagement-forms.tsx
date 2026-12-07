@@ -1,7 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useOptimistic } from "react";
 
+import { TAP_AREA } from "@/components/products/tap-area";
+import { Button } from "@/components/ui/button";
 import { Select, Textarea } from "@/components/ui/fields";
 import { FormStatusMessage, SubmitButton } from "@/components/ui/form";
 import { fieldError, initialFormState, submittedValue, type FormState } from "@/lib/form-state";
@@ -10,6 +12,7 @@ import {
   replyReviewFormAction,
   reportProductFormAction,
   resolveReportFormAction,
+  restoreReviewFormAction,
   reviewVisibilityFormAction,
   saveReviewFormAction,
   voteProductFormAction,
@@ -36,7 +39,23 @@ const REASON_OPTIONS = [
   { value: "other", label: "Other" },
 ];
 
-/** Upvote / downvote. Clicking your current vote again removes it. */
+type VoteState = {
+  readonly myVote: -1 | 0 | 1;
+  readonly upVotes: number;
+  readonly downVotes: number;
+};
+
+/** The counts after changing the viewer's vote to `value` (0 removes it). */
+function applyVote(current: VoteState, value: -1 | 0 | 1): VoteState {
+  const up = current.upVotes - (current.myVote === 1 ? 1 : 0) + (value === 1 ? 1 : 0);
+  const down = current.downVotes - (current.myVote === -1 ? 1 : 0) + (value === -1 ? 1 : 0);
+  return { myVote: value, upVotes: up, downVotes: down };
+}
+
+/**
+ * Upvote / downvote. Clicking your current vote again removes it. The buttons and counts change at
+ * once; if the server refuses, they go back and the error shows.
+ */
 export function VoteButtons({
   id,
   myVote,
@@ -49,29 +68,39 @@ export function VoteButtons({
   readonly downVotes: number;
 }) {
   const [state, formAction] = useActionState(voteProductFormAction, initialFormState);
+  const [vote, setVote] = useOptimistic<VoteState, -1 | 0 | 1>(
+    { myVote, upVotes, downVotes },
+    applyVote,
+  );
+  const submit = (form: FormData) => {
+    setVote(Number(form.get("value")) as -1 | 0 | 1);
+    formAction(form);
+  };
   return (
-    <form action={formAction} className="flex flex-col gap-2">
+    <form action={submit} className="flex flex-col gap-2">
       <FormStatusMessage state={state} />
       <input type="hidden" name="id" value={id} />
-      <div className="flex gap-2">
-        <SubmitButton
+      <div className="flex gap-2 tabular-nums">
+        <Button
+          type="submit"
           name="value"
-          value={myVote === 1 ? "0" : "1"}
-          variant={myVote === 1 ? "primary" : "secondary"}
-          size="sm"
-          aria-pressed={myVote === 1}
+          value={vote.myVote === 1 ? "0" : "1"}
+          variant={vote.myVote === 1 ? "primary" : "secondary"}
+          className="h-11"
+          aria-pressed={vote.myVote === 1}
         >
-          ▲ Upvote ({upVotes})
-        </SubmitButton>
-        <SubmitButton
+          ▲ Upvote ({vote.upVotes})
+        </Button>
+        <Button
+          type="submit"
           name="value"
-          value={myVote === -1 ? "0" : "-1"}
-          variant={myVote === -1 ? "primary" : "secondary"}
-          size="sm"
-          aria-pressed={myVote === -1}
+          value={vote.myVote === -1 ? "0" : "-1"}
+          variant={vote.myVote === -1 ? "primary" : "secondary"}
+          className="h-11"
+          aria-pressed={vote.myVote === -1}
         >
-          ▼ Downvote ({downVotes})
-        </SubmitButton>
+          ▼ Downvote ({vote.downVotes})
+        </Button>
       </div>
     </form>
   );
@@ -125,7 +154,7 @@ export function DeleteReviewForm({ reviewId }: { readonly reviewId: string }) {
       <FormStatusMessage state={state} />
       <input type="hidden" name="reviewId" value={reviewId} />
       <div>
-        <SubmitButton variant="ghost" size="sm" loadingText="Deleting…">
+        <SubmitButton variant="ghost" size="sm" className={TAP_AREA} loadingText="Deleting…">
           Delete my review
         </SubmitButton>
       </div>
@@ -154,7 +183,7 @@ export function ReplyForm({
         {...field(state, prefix, "reply", reply)}
       />
       <div>
-        <SubmitButton variant="secondary" size="sm" loadingText="Saving…">
+        <SubmitButton variant="secondary" size="sm" className={TAP_AREA} loadingText="Saving…">
           {reply ? "Update reply" : "Reply"}
         </SubmitButton>
       </div>
@@ -176,7 +205,9 @@ export function ReportForm({
   const prefix = `report-${reviewId ?? id}-`;
   return (
     <details className="text-sm">
-      <summary className="cursor-pointer text-text-muted underline">{label}</summary>
+      <summary className="inline-flex min-h-11 cursor-pointer items-center text-text-muted underline">
+        {label}
+      </summary>
       <form action={formAction} noValidate className="mt-2 flex flex-col gap-2">
         <FormStatusMessage
           state={state}
@@ -200,7 +231,7 @@ export function ReportForm({
           {...field(state, prefix, "note")}
         />
         <div>
-          <SubmitButton variant="secondary" size="sm" loadingText="Sending…">
+          <SubmitButton variant="secondary" size="sm" className={TAP_AREA} loadingText="Sending…">
             Send report
           </SubmitButton>
         </div>
@@ -223,7 +254,7 @@ export function ReviewVisibilityForm({
       <input type="hidden" name="reviewId" value={reviewId} />
       <input type="hidden" name="hidden" value={hidden ? "false" : "true"} />
       <div>
-        <SubmitButton variant="secondary" size="sm" loadingText="Saving…">
+        <SubmitButton variant="secondary" size="sm" className={TAP_AREA} loadingText="Saving…">
           {hidden ? "Show review" : "Hide review"}
         </SubmitButton>
       </div>
@@ -244,11 +275,39 @@ export function ResolveReportForm({
       <FormStatusMessage state={state} />
       <input type="hidden" name="reportId" value={reportId} />
       <div className="flex flex-wrap gap-2">
-        <SubmitButton name="resolution" value="hidden" variant="danger" size="sm">
+        <SubmitButton
+          name="resolution"
+          value="hidden"
+          variant="danger"
+          size="sm"
+          className={TAP_AREA}
+        >
           Hide {targetLabel}
         </SubmitButton>
-        <SubmitButton name="resolution" value="dismissed" variant="secondary" size="sm">
+        <SubmitButton
+          name="resolution"
+          value="dismissed"
+          variant="secondary"
+          size="sm"
+          className={TAP_AREA}
+        >
           Dismiss
+        </SubmitButton>
+      </div>
+    </form>
+  );
+}
+
+/** The Undo button shown after a student deletes their review. */
+export function RestoreReviewForm({ reviewId }: { readonly reviewId: string }) {
+  const [state, formAction] = useActionState(restoreReviewFormAction, initialFormState);
+  return (
+    <form action={formAction} className="flex flex-col gap-1">
+      <FormStatusMessage state={state} />
+      <input type="hidden" name="reviewId" value={reviewId} />
+      <div>
+        <SubmitButton variant="secondary" size="sm" className={TAP_AREA} loadingText="Restoring…">
+          Undo
         </SubmitButton>
       </div>
     </form>

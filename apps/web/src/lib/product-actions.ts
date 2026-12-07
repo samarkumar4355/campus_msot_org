@@ -13,6 +13,7 @@ import {
   productMemberInputSchema,
   removeProductFiles,
   removeProductImageAction,
+  restoreProductAction,
   setProductVisibilityAction,
   updateProductAction,
   uploadProductImageAction,
@@ -179,8 +180,32 @@ export async function deleteProductFormAction(
       return result;
     },
     {
-      successPath: () =>
-        zone === "admin" ? "/admin/products?saved=deleted" : "/app/products?saved=deleted",
+      // The list page offers Undo for the product named in `undo`.
+      successPath: (result) => `/${zone}/products?saved=deleted&undo=${result.id}`,
+      reauthNext: "/app/products",
+    },
+  );
+}
+
+export async function restoreProductFormAction(
+  _prev: FormState,
+  form: FormData,
+): Promise<FormState> {
+  let zone: "app" | "admin" = "app";
+  return submitForm(
+    targetForm,
+    form,
+    async ({ id, zone: from }) => {
+      zone = from;
+      const result = await restoreProductAction({ id }, { headers: await headers() });
+      refresh();
+      return result;
+    },
+    {
+      successPath: (result) =>
+        zone === "admin"
+          ? `/admin/products/${result.id}?saved=restored`
+          : `/app/products/${result.slug}?saved=restored`,
       reauthNext: "/app/products",
     },
   );

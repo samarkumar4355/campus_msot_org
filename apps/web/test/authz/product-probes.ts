@@ -7,6 +7,8 @@ import {
   replyReviewAction,
   reportProductAction,
   resolveReportAction,
+  restoreProductAction,
+  restoreReviewAction,
   saveReviewAction,
   setReviewVisibilityAction,
   voteProductAction,
@@ -51,7 +53,11 @@ function otherStudentId(ctx: ProbeContext): string {
   return (own === fixtures.stuG1.studentId ? fixtures.stuG2 : fixtures.stuG1).studentId!;
 }
 
-async function seedProduct(ctx: ProbeContext, owner = ownerStudentId(ctx)) {
+async function seedProduct(
+  ctx: ProbeContext,
+  owner = ownerStudentId(ctx),
+  deletedAt: Date | null = null,
+) {
   const [row] = await ctx.tx
     .insert(schema.product)
     .values({
@@ -59,6 +65,7 @@ async function seedProduct(ctx: ProbeContext, owner = ownerStudentId(ctx)) {
       slug: `probe-${randomUUID().slice(0, 8)}`,
       ownerStudentId: owner,
       logoPath: "products/probe/logo.png",
+      deletedAt,
     })
     .returning();
   if (!row) throw new Error("Missing probe product");
@@ -75,10 +82,15 @@ async function ignoreStorage<T>(run: () => Promise<T>): Promise<T | null> {
   }
 }
 
-async function seedReview(ctx: ProbeContext, productId: string, studentId: string) {
+async function seedReview(
+  ctx: ProbeContext,
+  productId: string,
+  studentId: string,
+  deletedAt: Date | null = null,
+) {
   const [row] = await ctx.tx
     .insert(schema.productReview)
-    .values({ productId, studentId, rating: 4, body: "PROBE review" })
+    .values({ productId, studentId, rating: 4, body: "PROBE review", deletedAt })
     .returning();
   if (!row) throw new Error("Missing probe review");
   return row;
@@ -99,6 +111,10 @@ export const PRODUCT_ACTION_PROBES: Readonly<Record<string, Probe>> = {
   "product.delete": async (ctx) => {
     const product = await seedProduct(ctx);
     return deleteProductAction({ id: product.id }, probeDeps(ctx));
+  },
+  "product.restore": async (ctx) => {
+    const product = await seedProduct(ctx, ownerStudentId(ctx), new Date());
+    return restoreProductAction({ id: product.id }, probeDeps(ctx));
   },
   "product.image_upload": async (ctx) => {
     const product = await seedProduct(ctx);
@@ -130,6 +146,17 @@ export const PRODUCT_ACTION_PROBES: Readonly<Record<string, Probe>> = {
       reviewer ?? ctx.fixtures.fixtures.stuJ1.studentId!,
     );
     return deleteReviewAction({ reviewId: review.id }, probeDeps(ctx));
+  },
+  "product.review_restore": async (ctx) => {
+    const product = await seedProduct(ctx, otherStudentId(ctx));
+    const reviewer = ctx.viewer.authenticated ? ctx.viewer.student?.id : undefined;
+    const review = await seedReview(
+      ctx,
+      product.id,
+      reviewer ?? ctx.fixtures.fixtures.stuJ1.studentId!,
+      new Date(),
+    );
+    return restoreReviewAction({ reviewId: review.id }, probeDeps(ctx));
   },
   "product.review_reply": async (ctx) => {
     const product = await seedProduct(ctx);

@@ -123,7 +123,7 @@ export async function loadScoringInputs(
         liveUrl: schema.product.liveUrl,
         stage: schema.product.stage,
         reviews:
-          sql<number>`(select count(*) from ${schema.productReview} where ${schema.productReview.productId} = ${schema.product.id} and ${schema.productReview.studentId} <> ${schema.product.ownerStudentId})`.mapWith(
+          sql<number>`(select count(*) from ${schema.productReview} where ${schema.productReview.productId} = ${schema.product.id} and ${schema.productReview.studentId} <> ${schema.product.ownerStudentId} and ${schema.productReview.deletedAt} is null)`.mapWith(
             Number,
           ),
       })

@@ -6,10 +6,12 @@ import {
   DeleteReviewForm,
   ReplyForm,
   ReportForm,
+  RestoreReviewForm,
   ReviewForm,
   ReviewVisibilityForm,
   VoteButtons,
 } from "@/components/products/product-engagement-forms";
+import { Notice } from "@/components/ui/notice";
 
 const DATE = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "Asia/Kolkata" });
 
@@ -31,10 +33,13 @@ export function ProductReviews({
   productId,
   engagement,
   viewer,
+  deletedReview,
 }: {
   readonly productId: string;
   readonly engagement: ProductEngagement;
   readonly viewer: EngagementViewer;
+  /** Set right after the viewer deleted their review: shows Undo where they are looking. */
+  readonly deletedReview?: { readonly undoId: string | null };
 }) {
   const mine = viewer.studentId
     ? engagement.reviews.find((r) => r.studentId === viewer.studentId)
@@ -51,14 +56,24 @@ export function ProductReviews({
             downVotes={engagement.downVotes}
           />
         ) : (
-          <p className="text-text-muted">
+          <p className="text-text-muted tabular-nums">
             ▲ {engagement.upVotes} upvotes · ▼ {engagement.downVotes} downvotes
           </p>
         )}
         {viewer.canEngage ? <ReportForm id={productId} label="Report this product" /> : null}
       </section>
       <section id="reviews" className="flex flex-col gap-4">
-        <h2 className="text-xl font-semibold">Reviews ({engagement.reviews.length})</h2>
+        <h2 className="text-xl font-semibold tabular-nums">
+          Reviews ({engagement.reviews.length})
+        </h2>
+        {deletedReview ? (
+          <Notice>
+            <div className="flex flex-wrap items-center gap-3">
+              <span>Review deleted.</span>
+              {deletedReview.undoId ? <RestoreReviewForm reviewId={deletedReview.undoId} /> : null}
+            </div>
+          </Notice>
+        ) : null}
         {viewer.canEngage ? (
           <div className="rounded-card border border-border-subtle bg-card-bg p-4">
             <h3 className="mb-3 font-semibold">{mine ? "Your review" : "Write a review"}</h3>

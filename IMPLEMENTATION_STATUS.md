@@ -6,6 +6,21 @@
 | **Last updated**   | 2026-12-07 (upstream `7443518` pulled; Interview Practice changes reconciled)          |
 | **How to proceed** | Continue Interview Practice incrementally; resolve launch inputs before deployment.    |
 
+## Post-merge change: Products (2026-12-07, PRs #4, #5 and `feat/products-polish`)
+
+- **Products** (`/app/products`, `/admin/products`, `/hq/products`): students publish products
+  (optionally from a project) with logo, screenshots and team. The president of the owner's campus
+  edits, hides or deletes them; HQ only reads. Migration `0043_products`.
+- **Votes, reviews and reports.** Students vote, review (1–5 stars) and report on other students'
+  products, across campuses. The owner replies. Open reports show on `/admin/products` for the
+  owner's campus president. Products add to readiness: live link 0.5; launched with 3+ reviews from
+  others 0.5. Migration `0045_product_engagement`.
+- **Polish.** Skeletons on every Products page, instant votes, image placeholders, 44px touch areas
+  on small buttons, tabular counts, balanced titles. Deleting a product or your own review now
+  shows Undo (`product.restore`, `product.review_restore`); reviews are soft-deleted and a new
+  review from the same student revives the row without the old reply. Migration
+  `0046_product_review_soft_delete`.
+
 ## Post-merge change: campus manager roles (2026-12-07, branch `campus-roles`)
 
 Built the planned follow-ups, except fees/phone privacy, which the owner dropped (presidents, as
