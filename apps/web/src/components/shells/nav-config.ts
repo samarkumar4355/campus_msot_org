@@ -189,6 +189,13 @@ export const ADMIN_NAV: readonly NavItem[] = [
     status: "live",
     deliveredBy: "Weekly presidents' meeting (2026-12)",
   },
+  {
+    id: "products",
+    label: "Products",
+    href: "/admin/products",
+    status: "live",
+    deliveredBy: "Products (2026-12)",
+  },
   { id: "team", label: "Team", href: "/admin/team", status: "live", deliveredBy: "Phase 21" },
 ];
 
@@ -272,6 +279,14 @@ export const HQ_NAV: readonly NavItem[] = [
     status: "live",
     deliveredBy: "Weekly presidents' meeting (2026-12)",
   },
+  {
+    id: "products",
+    label: "Products",
+    href: "/hq/products",
+    status: "live",
+    deliveredBy: "Products (2026-12)",
+  },
+
   { id: "overview", label: "Overview", href: "/hq", status: "live", deliveredBy: "Phase 22" },
   {
     id: "campuses",

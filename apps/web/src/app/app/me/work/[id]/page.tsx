@@ -57,6 +57,14 @@ export default async function WorkDetailPage({ params, searchParams }: WorkDetai
         </p>
       </header>
       {query.saved === "1" ? <Notice>Saved.</Notice> : null}
+      {item.kind === "project" ? (
+        <Link
+          className="self-start text-accent-text underline"
+          href={`/app/products/new?fromProject=${item.id}`}
+        >
+          Publish as a product
+        </Link>
+      ) : null}
       {reviews.length ? (
         <section aria-label="Review history" className="flex flex-col gap-3">
           <h2 className="text-xl font-semibold">Review history</h2>

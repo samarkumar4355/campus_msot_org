@@ -97,7 +97,8 @@ export type Module =
   | "audit"
   | "integrations"
   | "reports"
-  | "meetings";
+  | "meetings"
+  | "products";
 
 export type ScopeIntent = "read" | "write";
 
@@ -164,7 +165,10 @@ export type Action =
   | "reports:read"
   | "blogs:manage"
   | "meetings:read"
-  | "meetings:manage";
+  | "meetings:manage"
+  | "products:read"
+  | "products:mutate_own"
+  | "products:moderate";
 
 export type Capability =
   "anonymous" | "student" | "campus_admin" | "super_admin" | "content_editor";

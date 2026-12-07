@@ -18,6 +18,7 @@ import { IMPORT_ACTION_PROBES } from "./import-probes";
 import { JOB_ACTION_PROBES } from "./jobs-probes";
 import { ONBOARDING_ACTION_PROBES } from "./onboarding-probes";
 import { OPPORTUNITY_ACTION_PROBES } from "./opportunity-probes";
+import { PRODUCT_ACTION_PROBES } from "./product-probes";
 import { SCORING_ACTION_PROBES } from "./scoring-probes";
 import { STUDENT_ACTION_PROBES } from "./student-probes";
 import { WORK_ACTION_PROBES } from "./work-probes";
@@ -54,4 +55,5 @@ export const ACTION_PROBES: Readonly<Record<string, Probe>> = {
   ...CLUB_AND_LANDING_ACTION_PROBES,
   ...JOB_ACTION_PROBES,
   ...COMMUNITY_ACTION_PROBES,
+  ...PRODUCT_ACTION_PROBES,
 };

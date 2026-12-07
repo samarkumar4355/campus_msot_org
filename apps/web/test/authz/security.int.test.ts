@@ -368,6 +368,12 @@ const ROUTE_IDENTIFIERS: Readonly<Record<string, string>> = {
   "route.admin.blogs_detail": "Blog ID; loaded only within the manager's own campus, else 404",
   "route.admin.meetings_detail":
     "Presidents' meeting ID; every campus manager reads it, only the adding campus edits it",
+  "route.app.product_detail":
+    "Product slug; every member reads published products, hidden ones only owner/president/HQ",
+  "route.app.product_edit": "Product slug; the edit page renders only for the owning student",
+  "route.admin.product_detail":
+    "Product ID; every president reads it, only the owner's campus president sees edit controls",
+  "route.hq.product_detail": "Product slug; HQ reads every product, read-only",
   "route.public.campus": "Public allowlisted campus slug; crawler covers real and missing slugs",
   "route.public.event_detail":
     "Public allowlisted event slug; crawler checks public visibility and speaker consent",

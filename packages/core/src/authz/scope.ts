@@ -305,9 +305,12 @@ export async function scopeFor(
     });
   }
 
-  // Leaderboards (programming and open source) are open to every student across all campuses;
-  // a campus filter narrows the view to "top in campus".
-  if ((module === "leaderboards" || module === "open_source") && intent === "read") {
+  // Leaderboards (programming and open source) and products are open to every student across all
+  // campuses; a campus filter narrows the view.
+  if (
+    (module === "leaderboards" || module === "open_source" || module === "products") &&
+    intent === "read"
+  ) {
     return buildScope({
       campusIds: "all",
       ownStudentId: viewer.student.id,
