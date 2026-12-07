@@ -68,7 +68,8 @@ export interface QueueItemKind {
   detail: (scope: Scope, id: string, db: Executor) => Promise<QueueDetail>;
   render: (detail: QueueDetail) => readonly QueueField[];
   reviewControls: (detail: QueueDetail) => readonly QueueControl[];
-  decisionHandler: (input: unknown, deps?: ActionRuntimeDeps) => Promise<unknown>;
+  /** Legacy review handler; work items publish without review, so it is optional. */
+  decisionHandler?: (input: unknown, deps?: ActionRuntimeDeps) => Promise<unknown>;
 }
 const registry = new Map<string, QueueItemKind>();
 export function registerQueueItemKind(kind: QueueItemKind): void {

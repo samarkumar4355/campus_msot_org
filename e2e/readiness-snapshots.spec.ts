@@ -71,9 +71,7 @@ test("HQ freezes and compares quarters; student sees own cohort timeline", async
     isMobile: mobile,
     hasTouch: mobile,
   });
-  const reviewerContext = await browser.newContext();
   const studentPage = await studentContext.newPage();
-  const reviewerPage = await reviewerContext.newPage();
   let projectId: string | null = null;
   try {
     await db.insert(schema.studentProfile).values({
@@ -150,7 +148,7 @@ test("HQ freezes and compares quarters; student sees own cohort timeline", async
     await studentPage.goto("/app");
     await expect(studentPage.getByText("No snapshot yet")).toHaveCount(0);
     const projectStep = studentPage.getByRole("link", {
-      name: "Submit a deployed project for review",
+      name: "Publish a deployed project",
     });
     await expect(projectStep).toBeVisible();
     await projectStep.click();
@@ -163,21 +161,11 @@ test("HQ freezes and compares quarters; student sees own cohort timeline", async
     await studentPage.getByLabel(/^Category/).selectOption("personal");
     await studentPage.getByLabel(/^Your role/).fill("Developer");
     await studentPage.getByLabel(/^Live URL/).fill(`https://demo.example.test/readiness-${tag}`);
-    await studentPage.getByRole("button", { name: "Submit for review" }).click();
-    await expect(studentPage.getByTestId("work-status")).toHaveText("In review");
+    // No approval step: the published project counts at the next recompute.
+    await studentPage.getByRole("button", { name: "Publish", exact: true }).click();
+    await expect(studentPage.getByTestId("work-status")).toHaveText("Published");
     projectId = new URL(studentPage.url()).pathname.split("/").at(-1) ?? null;
     if (!projectId) throw new Error("DEMO project ID missing");
-    await signIn(reviewerPage, reviewer);
-    await expect(reviewerPage).toHaveURL(/\/admin$/);
-    await reviewerPage.goto(
-      `/admin/verification?student=${student.id}&item=${projectId}&itemKind=project`,
-    );
-    await reviewerPage.getByLabel("Mentor rating", { exact: true }).fill("4");
-    await reviewerPage.getByLabel("Live link works").check();
-    await reviewerPage.getByRole("button", { name: "Verify", exact: true }).click();
-    await expect(
-      reviewerPage.getByRole("status").filter({ hasText: "Decision saved" }),
-    ).toBeVisible();
     await recomputeStudent(student.id, "2026-12-02", db, false);
     await recomputeRanks(db);
     const [verifiedScore] = await db
@@ -242,7 +230,6 @@ test("HQ freezes and compares quarters; student sees own cohort timeline", async
     ).toBe(false);
   } finally {
     await studentContext.close();
-    await reviewerContext.close();
     for (const label of [firstLabel, secondLabel]) {
       const [snapshot] = await db
         .select({ id: schema.readinessSnapshot.id })

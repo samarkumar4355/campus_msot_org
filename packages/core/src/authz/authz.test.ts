@@ -252,7 +252,7 @@ describe("plan.md §4.4 decision layers in can()", () => {
     const presIncomplete = makeCampusAdmin("president", CAMPUS_G, true);
     expect(can(presIncomplete, "students:read", { campusId: CAMPUS_G })).toMatchObject({
       allowed: true,
-      audience: "campus_admin_student",
+      audience: "campus_admin_staff",
       grantedBy: "campus_admin",
     });
   });
@@ -329,24 +329,15 @@ describe("plan.md §4.4 decision layers in can()", () => {
     });
   });
 
-  it("Layer 6: enforces cohort scope on student leaderboard & OSS reads", () => {
+  it("Leaderboard & OSS reads are open to students of every campus and batch", () => {
     const stu = makeStudentViewer();
-    expect(can(stu, "leaderboards:read", { campusId: CAMPUS_G, batchId: BATCH_G1 })).toMatchObject({
-      allowed: true,
-      audience: "members",
-    });
-    expect(can(stu, "leaderboards:read", { campusId: CAMPUS_G, batchId: BATCH_G2 })).toMatchObject({
-      allowed: false,
-      layer: 6,
-      reason: "cohort_scope_mismatch",
-    });
-    expect(
-      can(stu, "leaderboards:read", {
-        campusId: CAMPUS_G,
-        batchId: BATCH_G2,
-        leaderboardScope: "campus",
-      }),
-    ).toMatchObject({ allowed: true });
+    for (const action of ["leaderboards:read", "open_source:read"] as const) {
+      expect(can(stu, action, { campusId: CAMPUS_G, batchId: BATCH_G2 })).toMatchObject({
+        allowed: true,
+        audience: "members",
+      });
+      expect(can(stu, action, { campusId: CAMPUS_J })).toMatchObject({ allowed: true });
+    }
   });
 
   it("Layer 7: denies explicit requests for fields outside the viewer audience", () => {
@@ -362,21 +353,19 @@ describe("plan.md §4.4 decision layers in can()", () => {
       reason: "field_forbidden",
     });
 
+    // The President runs the campus manager account, so sees what campus staff see.
     const pres = makeCampusAdmin("president", CAMPUS_G);
     expect(can(pres, "students:read", { campusId: CAMPUS_G, fields: ["phone"] })).toMatchObject({
-      allowed: false,
-      layer: 7,
-      reason: "field_forbidden",
+      allowed: true,
+      audience: "campus_admin_staff",
     });
   });
 
   it("Layer 8: enforces administrative exceptions (SA-only, no self-verification, no self-grant mutation)", () => {
     const caG = makeCampusAdmin("campus_manager", CAMPUS_G);
-    expect(can(caG, "academics:mutate", { campusId: CAMPUS_G })).toMatchObject({
-      allowed: false,
-      layer: 8,
-      reason: "super_admin_only",
-    });
+    // SGPA is entered by the campus manager; HQ is view-only for it.
+    expect(can(caG, "academics:mutate", { campusId: CAMPUS_G })).toMatchObject({ allowed: true });
+    expect(can(makeSuperAdmin(), "academics:mutate")).toMatchObject({ allowed: false });
     expect(can(caG, "admin_team:manage", { campusId: CAMPUS_G })).toMatchObject({
       allowed: false,
       layer: 8,
@@ -437,7 +426,7 @@ describe("scopeFor() and DS-1 / DS-3 / DS-5 / DS-6", () => {
 
     const presG = makeCampusAdmin("president", CAMPUS_G, true);
     const presScope = await scopeFor(presG, "students", "read");
-    expect(presScope.audience).toBe("campus_admin_student");
+    expect(presScope.audience).toBe("campus_admin_staff");
     expect(presScope.campusIds).toEqual([CAMPUS_G]);
 
     // Phase 9: campus admins can obtain imports write scope for their own campus only.
@@ -452,7 +441,7 @@ describe("scopeFor() and DS-1 / DS-3 / DS-5 / DS-6", () => {
     });
   });
 
-  it("DS-3: applies directory.crossCampus and leaderboard.studentScope settings for students", async () => {
+  it("DS-3: applies directory.crossCampus; leaderboards are always all-campus for students", async () => {
     const stu = makeStudentViewer();
 
     const dirCross = await scopeFor(stu, "directory", "read", {
@@ -466,23 +455,11 @@ describe("scopeFor() and DS-1 / DS-3 / DS-5 / DS-6", () => {
     });
     expect(dirLocal.campusIds).toEqual([CAMPUS_G]);
 
-    const lbCohort = await scopeFor(stu, "leaderboards", "read", {
-      settings: { "leaderboard.studentScope": "cohort" },
-    });
-    expect(lbCohort.campusIds).toEqual([CAMPUS_G]);
-    expect(lbCohort.batchIds).toEqual([BATCH_G1]);
-
-    const lbCampus = await scopeFor(stu, "leaderboards", "read", {
-      settings: { "leaderboard.studentScope": "campus" },
-    });
-    expect(lbCampus.campusIds).toEqual([CAMPUS_G]);
-    expect(lbCampus.batchIds).toBeUndefined();
-
-    const lbAll = await scopeFor(stu, "leaderboards", "read", {
-      settings: { "leaderboard.studentScope": "all" },
-    });
-    expect(lbAll.campusIds).toBe("all");
-    expect(lbAll.batchIds).toBeUndefined();
+    for (const module of ["leaderboards", "open_source"] as const) {
+      const lb = await scopeFor(stu, module, "read");
+      expect(lb.campusIds).toBe("all");
+      expect(lb.batchIds).toBeUndefined();
+    }
   });
 
   it("DS-5 & DS-6 & public/error paths", async () => {
@@ -582,6 +559,9 @@ describe("Field registry and project()", () => {
       "oss_policy_version",
       "scoring_config_version",
       "landing_card",
+      // Campus content, not student records: the DAL returns fixed DTOs (blogs are public).
+      "blog_post",
+      "presidents_meeting",
     ]);
 
     const registeredTableSet = new Set<string>(

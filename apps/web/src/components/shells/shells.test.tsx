@@ -53,7 +53,16 @@ describe("nav config", () => {
   ];
 
   it("all planned entries name their phase and delivered routes are live", () => {
-    const liveIds = new Set(["sign-in", "practice", "events", "about", "help", "privacy", "terms"]);
+    const liveIds = new Set([
+      "sign-in",
+      "practice",
+      "events",
+      "blogs",
+      "about",
+      "help",
+      "privacy",
+      "terms",
+    ]);
     // Phase 6 ships /app; Phase 7 ships HQ structure/admins/settings; Phase 8 ships student lists.
     const liveHrefs = new Set([
       "/admin/reports",
@@ -70,9 +79,11 @@ describe("nav config", () => {
       "/hq/readiness/config",
       "/hq/readiness/snapshots",
       "/hq/academics",
-      "/admin/verification",
+      "/admin/academics",
+      "/admin/blogs",
+      "/admin/meetings",
+      "/hq/meetings",
       "/admin/rankings/leetcode",
-      "/hq/verification",
       "/hq/rankings/leetcode",
       "/hq/jobs",
       "/app/open-source",
@@ -143,11 +154,13 @@ describe("nav config", () => {
       "followup",
       "activity",
       "students",
-      "verification",
+      "sgpa",
       "readiness",
       "opportunities",
       "events",
       "clubs",
+      "blogs",
+      "meetings",
       "team",
     ]);
     expect(visibleNav(items, { includePlanned: true })).toHaveLength(items.length);
@@ -172,9 +185,10 @@ describe("shells", () => {
     expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    // Skip + Practice + Events + Sign In + 4 footer links = 8 live links.
+    // Skip + Practice + Events + Blogs + Sign In + 4 footer links = 9 live links.
     const links = screen.getAllByRole("link");
-    expect(links).toHaveLength(8);
+    expect(links).toHaveLength(9);
+    expect(screen.getByRole("link", { name: "Blogs" })).toHaveAttribute("href", "/blogs");
     expect(screen.getByRole("link", { name: "Student Sign In" })).toHaveAttribute("href", "/login");
     expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("href", "/practice");
     expect(screen.getByRole("link", { name: "Events" })).toHaveAttribute("href", "/events");
@@ -184,16 +198,16 @@ describe("shells", () => {
   it("PublicShell gallery mode shows planned entries as inert text and Practice/Events/Sign In as live links", () => {
     const navWithPlanned: NavItem[] = [
       ...PUBLIC_NAV,
-      { id: "blogs", label: "Blogs", href: "/blogs", status: "planned", deliveredBy: "OQ-19" },
+      { id: "future", label: "Future", href: "/future", status: "planned", deliveredBy: "Later" },
     ];
     render(
       <PublicShell pathname="/" includePlanned nav={navWithPlanned}>
         <p>x</p>
       </PublicShell>,
     );
-    const planned = screen.getByText("Blogs");
+    const planned = screen.getByText("Future");
     expect(planned.closest("a")).toBeNull();
-    expect(planned.closest("[aria-disabled='true']")).toHaveTextContent("Blogs(planned)");
+    expect(planned.closest("[aria-disabled='true']")).toHaveTextContent("Future(planned)");
 
     expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("href", "/practice");
     expect(screen.getByRole("link", { name: "Events" })).toHaveAttribute("href", "/events");

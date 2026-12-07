@@ -67,8 +67,7 @@ export function CampusOverviewView({ data, campusName, zone, followupRows }: Cam
   const totalStudents = new URLSearchParams(zone === "hq" ? { campusId: data.campusId } : {});
   for (const status of ["active", "invited", "inactive", "graduated", "transferred"])
     totalStudents.append("status", status);
-  const { students, profiles, readiness, coding, oss, verification, schedule, followup, activity } =
-    data;
+  const { students, profiles, readiness, coding, oss, schedule, followup, activity } = data;
   const leaderboardHref = (
     platform: OverviewCoding["platforms"][number]["platform"],
     batchId?: string,
@@ -310,7 +309,7 @@ export function CampusOverviewView({ data, campusName, zone, followupRows }: Cam
         ) : (
           <p>
             No measured coding scores yet. Linked accounts appear after their first successful sync
-            or verification.
+            or manual stats update.
           </p>
         )}
       </section>
@@ -351,33 +350,6 @@ export function CampusOverviewView({ data, campusName, zone, followupRows }: Cam
             value={oss.pendingDisqualifications}
             description="Disqualifications take effect immediately; there is no pending queue."
             href={href("open-source")}
-          />
-        </div>
-      </section>
-      <section aria-labelledby="verification-heading" className={panelClass}>
-        <h2 id="verification-heading" className="text-lg font-semibold">
-          Verification
-        </h2>
-        <div className={tilesClass}>
-          <OverviewTile
-            id="verification-pending"
-            label="Pending verification"
-            value={verification.pending}
-            description="Work, corrections and manual platform statistics"
-            href={href("verification", { status: "pending" })}
-          />
-          <OverviewTile
-            id="verification-oldest"
-            label="Oldest pending age"
-            value={verification.oldestDays}
-            unit="days"
-            href={href("verification", { status: "pending" })}
-          />
-          <OverviewTile
-            id="verification-overdue"
-            label="Older than 7 days"
-            value={verification.olderThanSeven}
-            href={href("verification", { status: "pending", olderThan: "7" })}
           />
         </div>
       </section>
@@ -456,7 +428,7 @@ export function CampusOverviewView({ data, campusName, zone, followupRows }: Cam
           label="Campus actions in 30 days"
           value={activity.count}
           href={href(zone === "admin" ? "activity" : "audit", { recentDays: "30" })}
-          description="Recent submissions, admin actions and verifications from the campus audit log."
+          description="Recent submissions and admin actions from the campus audit log."
         />
         <p className="text-sm text-text-muted">
           Latest {activity.recent.length} actions. This summary contains no before/after values.

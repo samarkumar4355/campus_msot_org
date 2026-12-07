@@ -65,7 +65,7 @@ describe("opportunity lifecycle", () => {
       "opportunity.lifecycle",
     );
   });
-  it("traces a campus internship from posting and student bookmark through closure and archive; HQ publishes to all", () =>
+  it("traces a campus internship from posting and student bookmark through closure and archive; HQ cannot post", () =>
     withRollback(async (db) => {
       const f = await seedAuthzFixtures(db);
       const campusAdmin = f.fixtures.caG.viewer;
@@ -135,26 +135,17 @@ describe("opportunity lifecycle", () => {
         (await db.select().from(schema.opportunity).where(eq(schema.opportunity.id, listing.id)))[0]
           ?.publishStatus,
       ).toBe("archived");
-      const hq = f.fixtures.sa.viewer;
-      const global = await createOpportunityAction(
-        {
-          fields: { ...validOpportunityFields, title: "DEMO All Campus Internship" },
-          targetCampusIds: [],
-          targetsAll: true,
-        },
-        { db, getViewer: () => Promise.resolve(hq) },
-      );
-      await setOpportunityStatusAction(
-        { id: global.id, status: "published" },
-        { db, getViewer: () => Promise.resolve(hq) },
-      );
-      expect(
-        (await getStudentOpportunity(student, studentScope, global.id, db, NOW)).opportunity.id,
-      ).toBe(global.id);
-      expect(
-        (await getStudentOpportunity(f.fixtures.stuJ1.viewer, otherScope, global.id, db, NOW))
-          .opportunity.id,
-      ).toBe(global.id);
+      // HQ is view-only: it no longer posts all-campus listings.
+      await expect(
+        createOpportunityAction(
+          {
+            fields: { ...validOpportunityFields, title: "DEMO All Campus Internship" },
+            targetCampusIds: [],
+            targetsAll: true,
+          },
+          { db, getViewer: () => Promise.resolve(f.fixtures.sa.viewer) },
+        ),
+      ).rejects.toMatchObject({ status: 403 });
     }));
   it("transitions at exact IST boundaries, archives at N days, and flags no-deadline listings after 60 days", () =>
     withRollback(async (db) => {

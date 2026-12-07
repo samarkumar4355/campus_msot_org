@@ -15,6 +15,8 @@ import {
   type FollowupQuery,
 } from "@campus-msot/core/list";
 
+import type { ReactNode } from "react";
+
 import { ExportMenu } from "@/components/exports/export-menu";
 import { formatAbsolute } from "@/lib/format-time";
 
@@ -144,22 +146,37 @@ export function FollowupView({ data, query, batches, reasonCodes }: FollowupView
 
 interface TeamViewProps {
   readonly rows: readonly CampusTeamRow[];
+  /** Signed-in user, so their own row has no remove button. */
+  readonly viewerUserId?: string;
+  /** Remove-access form per row (campus managers only). */
+  readonly renderRemove?: (row: CampusTeamRow) => ReactNode;
+  readonly children?: ReactNode;
 }
 const at = (value: string | null): string =>
   value ? formatAbsolute(new Date(value)) : "Not recorded";
-export function TeamView({ rows }: TeamViewProps) {
+export function TeamView({ rows, viewerUserId, renderRemove, children }: TeamViewProps) {
+  const canRemove = renderRemove !== undefined && rows.length > 1;
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">Campus team</h1>
       <ExportMenu csvHref="/api/v1/exports/team.csv" />
-      <p>Active campus-admin grants. Assignments are managed by Mirai HQ.</p>
+      <p>
+        People who run this campus. The president gives access to the next president and can remove
+        access, but the campus always keeps at least one campus manager.
+      </p>
       {rows.length ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Active campus administrator grants</caption>
             <thead>
               <tr>
-                {["Title", "Name", "Last login", "Last activity"].map((label) => (
+                {[
+                  "Title",
+                  "Name",
+                  "Last login",
+                  "Last activity",
+                  ...(canRemove ? ["Access"] : []),
+                ].map((label) => (
                   <th key={label} className="p-3" scope="col">
                     {label}
                   </th>
@@ -168,11 +185,19 @@ export function TeamView({ rows }: TeamViewProps) {
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.id} className="border-t border-border-subtle">
+                <tr key={row.id} className="border-t border-border-subtle align-top">
                   <td className="p-3">{ADMIN_TITLE_LABELS[row.title]}</td>
-                  <td className="p-3">{row.name}</td>
+                  <td className="p-3">
+                    {row.name}
+                    {row.userId === viewerUserId ? " (you)" : ""}
+                  </td>
                   <td className="p-3">{at(row.lastLogin)}</td>
                   <td className="p-3">{at(row.lastActivity)}</td>
+                  {canRemove ? (
+                    <td className="p-3">
+                      {row.userId === viewerUserId ? null : renderRemove(row)}
+                    </td>
+                  ) : null}
                 </tr>
               ))}
             </tbody>
@@ -181,6 +206,7 @@ export function TeamView({ rows }: TeamViewProps) {
       ) : (
         <p>No active campus administrators.</p>
       )}
+      {children}
     </div>
   );
 }

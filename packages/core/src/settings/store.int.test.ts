@@ -24,30 +24,30 @@ describe("getSetting / setSetting (system_setting)", () => {
   it("stores a validated value (upsert) with updated_by, and reads it back", () =>
     withRollback(async (db) => {
       const actor = (await makeUser(db)).id;
-      await setSetting(db, "leaderboard.studentScope", "campus", { updatedBy: actor });
-      await setSetting(db, "leaderboard.studentScope", "all", { updatedBy: actor });
-      await expect(getSetting(db, "leaderboard.studentScope")).resolves.toBe("all");
+      await setSetting(db, "opportunities.closingSoonDays", 10, { updatedBy: actor });
+      await setSetting(db, "opportunities.closingSoonDays", 12, { updatedBy: actor });
+      await expect(getSetting(db, "opportunities.closingSoonDays")).resolves.toBe(12);
       const rows = await db
         .select()
         .from(schema.systemSetting)
-        .where(eq(schema.systemSetting.key, "leaderboard.studentScope"));
+        .where(eq(schema.systemSetting.key, "opportunities.closingSoonDays"));
       expect(rows).toHaveLength(1);
       expect(rows[0]?.updatedBy).toBe(actor);
-      expect(rows[0]?.value).toBe("all");
+      expect(rows[0]?.value).toBe(12);
     }));
 
   it("rejects an invalid value without writing", () =>
     withRollback(async (db) => {
-      await expect(
-        setSetting(db, "leaderboard.studentScope", "public" as never),
-      ).rejects.toBeInstanceOf(SettingValidationError);
+      await expect(setSetting(db, "opportunities.closingSoonDays", 0)).rejects.toBeInstanceOf(
+        SettingValidationError,
+      );
       await expect(
         setSetting(db, "rateLimits.auth", {
           ...SETTINGS["rateLimits.auth"].default,
           loginPerEmail: { limit: 0, windowMinutes: 15 },
         }),
       ).rejects.toThrow(/loginPerEmail\.limit/);
-      await expect(getSetting(db, "leaderboard.studentScope")).resolves.toBe("cohort");
+      await expect(getSetting(db, "opportunities.closingSoonDays")).resolves.toBe(7);
     }));
 
   it("rejects an unknown key", () =>

@@ -101,37 +101,17 @@ export function DomainActiveForm({
   );
 }
 
-export function AccessForm({
-  crossCampus,
-  studentScope,
-}: {
-  crossCampus: boolean;
-  studentScope: string;
-}) {
+export function AccessForm({ crossCampus }: { crossCampus: boolean }) {
   const [state, formAction] = useActionState(updateAccessSettingsFormAction, initialFormState);
   const prefix = "access-";
   return (
     <form action={formAction} noValidate className="flex flex-col gap-3">
-      <FormStatusMessage
-        state={state}
-        fieldLabels={{ studentScope: "Leaderboard scope" }}
-        idPrefix={prefix}
-      />
+      <FormStatusMessage state={state} idPrefix={prefix} />
       <Checkbox
         id={`${prefix}crossCampus`}
         name="crossCampus"
         label="Students may browse permitted profile fields of other campuses (cross-campus directory)"
         defaultChecked={crossCampus}
-      />
-      <Select
-        label="Leaderboard scope for students"
-        required
-        options={[
-          { value: "cohort", label: "Cohort: own campus and batch (default)" },
-          { value: "campus", label: "Campus: own campus" },
-          { value: "all", label: "All campuses" },
-        ]}
-        {...field(state, prefix, "studentScope", studentScope)}
       />
       <div>
         <SubmitButton size="sm" loadingText="Saving…">

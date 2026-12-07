@@ -129,6 +129,17 @@ export function ProgrammingPageContent({ data }: { readonly data: ProgrammingLea
           </select>
         </label>
         <label className="text-sm">
+          Campus
+          <select
+            className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"
+            name="view"
+            defaultValue={query.filters.view ?? "all"}
+          >
+            <option value="all">All campuses</option>
+            <option value="campus">My campus ({ownRow.campusName})</option>
+          </select>
+        </label>
+        <label className="text-sm">
           Student name
           <input
             className="mt-1 block w-full rounded-control border border-border-strong bg-surface p-2 text-base sm:text-sm"

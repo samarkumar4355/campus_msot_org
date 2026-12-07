@@ -17,7 +17,7 @@ import {
   type ProvisionedUser,
 } from "./support/hq";
 
-test("follow-up reasons and CSV, read-only team, campus audit redaction, HQ filters and denied scopes", async ({
+test("follow-up reasons and CSV, campus team handover controls, campus audit redaction, HQ filters and denied scopes", async ({
   page,
 }, testInfo) => {
   test.setTimeout(180_000);
@@ -89,31 +89,6 @@ test("follow-up reasons and CSV, read-only team, campus audit redaction, HQ filt
       isActive: true,
       reason: "admission",
     });
-    const work = await db.transaction(async (tx) => {
-      const [item] = await tx
-        .insert(schema.workItem)
-        .values({
-          studentId: student.id,
-          campusId: campus.id,
-          title: `DEMO Audit Achievement ${tag}`,
-          kind: "achievement",
-          status: "pending",
-          submittedAt: new Date(),
-        })
-        .returning();
-      if (!item) throw new Error("Missing DEMO review fixture");
-      await tx.insert(schema.achievement).values({
-        workItemId: item.id,
-        description: "DEMO final audit review evidence",
-        issuer: "DEMO Campus",
-        eventName: "DEMO Campus Showcase",
-        achievedOn: "2026-12-01",
-        resultRank: "Finalist",
-        category: "other",
-        proofUrl: "https://example.test/proof",
-      });
-      return item;
-    });
     const audit = await writeAudit(
       {
         actor: { kind: "user", userId: admin.userId },
@@ -152,38 +127,6 @@ test("follow-up reasons and CSV, read-only team, campus audit redaction, HQ filt
 
     await signIn(page, admin);
     await expect(page).toHaveURL(/\/admin$/u);
-    const backlog = page.locator('[data-overview-tile="verification-pending"]');
-    await expect(backlog.locator("data")).toHaveAttribute("value", "1");
-    await backlog.getByRole("link").click();
-    await expect(
-      page.getByRole("heading", { name: "Verification queue", exact: true }),
-    ).toBeVisible();
-    await page.getByRole("link", { name: work.title, exact: true }).click();
-    await page.getByLabel("Private note", { exact: true }).fill(metaSecret);
-    await page.getByRole("button", { name: "Verify", exact: true }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Decision saved" })).toBeVisible();
-    const [verified] = await db
-      .select()
-      .from(schema.workItem)
-      .where(eq(schema.workItem.id, work.id));
-    expect(verified?.status).toBe("verified");
-    const reviews = await db
-      .select()
-      .from(schema.workReview)
-      .where(eq(schema.workReview.workItemId, work.id));
-    expect(reviews).toHaveLength(1);
-    expect(reviews[0]?.reviewerUserId).toBe(admin.userId);
-    expect(reviews[0]?.privateNote).toBe(metaSecret);
-    const queued = await db.execute<{ id: string }>(sql`
-      select id from pgboss.job where name = 'readiness.recompute.student'
-        and data->>'studentId' = ${student.id} and state = 'created'
-    `);
-    expect(queued.rows).toHaveLength(1);
-    await page.goto("/admin");
-    await expect(page.locator('[data-overview-tile="verification-pending"] data')).toHaveAttribute(
-      "value",
-      "0",
-    );
     const preview = page.locator(`[data-followup-student="${student.id}"]`);
     await expect(preview).toContainText("no_coding_handle");
     await page.getByRole("link", { name: "View students needing follow-up" }).click();
@@ -222,7 +165,11 @@ test("follow-up reasons and CSV, read-only team, campus audit redaction, HQ filt
     await expect(team).toContainText("Campus Manager");
     await expect(team).toContainText(`DEMO Operator ${tag}`);
     await expect(team).toContainText(`DEMO President ${tag}`);
-    await expect(page.getByRole("main").getByRole("button")).toHaveCount(0);
+    // The campus manager hands over to the next president and removes access, never their own.
+    await expect(
+      page.getByRole("heading", { name: "Hand over to the next president" }),
+    ).toBeVisible();
+    await expect(page.getByRole("button", { name: "Remove access", exact: true })).toHaveCount(1);
     const [recorded] = await db
       .select({ lastLoginAt: schema.user.lastLoginAt, lastActivityAt: schema.user.lastActivityAt })
       .from(schema.user)

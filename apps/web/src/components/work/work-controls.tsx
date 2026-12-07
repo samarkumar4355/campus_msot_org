@@ -20,7 +20,6 @@ export function WorkControls({
 }) {
   const [state, action] = useActionState(saveWorkFormAction, initialFormState);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  if (status === "verified") return null;
   return (
     <form action={action} className="flex flex-col gap-3">
       <FormStatusMessage state={state} />
@@ -29,12 +28,12 @@ export function WorkControls({
       <div className="flex flex-wrap gap-3">
         {status === "draft" ? (
           <SubmitButton name="intent" value="submit">
-            Submit for review
+            Publish
           </SubmitButton>
         ) : null}
-        {status === "pending" ? (
+        {status === "verified" || status === "pending" ? (
           <SubmitButton name="intent" value="withdraw" variant="secondary">
-            Withdraw
+            Unpublish (move to drafts)
           </SubmitButton>
         ) : null}
         <Button type="button" variant="danger" onClick={() => setConfirmDelete(!confirmDelete)}>

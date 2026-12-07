@@ -247,9 +247,10 @@ test.describe("Student management CRUD, lifecycle, detail & HQ transfer (Prompt 
     const sa = await signInSuperAdmin(page, db, secret, `hq-crud-${testInfo.project.name}`);
 
     try {
-      // HQ new-student page renders campus selector & passes accessibility checks
-      await page.goto("/hq/students/new");
-      await expect(page.locator("#create-campusId")).toBeVisible();
+      // HQ is view-only for students: no add/import controls (transfers stay with HQ).
+      await page.goto("/hq/students");
+      await expect(page.getByRole("link", { name: "Add student" })).toHaveCount(0);
+      await expect(page.getByRole("link", { name: "Import CSV" })).toHaveCount(0);
       expect(await seriousAxeViolations(page)).toEqual([]);
 
       // Navigate to the Ghaziabad student with active president grant and transfer to Jaipur

@@ -33,7 +33,6 @@ describe("aggregate analytics presentation", () => {
       "Median Codeforces rating",
       "Average SGPA",
       "Hackathon points",
-      "Verification backlog",
     ])
       expect(screen.getByRole("columnheader", { name: title })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Campus comparison table" })).toHaveAttribute(

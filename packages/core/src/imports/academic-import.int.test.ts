@@ -36,8 +36,10 @@ async function setup(db: Executor) {
   await db
     .insert(schema.batchSessionYear)
     .values({ batchId: world.batches.G1.id, sessionId: session.id, yearOfStudy: 1 });
-  const scope = await scopeFor(world.fixtures.sa.viewer, "imports", "write", { db });
-  const admin = await scopeFor(world.fixtures.caG.viewer, "imports", "write", { db });
+  // The campus manager of campus G runs SGPA imports; campus J's manager is another campus.
+  const scope = await scopeFor(world.fixtures.caG.viewer, "imports", "write", { db });
+  const admin = scope;
+  const other = await scopeFor(world.fixtures.caJ.viewer, "imports", "write", { db });
   const viewer = world.fixtures.stuG1.viewer;
   if (!viewer.student) throw new Error("Student missing");
   const options = { batchId: world.batches.G1.id, sessionId: session.id };
@@ -46,9 +48,9 @@ async function setup(db: Executor) {
     fileName: "sgpa.csv",
     bytes: new TextEncoder().encode(csv),
     campusId: world.campuses.G.id,
-    actorUserId: world.fixtures.sa.userId!,
+    actorUserId: world.fixtures.caG.userId!,
   };
-  return { ...world, scope, admin, options, input, session, rollNo: viewer.student.rollNo };
+  return { ...world, scope, admin, other, options, input, session, rollNo: viewer.student.rollNo };
 }
 describe("SGPA CSV import", () => {
   it("rejects a stale SGPA preview after the value changed underneath it", () =>
@@ -90,15 +92,15 @@ describe("SGPA CSV import", () => {
       expect(await db.select().from(schema.semesterResult)).toHaveLength(0);
       expect((await getImportJob(w.scope, preview.job.id, db)).context).toEqual(w.options);
       for (const read of [
-        () => getImportJob(w.admin, preview.job.id, db),
-        () => listImportJobRows(w.admin, preview.job.id, {}, db),
-        () => buildImportReportCsv(w.admin, preview.job.id, db),
+        () => getImportJob(w.other, preview.job.id, db),
+        () => listImportJobRows(w.other, preview.job.id, {}, db),
+        () => buildImportReportCsv(w.other, preview.job.id, db),
       ])
         await expect(read()).rejects.toMatchObject({ status: 404 });
-      expect(await listRecentImportJobs(w.admin, {}, db)).toEqual([]);
+      expect(await listRecentImportJobs(w.other, {}, db)).toEqual([]);
       const result = await confirmAcademicImportAction(
         { jobId: preview.job.id },
-        deps(db, w.fixtures.sa.viewer),
+        deps(db, w.fixtures.caG.viewer),
       );
       expect(result.outcome).toBe("applied");
       expect(await queuedStudentRecomputes(db, w.fixtures.stuG1.studentId!)).toBe(1);
@@ -209,7 +211,7 @@ describe("SGPA CSV import", () => {
         ),
       ).rejects.toThrow("Unknown column: cgpa");
     }));
-  it("AC-IMP-03 keeps SGPA out of the roster import and rejects every non-HQ SGPA action and stale authentication", () =>
+  it("AC-IMP-03 keeps SGPA out of the roster import and rejects HQ, other campuses, students and stale authentication", () =>
     withRollback(async (db) => {
       const w = await setup(db);
       await expect(
@@ -224,7 +226,7 @@ describe("SGPA CSV import", () => {
       await expect(
         uploadAcademicImportAction(
           { ...w.input, options: w.options },
-          deps(db, w.fixtures.sa.viewer),
+          deps(db, w.fixtures.caG.viewer),
         ),
       ).rejects.toMatchObject({ status: 422 });
       const input = {
@@ -233,9 +235,10 @@ describe("SGPA CSV import", () => {
         bytes: w.input.bytes,
         options: w.options,
       };
-      const job = await uploadAcademicImportAction(input, deps(db, w.fixtures.sa.viewer));
-      for (const id of ["caG", "presG", "stuG1", "anon"] as const) {
-        const status = id === "anon" ? 401 : 403;
+      const job = await uploadAcademicImportAction(input, deps(db, w.fixtures.caG.viewer));
+      // HQ is view-only; campus J's manager cannot touch campus G; students are denied.
+      for (const id of ["sa", "caJ", "stuG1", "anon"] as const) {
+        const status = id === "anon" ? 401 : id === "caJ" ? (expect.any(Number) as number) : 403;
         await expect(
           uploadAcademicImportAction(input, deps(db, w.fixtures[id].viewer)),
         ).rejects.toMatchObject({ status });
@@ -243,7 +246,7 @@ describe("SGPA CSV import", () => {
           confirmAcademicImportAction(job, deps(db, w.fixtures[id].viewer)),
         ).rejects.toMatchObject({ status });
       }
-      const viewer = w.fixtures.sa.viewer;
+      const viewer = w.fixtures.caG.viewer;
       if (!viewer.authenticated) throw new Error("Missing viewer");
       await expect(
         confirmAcademicImportAction(

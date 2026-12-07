@@ -33,9 +33,8 @@ export default async function WorkDetailPage({ params, searchParams }: WorkDetai
   const { item, content, reviews } = data;
   const query = await searchParams;
   const ownWork = await loadOwnWork(access.data.viewer);
-  const correction = ownWork.find((row) => row.supersedesId === item.id);
-  const correcting = item.status === "verified" && query.correct === "1" && !correction;
-  const editable = ["draft", "pending", "rejected"].includes(item.status);
+  // No approval step: every item except an old in-review correction is edited in place.
+  const editable = item.status !== "correction_pending";
   const values = workFormValues(content);
   return (
     <div className="flex min-w-0 flex-col gap-5">
@@ -57,13 +56,7 @@ export default async function WorkDetailPage({ params, searchParams }: WorkDetai
           </time>
         </p>
       </header>
-      {query.saved === "1" ? <Notice>Submission saved.</Notice> : null}
-      {item.supersedesId && item.status !== "verified" ? (
-        <Notice>
-          This is a correction. The verified version stays visible until this correction is
-          approved.
-        </Notice>
-      ) : null}
+      {query.saved === "1" ? <Notice>Saved.</Notice> : null}
       {reviews.length ? (
         <section aria-label="Review history" className="flex flex-col gap-3">
           <h2 className="text-xl font-semibold">Review history</h2>
@@ -112,34 +105,15 @@ export default async function WorkDetailPage({ params, searchParams }: WorkDetai
           })}
         </dl>
       </section>
-      {item.status === "verified" ? (
-        correction ? (
-          <Notice>
-            A correction already exists.{" "}
-            <Link className="underline" href={`/app/me/work/${correction.id}`}>
-              Open correction
-            </Link>
-          </Notice>
-        ) : (
-          <Link className="text-accent-text underline" href={`/app/me/work/${id}?correct=1`}>
-            Request correction
-          </Link>
-        )
-      ) : null}
-      {editable || correcting ? (
+      {editable ? (
         <section className="flex min-w-0 flex-col gap-3">
           <h2 className="text-xl font-semibold">
-            {correcting
-              ? "Request correction"
-              : item.status === "draft"
-                ? "Edit draft"
-                : "Edit and resubmit"}
+            {item.status === "draft" ? "Edit draft" : "Edit"}
           </h2>
-          {correcting ? <p>Your changes will be reviewed as a new version.</p> : null}
           <WorkForm
-            key={`${item.version}-${correcting}`}
+            key={item.version}
             kind={item.kind}
-            mode={correcting ? "correction" : item.status === "draft" ? "draft" : "edit"}
+            mode={item.status === "draft" ? "draft" : "edit"}
             id={item.id}
             version={item.version}
             values={values}

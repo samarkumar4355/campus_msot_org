@@ -21,8 +21,8 @@ interface ActionPolicy {
   readonly allowedRoles: readonly Capability[];
   /** Student must own the resource (`resource.studentId === viewer.student.id`). */
   readonly requireOwnership?: boolean;
-  /** Student reads follow cohort scope (`resource.batchId === viewer.student.batchId`). */
-  readonly requireCohort?: boolean;
+  /** Students may read this across every campus (leaderboards are public to all students). */
+  readonly openToAllCampuses?: boolean;
   /** Layer 8 administrative exception: Super Admin only. */
   readonly superAdminOnly?: boolean;
   /** Layer 8 administrative exception: nobody may verify their own work item/stat. */
@@ -106,17 +106,17 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
   },
   "students:create": {
     module: "students",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
     entity: "student",
   },
   "students:update": {
     module: "students",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
     entity: "student",
   },
   "students:deactivate": {
     module: "students",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
     entity: "student",
   },
   "students:transfer": {
@@ -134,7 +134,7 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
   },
   "handles:correct": {
     module: "handles",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
     entity: "external_account",
   },
   "manual_stats:submit": {
@@ -145,22 +145,22 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
   },
   "manual_stats:verify": {
     module: "manual_stats",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
     forbidSelfVerification: true,
   },
   "leaderboards:read": {
     module: "leaderboards",
     allowedRoles: ["student", "campus_admin", "super_admin"],
-    requireCohort: true,
+    openToAllCampuses: true,
   },
   "open_source:read": {
     module: "open_source",
     allowedRoles: ["student", "campus_admin", "super_admin"],
-    requireCohort: true,
+    openToAllCampuses: true,
   },
   "open_source:disqualify": {
     module: "open_source",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
   },
   "open_source:configure": {
     module: "open_source",
@@ -179,7 +179,7 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
   },
   "work_items:verify": {
     module: "work_items",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
     forbidSelfVerification: true,
   },
   "review_notes:read": {
@@ -188,7 +188,7 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
   },
   "review_notes:create": {
     module: "review_notes",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
   },
   "opportunities:read": {
     module: "opportunities",
@@ -196,12 +196,13 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
   },
   "opportunities:manage_campus": {
     module: "opportunities",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
   },
+  // HQ is view-only, so nobody publishes all-campus listings any more; each campus manager posts
+  // for their own campus. Kept as a policy so old all-campus rows stay read-only.
   "opportunities:manage_global": {
     module: "opportunities",
-    allowedRoles: ["super_admin"],
-    superAdminOnly: true,
+    allowedRoles: [],
   },
   "events_clubs:read": {
     module: "events_clubs",
@@ -209,7 +210,7 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
   },
   "events_clubs:manage": {
     module: "events_clubs",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
   },
   "academics:read": {
     module: "academics",
@@ -218,8 +219,7 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
   },
   "academics:mutate": {
     module: "academics",
-    allowedRoles: ["super_admin"],
-    superAdminOnly: true,
+    allowedRoles: ["campus_admin"],
   },
   "readiness:read": {
     module: "readiness",
@@ -246,6 +246,12 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
     superAdminOnly: true,
     forbidSelfGrantMutation: true,
   },
+  // The president (campus manager account) hands the account to the next president and removes
+  // access on their own campus; the last holder can never be removed.
+  "admin_team:handover": {
+    module: "admin_team",
+    allowedRoles: ["campus_admin"],
+  },
   "tenancy:read": {
     module: "tenancy",
     allowedRoles: ["student", "campus_admin", "super_admin"],
@@ -267,12 +273,11 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
   },
   "imports:students": {
     module: "imports",
-    allowedRoles: ["campus_admin", "super_admin"],
+    allowedRoles: ["campus_admin"],
   },
   "imports:academics": {
     module: "imports",
-    allowedRoles: ["super_admin"],
-    superAdminOnly: true,
+    allowedRoles: ["campus_admin"],
   },
   "exports:own_data": {
     module: "exports",
@@ -309,6 +314,20 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
   "reports:read": {
     module: "reports",
     allowedRoles: ["campus_admin", "super_admin"],
+  },
+  // Presidents (campus managers) write blogs for their campus; blogs are public to read.
+  "blogs:manage": {
+    module: "blogs",
+    allowedRoles: ["campus_admin"],
+  },
+  // The weekly presidents' meeting: campus managers add and edit entries; HQ reads them.
+  "meetings:read": {
+    module: "meetings",
+    allowedRoles: ["campus_admin", "super_admin"],
+  },
+  "meetings:manage": {
+    module: "meetings",
+    allowedRoles: ["campus_admin"],
   },
 };
 
@@ -449,7 +468,9 @@ export function can(
     const student = viewer.student;
     if (!student) return deny(1, "no_student_record", "Missing student record.");
     const crossCampusAllowed =
-      Boolean(resource.allowCrossCampus) || Boolean(resource.isGlobalTarget);
+      Boolean(resource.allowCrossCampus) ||
+      Boolean(resource.isGlobalTarget) ||
+      Boolean(policy.openToAllCampuses);
     if (resource.campusId && resource.campusId !== student.campusId && !crossCampusAllowed) {
       return deny(4, "campus_scope_mismatch", "Resource belongs to another campus.");
     }
@@ -466,25 +487,6 @@ export function can(
       }
     } else if (!ownId || (targetStudentId !== undefined && targetStudentId !== ownId)) {
       return deny(5, "ownership_mismatch", "Students may only access their own records.");
-    }
-  }
-
-  // Layer 6: Cohort scope.
-  if (grantedBy === "student" && policy.requireCohort) {
-    const lbScope = resource.leaderboardScope ?? "cohort";
-    if (lbScope === "cohort") {
-      if (!viewer.student?.batchId) {
-        return deny(6, "cohort_scope_mismatch", "Active batch enrolment is required.");
-      }
-      if (resource.batchId && resource.batchId !== viewer.student.batchId) {
-        return deny(6, "cohort_scope_mismatch", "Resource belongs to another batch cohort.");
-      }
-    } else if (
-      lbScope === "campus" &&
-      resource.campusId &&
-      resource.campusId !== viewer.student?.campusId
-    ) {
-      return deny(4, "campus_scope_mismatch", "Resource belongs to another campus.");
     }
   }
 

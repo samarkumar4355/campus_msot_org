@@ -27,7 +27,6 @@ import {
   confirmImportJob,
   getImportJob,
   IMPORT_ACTIVATION_RUNS_PER_HOUR,
-  ImportFileRejectionError,
   listImportJobRows,
   listRecentImportJobs,
   runDryRunImport,
@@ -447,7 +446,7 @@ describe("Student import dry-run pipeline (Prompt 9.2: AC-IMP-01 & AC-IMP-02)", 
       expect(byRow.get(13)!.errors.some((e) => e.code === "duplicate_email")).toBe(true);
     }));
 
-  it("enforces campus scope, refuses the phone column for campus_admin_student, and supports HQ target campus", () =>
+  it("enforces campus scope, treats the President as staff, and supports HQ target campus", () =>
     withRollback(async (tx: Executor) => {
       const f = await seedImportWorld(tx);
 
@@ -472,31 +471,13 @@ describe("Student import dry-run pipeline (Prompt 9.2: AC-IMP-01 & AC-IMP-02)", 
         ),
       ).rejects.toBeInstanceOf(ForbiddenError);
 
-      // President (campus_admin_student) may not use the phone column: whole-file rejection
-      // (plan.md §14.1.1 step 2), before any row is processed and with no job written.
+      // The President runs the campus like staff, so the phone column is permitted.
       const presScope = await scopeFor(
         adminViewer(f.presUser.id, f.campusA.id, "president"),
         "imports",
         "write",
         { db: tx },
       );
-      const jobsBefore = await tx.select({ id: schema.importJob.id }).from(schema.importJob);
-      const phoneAttempt = runDryRunImport(
-        presScope,
-        STUDENT_IMPORT_CONTRACT,
-        {
-          fileName: "pres.csv",
-          bytes: `roll_no,phone,track\nIMP-001,${CLEAR_TOKEN},Systems\n`,
-          actorUserId: f.presUser.id,
-        },
-        tx,
-      );
-      await expect(phoneAttempt).rejects.toBeInstanceOf(ImportFileRejectionError);
-      await expect(phoneAttempt).rejects.toMatchObject({ code: "column_not_permitted" });
-      const jobsAfter = await tx.select({ id: schema.importJob.id }).from(schema.importJob);
-      expect(jobsAfter).toHaveLength(jobsBefore.length);
-
-      // Without the phone column the President's import works normally.
       const presRes = await runDryRunImport(
         presScope,
         STUDENT_IMPORT_CONTRACT,
@@ -510,6 +491,7 @@ describe("Student import dry-run pipeline (Prompt 9.2: AC-IMP-01 & AC-IMP-02)", 
       expect(presRes.rows[0]!.diff).toEqual([
         { field: "track", label: "Track", kind: "change", before: "Backend", after: "Systems" },
       ]);
+      expect(presScope.audience).toBe("campus_admin_staff");
 
       // HQ Super Admin can import into an explicit campusId (and must specify one)
       const saScope = await scopeFor(superAdminViewer(f.saUser.id), "imports", "write", {

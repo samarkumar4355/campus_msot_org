@@ -85,10 +85,11 @@ describe("computeReadiness (SGPA-only academics)", () => {
       DEFAULT_SCORING_CONFIG_V1,
     );
 
+    // Projects score 50% live link + 50% real users (no mentor rating since approvals were removed).
     expect(Object.values(result.areas).map((area) => area.display)).toEqual([
-      16.4, 18.5, 12.8, 6, 7.5,
+      16.4, 18.5, 13.3, 6, 7.5,
     ]);
-    expect(result).toMatchObject({ total: 61.2, category: "Almost" });
+    expect(result).toMatchObject({ total: 61.7, category: "Almost" });
   });
 
   it("scores academics from the mean SGPA across semesters", () => {

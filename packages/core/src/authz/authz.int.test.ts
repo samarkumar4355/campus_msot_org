@@ -133,10 +133,10 @@ describe("getViewer() and scopeFor() integration", () => {
       const localDirScope = await scopeFor(v2, "directory", "read", { db: tx });
       expect(localDirScope.campusIds).toEqual([campus.id]);
 
-      await setSetting(tx, "leaderboard.studentScope", "campus");
-      const campusLbScope = await scopeFor(v2, "leaderboards", "read", { db: tx });
-      expect(campusLbScope.campusIds).toEqual([campus.id]);
-      expect(campusLbScope.batchIds).toBeUndefined();
+      // Leaderboards are always open across campuses.
+      const lbScope = await scopeFor(v2, "leaderboards", "read", { db: tx });
+      expect(lbScope.campusIds).toBe("all");
+      expect(lbScope.batchIds).toBeUndefined();
     }));
 
   it("enforces Super Admin MFA lock and revokes expired admin sessions in DB", () =>

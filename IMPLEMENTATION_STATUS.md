@@ -6,6 +6,35 @@
 | **Last updated**   | 2026-12-05 (Phase 25 Prompt 25.5 final audit)                                        |
 | **How to proceed** | Resolve the listed owner inputs and launch actions before staging/production deploy. |
 
+## Post-merge change: campus manager roles (2026-12-07, branch `campus-roles`)
+
+Built the planned follow-ups, except fees/phone privacy, which the owner dropped (presidents, as
+staff, see and edit phone; fees are unchanged).
+
+- **Campus manager (Tech Club president) runs the campus.** Presidents are now staff
+  (`campus_admin_staff`). They enter SGPA for their own campus (grid and CSV import at
+  `/admin/academics`). Other campuses get 404 and HQ gets 403.
+- **HQ is view-only.** HQ reads everything. It keeps campus and campus-manager account management,
+  settings, readiness rules and student transfers. The HQ create pages for students, imports,
+  events, clubs and opportunities are removed, along with HQ-side edit and student actions; HQ
+  detail pages show a read-only record. All-campus events and opportunities can no longer be
+  created; existing ones remain.
+- **No approval steps.** Work and manual stats publish at once. The verification queue, review and
+  correction actions are removed.
+- **Leaderboards cover every campus** for every student, with a "My campus" filter. The
+  `leaderboard.studentScope` setting is gone.
+- **President blogs** (`/blogs`, `/admin/blogs`) and a **weekly presidents' meeting page**
+  (`/admin/meetings`, read-only `/hq/meetings`). Only the campus that added a meeting entry can
+  edit it.
+- **President handover** at `/admin/team`: the president gives access to an activated student on
+  their campus and can remove access. They cannot remove themselves or the last holder. Fresh
+  sign-in is required.
+- Migrations `0041_campus_manager_roles` (blog and meeting tables) and `0042_meeting_campus_index`.
+
+Checks on 2026-12-07 (Docker Postgres 17): format, lint, typecheck, unit + DOM (889 passed),
+integration (419 passed, 64 files), build PASS. Playwright e2e: specs updated; not yet run, because
+a running `pnpm dev` blocks the e2e dev server (Next 16.4 allows one dev server per app folder).
+
 ## Post-merge change: SGPA only (2026-12-07, merge of PR #1)
 
 Campus MSOT now keeps **SGPA per semester as the only academic mark**. Removed: 10th/12th %, CGPA,
@@ -20,10 +49,7 @@ Checks on 2026-12-07: format, lint, typecheck, unit + DOM tests (974 passed) and
 **Not run** (no Docker on the merge machine): integration (`*.int.test.ts`) and Playwright e2e.
 Run `docker compose up -d && pnpm test && pnpm e2e` before deploying.
 
-Planned follow-ups (not yet built): campus manager (Tech Club president) enters SGPA for own
-campus while HQ becomes view-only except managing campus manager accounts; remove the
-verification/approval steps; fees and phone private (student + HQ); president blogs; weekly
-presidents' meeting page; public SGPA / cross-campus leaderboards.
+Planned follow-ups: built in "campus manager roles" above (fees/phone privacy dropped).
 
 ## Phase list
 

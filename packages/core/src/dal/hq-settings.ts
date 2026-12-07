@@ -217,7 +217,6 @@ export async function setEmailDomainActive(
 /** The settings shown on /hq/settings (Prompt 7.4) and /hq/settings/privacy (Prompt 20.2). */
 export const HQ_EDITABLE_SETTING_KEYS = [
   "directory.crossCampus",
-  "leaderboard.studentScope",
   "sync.stalenessThresholds",
   "rateLimits.auth",
   "security.requireMfaForCampusAdmins",
@@ -230,9 +229,8 @@ export type HqSettingsView = { readonly [K in HqEditableSettingKey]: SettingDeta
 
 export async function getHqSettingsView(scope: Scope, db?: Executor): Promise<HqSettingsView> {
   assertHqScope(scope);
-  const [crossCampus, studentScope, staleness, rateLimits, mfa, fieldAudience] = await Promise.all([
+  const [crossCampus, staleness, rateLimits, mfa, fieldAudience] = await Promise.all([
     getSettingDetails(db, "directory.crossCampus"),
-    getSettingDetails(db, "leaderboard.studentScope"),
     getSettingDetails(db, "sync.stalenessThresholds"),
     getSettingDetails(db, "rateLimits.auth"),
     getSettingDetails(db, "security.requireMfaForCampusAdmins"),
@@ -240,7 +238,6 @@ export async function getHqSettingsView(scope: Scope, db?: Executor): Promise<Hq
   ]);
   return {
     "directory.crossCampus": crossCampus,
-    "leaderboard.studentScope": studentScope,
     "sync.stalenessThresholds": staleness,
     "rateLimits.auth": rateLimits,
     "security.requireMfaForCampusAdmins": mfa,

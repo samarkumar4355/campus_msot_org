@@ -4,7 +4,7 @@ import { campusCondition, schema, type Executor } from "@campus-msot/db";
 
 import { NotFoundError, project, type Scope } from "../authz";
 import { getSetting } from "../settings";
-import { getWorkItem, reviewWorkAction, type WorkContent } from "../work";
+import { getWorkItem, type WorkContent } from "../work";
 import {
   assertReviewScope,
   registerQueueItemKind,
@@ -260,6 +260,5 @@ for (const [kind, label] of Object.entries(labels)) {
     detail: (scope, id, db) => workDetail(scope, id, key, db),
     render: renderWork,
     reviewControls: controls,
-    decisionHandler: reviewWorkAction,
   });
 }

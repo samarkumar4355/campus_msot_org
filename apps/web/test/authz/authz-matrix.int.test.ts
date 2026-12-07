@@ -63,7 +63,7 @@ import {
 import { getPublicEventBySlug, listPublicEvents } from "@campus-msot/core/events";
 import { AUDIT_LIST, FOLLOWUP_LIST, REPORT_KEYS, REPORT_LIST } from "@campus-msot/core/list";
 import { setSetting } from "@campus-msot/core/settings";
-import { createWorkDraftAction, submitWorkAction, reviewWorkAction } from "@campus-msot/core/work";
+import { createWorkDraftAction, submitWorkAction } from "@campus-msot/core/work";
 
 import { ACTION_PROBES } from "./action-probes";
 import { ACADEMIC_FORBIDDEN_KEYS } from "./authz.matrix";
@@ -606,8 +606,8 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
           ACADEMIC_FORBIDDEN_KEYS[scope.audience],
           `academic record (${id})`,
         );
-        if (id === "presG" || id === "caG") expect(result).toBeNull();
-        else expect(result).toEqual({ semesters: [expect.objectContaining({ sgpa: "8.25" })] });
+        // Campus managers (staff and President) enter SGPA, so they read it too.
+        expect(result).toEqual({ semesters: [expect.objectContaining({ sgpa: "8.25" })] });
       }
       for (const id of ["caG", "presG"] as const) {
         const before = await tx.select().from(schema.semesterResult);
@@ -858,25 +858,16 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
         { id: item.id, version: item.version },
         { db: tx, getViewer: () => Promise.resolve(owner) },
       );
-      await reviewWorkAction(
-        {
-          id: item.id,
-          version: submitted.version,
-          decision: "rejected",
-          studentReason: "DEMO visible reason",
-          privateNote: "DEMO PRIVATE MATRIX",
-        },
-        { db: tx, getViewer: () => Promise.resolve(fixtures.caG.viewer) },
-      );
+      // No approval step: submitting publishes the item straight away.
+      expect(submitted.status).toBe("verified");
       const projection = await loadOwnWorkItem(owner, item.id, tx);
-      const privacyRow = AUTHZ_MATRIX.find((row) => row.key === "work.review");
+      const privacyRow = AUTHZ_MATRIX.find((row) => row.key === "work.submit");
       assertNoForbiddenKeys(
         projection,
         privacyRow?.forbiddenKeys?.self,
         "PRIV-04 actual student review projection",
       );
-      expect(projection.reviews[0]?.reason).toBe("DEMO visible reason");
-      expect(JSON.stringify(projection)).not.toContain("DEMO PRIVATE MATRIX");
+      expect(projection.item.status).toBe("verified");
     }));
   it("requires a matrix row for every registered action and every route manifest entry", () => {
     const actionKeys = getRegisteredActions().map((entry) => entry.key);
@@ -955,7 +946,7 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
       expect(stuG1.campusId).not.toBe(stuJ1.campusId);
       expect(caG.audience).toBe("campus_admin_staff");
       expect(caG.studentId).toBeNull();
-      expect(presG.audience).toBe("campus_admin_student");
+      expect(presG.audience).toBe("campus_admin_staff");
       expect(presG.studentId).not.toBeNull();
       expect(caJ.campusId).toBe(fixtureSet.campuses.J.id);
       expect(sa.viewer.authenticated).toBe(true);
@@ -1250,10 +1241,7 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
           ),
         ).rejects.toBeInstanceOf(ForbiddenError);
         await expect(
-          updateAccessSettingsAction(
-            { crossCampus: false, studentScope: "campus" },
-            probeDeps(ctxFor(actor.viewer)),
-          ),
+          updateAccessSettingsAction({ crossCampus: false }, probeDeps(ctxFor(actor.viewer))),
         ).rejects.toBeInstanceOf(ForbiddenError);
         await expect(
           updatePrivacySettingsAction(
@@ -1297,10 +1285,7 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
       ).rejects.toBeInstanceOf(ValidationError);
 
       // Fresh SA change writes a settings.update audit row with before and after values.
-      await updateAccessSettingsAction(
-        { crossCampus: false, studentScope: "all" },
-        probeDeps(ctxFor(sa.viewer)),
-      );
+      await updateAccessSettingsAction({ crossCampus: false }, probeDeps(ctxFor(sa.viewer)));
       await updatePrivacySettingsAction(
         { audiences: { "student_profile.bio": "campus_admin_student" } },
         probeDeps(ctxFor(sa.viewer)),
@@ -1317,8 +1302,8 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
       expect(audits).toContainEqual({
         action: "settings.update",
         entityType: "system_setting",
-        before: { "directory.crossCampus": true, "leaderboard.studentScope": "cohort" },
-        after: { "directory.crossCampus": false, "leaderboard.studentScope": "all" },
+        before: { "directory.crossCampus": true },
+        after: { "directory.crossCampus": false },
       });
       expect(audits).toContainEqual({
         action: "settings.update",
@@ -1355,7 +1340,7 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
       );
 
       // 2. President dual-role (CR-09 / AC-ROLE-02): keeps own student profile + G campus admin,
-      //    blocked from campus J (scope part) and sees campus_admin_student fields (no default phone).
+      //    blocked from campus J (scope part). Presidents run the campus, so they see staff fields.
       const presScope = await scopeFor(presG.viewer, "students", "read", { db: tx });
       expect(presScope.campusIds).toEqual([fixtureSet.campuses.G.id]);
       await expect(
@@ -1369,11 +1354,7 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
       const presList = await listStudents(presScope, undefined, tx);
       expect(presList.rows.some((s) => s.id === stuG1.studentId)).toBe(true);
       expect(presList.rows.some((s) => s.id === stuJ1.studentId)).toBe(false);
-      assertNoForbiddenKeys(
-        presList.rows,
-        ["phone", "userId", "deactivationReason"],
-        "presG students",
-      );
+      assertNoForbiddenKeys(presList.rows, ["userId"], "presG students");
 
       // 3. Super Admin sees all campuses via DAL and can filter without narrowing grant scope (DS-5)
       const saScope = await scopeFor(sa.viewer, "students", "read", { db: tx });
@@ -1821,7 +1802,7 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
       expect(metaObj.row_count).toBeGreaterThanOrEqual(2);
       expect(metaObj.columns).toContain("phone");
 
-      // President (campus_admin_student) export drops staff-only contact/deactivation columns
+      // The President runs the campus, so their export has the full staff columns
       const presRes = await handleGetExportCsv(
         new Request(`${fixtureSet.baseURL}/api/v1/exports/students.csv`, {
           headers: { "x-request-id": "00000000-0000-4000-8000-000000000002" },
@@ -1833,7 +1814,7 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
       const presAudit = (
         await tx.select().from(schema.auditLog).where(eq(schema.auditLog.action, "export.csv"))
       ).find((a) => a.requestId === "00000000-0000-4000-8000-000000000002");
-      expect((presAudit?.meta as { columns: string[] }).columns).not.toContain("phone");
+      expect((presAudit?.meta as { columns: string[] }).columns).toContain("phone");
 
       // Campus Admin tampering ?campusId=<J> → 403 + authz.denied
       const tamperRes = await handleGetExportCsv(
@@ -2022,8 +2003,15 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
       expect(corrected).toMatchObject({ status: "linked", after: { handle: "fixed_cf" } });
       await correctStudentHandleAction(
         { studentId: stuJ1Id, platform: "gfg", intent: "save", value: "hq_fixed_gfg" },
-        deps(sa.viewer) as never,
+        deps(caJ.viewer) as never,
       );
+      // HQ is view-only for student records.
+      await expect(
+        correctStudentHandleAction(
+          { studentId: stuJ1Id, platform: "gfg", intent: "save", value: "hq_denied_gfg" },
+          deps(sa.viewer) as never,
+        ),
+      ).rejects.toBeInstanceOf(ForbiddenError);
       const audits = await tx
         .select()
         .from(schema.auditLog)

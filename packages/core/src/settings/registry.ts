@@ -61,12 +61,6 @@ export const SETTINGS = {
     description: "Students may browse permitted profile fields across campuses (DS-3, OQ-04).",
     consumer: "Phase 20 (directory)",
   }),
-  "leaderboard.studentScope": define({
-    schema: z.enum(["cohort", "campus", "all"]),
-    default: "cohort",
-    description: "How wide a student's leaderboard reads are (DS-3).",
-    consumer: "Phase 14 (leaderboards)",
-  }),
   "sync.stalenessThresholds": define({
     schema: z.strictObject({ apiHours: positiveInt(24 * 365), manualDays: positiveInt(365) }),
     default: { apiHours: 72, manualDays: 45 },

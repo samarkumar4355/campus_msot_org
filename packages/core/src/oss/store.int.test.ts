@@ -226,14 +226,15 @@ describe("Phase 12 persistence, reclassification and permission boundaries", () 
         .where(eq(schema.externalAccount.id, account.id));
       expect(await persistGithubSync(db, account.id, success([]), new Date())).toBe(false);
     }));
-  it("denies another cohort, other students' full detail, student disqualification/PR export and cross-campus overrides", () =>
+  it("opens the leaderboard to all, but denies other students' full detail, student disqualification/PR export and cross-campus overrides", () =>
     withRollback(async (db) => {
       const { world, viewer, account } = await verified(db);
       await persistGithubSync(db, account.id, success([makePr("1", "closed", true)]), new Date());
       const cohort = await scopeFor(viewer, "open_source", "read", { db });
+      // The OSS leaderboard is open to every student across campuses and batches.
       await expect(
         listOssLeaderboard(cohort, { batchId: world.batches.G2.id }, db),
-      ).rejects.toMatchObject({ name: "ForbiddenError" });
+      ).resolves.toBeDefined();
       await expect(getOssDetail(cohort, world.fixtures.stuG2.studentId!, db)).rejects.toMatchObject(
         { name: "NotFoundError" },
       );

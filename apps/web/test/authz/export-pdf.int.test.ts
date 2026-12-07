@@ -375,7 +375,8 @@ describe("PDF export pipeline (23.2)", () => {
             president,
           )
         ).status,
-      ).toBe(422);
+        // The President runs the campus, so staff-only columns (phone) are allowed for them.
+      ).toBe(202);
       for (const body of [
         { columns: [] },
         { columns: ["fullName", "fullName"] },

@@ -10,7 +10,6 @@ import {
   createWorkDraftAction,
   submitNewWork,
   editWorkAction,
-  requestWorkCorrectionAction,
   submitWorkAction,
   withdrawWorkAction,
   deleteWorkAction,
@@ -34,15 +33,14 @@ export async function saveWorkFormAction(_previous: FormState, form: FormData): 
     } else {
       const target = workTargetSchema.parse({ id: values.id, version: Number(values.version) });
       const result =
-        intent === "edit"
+        // No approval step: a published item is edited in place ("correction" kept for old forms).
+        intent === "edit" || intent === "correction"
           ? await editWorkAction({ ...target, content }, deps)
-          : intent === "correction"
-            ? await requestWorkCorrectionAction({ ...target, content }, deps)
-            : intent === "submit"
-              ? await submitWorkAction(target, deps)
-              : intent === "withdraw"
-                ? await withdrawWorkAction(target, deps)
-                : await deleteWorkAction(target, deps);
+          : intent === "submit"
+            ? await submitWorkAction(target, deps)
+            : intent === "withdraw"
+              ? await withdrawWorkAction(target, deps)
+              : await deleteWorkAction(target, deps);
       destination =
         intent === "delete" ? "/app/me/work?deleted=1" : `/app/me/work/${result.id}?saved=1`;
     }

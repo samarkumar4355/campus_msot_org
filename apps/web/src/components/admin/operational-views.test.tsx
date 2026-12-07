@@ -76,6 +76,7 @@ describe("operational views", () => {
         rows={[
           {
             id: "demo-grant",
+            userId: "demo-user",
             name: "DEMO Manager",
             title: "campus_manager",
             lastLogin: null,

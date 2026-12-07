@@ -157,21 +157,6 @@ function ossReport(f: AnalyticsFilters): SQL {
       ('Opened', g.opened), ('Merged', g.merged), ('Closed unmerged', g.closed), ('Organisations', g.organisations), ('Contributing students', g.contributors)) v(metric, value)`;
 }
 
-function verificationReport(f: AnalyticsFilters): SQL {
-  return sql`WITH work AS (
-    SELECT w.*, s.campus_id AS scoped_campus FROM work_item w JOIN cohort s ON s.id = w.student_id AND s.campus_id = w.campus_id
-    WHERE w.kind IN ('project', 'achievement') AND w.deleted_at IS NULL AND w.archived_at IS NULL AND ${analyticsWindow(sql`coalesce(w.submitted_at, w.created_at)`, f)}
-  ), status AS (SELECT scoped_campus, kind, status AS bucket, count(*)::numeric AS value FROM work GROUP BY scoped_campus, kind, status),
-  ages AS (SELECT scoped_campus, kind, CASE WHEN submitted_at IS NULL THEN 'Submission date not recorded' WHEN now() - submitted_at < interval '7 days' THEN 'Under 7 days' WHEN now() - submitted_at < interval '30 days' THEN '7–29 days' ELSE '30 days or more' END AS bucket, count(*)::numeric AS value
-    FROM work WHERE status IN ('pending', 'correction_pending') GROUP BY scoped_campus, kind, bucket),
-  approvals AS (SELECT s.campus_id, w.kind, count(*) FILTER (WHERE r.decision = 'verified')::numeric AS approved, count(*)::numeric AS decisions
-    FROM work_review r JOIN work_item w ON w.id = r.work_item_id JOIN cohort s ON s.id = w.student_id AND s.campus_id = w.campus_id
-    WHERE w.kind IN ('project', 'achievement') AND w.deleted_at IS NULL AND w.archived_at IS NULL AND ${analyticsWindow(sql`r.decided_at`, f)} GROUP BY s.campus_id, w.kind)
-  SELECT s.scoped_campus AS "campusId", ${campusLabel()} AS campus, s.kind AS "group", 'Current'::text AS period, 'Status: ' || s.bucket AS metric, s.value, null::numeric AS denominator, 'count'::text AS unit FROM status s JOIN campus c ON c.id = s.scoped_campus
-    UNION ALL SELECT a.scoped_campus, ${campusLabel()}, a.kind, 'Current', 'Pending age: ' || a.bucket, a.value, null::numeric, 'count' FROM ages a JOIN campus c ON c.id = a.scoped_campus
-    UNION ALL SELECT a.campus_id, ${campusLabel()}, a.kind, 'Selected decision window', 'Approval rate', round(100.0 * a.approved / nullif(a.decisions, 0), 1), a.decisions, '%' FROM approvals a JOIN campus c ON c.id = a.campus_id`;
-}
-
 function opportunityReport(scope: Scope, f: AnalyticsFilters): SQL {
   const campus = administrativeCampus(scope, sql`c.id`, f.campusId);
   return sql`WITH listings AS (
@@ -227,8 +212,6 @@ function reportSql(scope: Scope, key: ReportKey, f: AnalyticsFilters): SQL {
       return codingReport(f);
     case "open-source":
       return ossReport(f);
-    case "verification":
-      return verificationReport(f);
     case "opportunities":
       return opportunityReport(scope, f);
     case "sgpa":

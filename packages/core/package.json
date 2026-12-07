@@ -42,6 +42,8 @@
     "./events": "./src/events/index.ts",
     "./events/input": "./src/events/input.ts",
     "./clubs": "./src/clubs/index.ts",
+    "./community": "./src/community/index.ts",
+    "./community/input": "./src/community/input.ts",
     "./clubs/input": "./src/clubs/input.ts",
     "./landing": "./src/landing/index.ts",
     "./landing/input": "./src/landing/input.ts",

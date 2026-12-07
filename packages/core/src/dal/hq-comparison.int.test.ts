@@ -44,7 +44,6 @@ describe("HQ aggregate comparison", () => {
         verifiedProjects: 1,
         hackathonPoints: 9,
         liveOpportunities: 1,
-        verificationBacklog: 1,
         sgpa: 7,
       });
       expect(rows[0]?.platforms.find((row) => row.platform === "leetcode")).toEqual({

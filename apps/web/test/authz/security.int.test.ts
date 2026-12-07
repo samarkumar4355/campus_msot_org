@@ -156,7 +156,6 @@ const SELF_RESOURCES = new Set([
   "work.withdraw",
   "work.delete",
   "work.edit",
-  "work.request_correction",
 ]);
 class CaseRollback extends Error {}
 
@@ -360,6 +359,10 @@ const ROUTE_IDENTIFIERS: Readonly<Record<string, string>> = {
   "route.admin.oss_detail": "oss",
   "route.hq.oss_detail": "oss",
   "route.hq.campus": "campus",
+  "route.public.blog_detail": "Public blog slug; only published posts render, unknown slugs 404",
+  "route.admin.blogs_detail": "Blog ID; loaded only within the manager's own campus, else 404",
+  "route.admin.meetings_detail":
+    "Presidents' meeting ID; every campus manager reads it, only the adding campus edits it",
   "route.public.campus": "Public allowlisted campus slug; crawler covers real and missing slugs",
   "route.public.event_detail":
     "Public allowlisted event slug; crawler checks public visibility and speaker consent",

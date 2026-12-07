@@ -5,17 +5,13 @@ import { eq } from "drizzle-orm";
 
 import { schema } from "@campus-msot/db";
 
-import { openOwnerDb, removeUser, seriousAxeViolations, signInSuperAdmin } from "./support/hq";
+import { openOwnerDb, provisionUser, removeUser, seriousAxeViolations, signIn } from "./support/hq";
 
-test("HQ SGPA grid: keyboard transaction, validation, history", async ({ page }, testInfo) => {
+test("campus manager SGPA grid: keyboard transaction, validation, history", async ({
+  page,
+}, testInfo) => {
   test.setTimeout(120_000);
   const { db, pool, env } = openOwnerDb();
-  const user = await signInSuperAdmin(
-    page,
-    db,
-    env.BETTER_AUTH_SECRET!,
-    `academics-${testInfo.project.name}`,
-  );
   const suffix = randomUUID().slice(0, 8);
   const [batch] = await db.select().from(schema.batch).limit(1);
   const [session] = await db.select().from(schema.academicSession).limit(1);
@@ -38,7 +34,18 @@ test("HQ SGPA grid: keyboard transaction, validation, history", async ({ page },
     reason: "admission",
     isActive: true,
   });
-  const url = `/hq/academics?campusId=${batch.campusId}&batchId=${batch.id}&sessionId=${session.id}`;
+  const user = await provisionUser(db, env.BETTER_AUTH_SECRET!, {
+    email: `academics-${testInfo.project.name}.${suffix}@staff.mirai.test`.toLowerCase(),
+  });
+  await db.insert(schema.roleAssignment).values({
+    userId: user.userId,
+    role: "campus_admin",
+    campusId: batch.campusId,
+    title: "campus_manager",
+  });
+  await signIn(page, user);
+  await expect(page).toHaveURL(/\/admin$/);
+  const url = `/admin/academics?campusId=${batch.campusId}&batchId=${batch.id}&sessionId=${session.id}`;
   const cell = (label: string) =>
     page.getByRole("textbox", { name: `${student.rollNo} ${label}`, exact: true });
   async function save() {

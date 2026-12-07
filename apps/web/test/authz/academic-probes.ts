@@ -54,6 +54,7 @@ async function uploadInput(ctx: Parameters<Probe>[0]) {
     isActive: true,
   });
   return {
+    studentId: probeStudent.id,
     campusId: ctx.fixtures.campuses.G.id,
     options: { batchId: probeBatch.id, sessionId: session.id },
     fileName: "sgpa.csv",
@@ -61,41 +62,30 @@ async function uploadInput(ctx: Parameters<Probe>[0]) {
   };
 }
 export const ACADEMIC_ACTION_PROBES: Readonly<Record<string, Probe>> = {
-  "import.academic.preview": async (ctx) =>
-    uploadAcademicImportAction(await uploadInput(ctx), probeDeps(ctx)),
+  "import.academic.preview": async (ctx) => {
+    const { studentId: _studentId, ...input } = await uploadInput(ctx);
+    return uploadAcademicImportAction(input, probeDeps(ctx));
+  },
   "import.academic.apply": async (ctx) => {
+    const { studentId: _studentId, ...input } = await uploadInput(ctx);
     const job = await uploadAcademicImportAction(
-      await uploadInput(ctx),
-      probeDeps({ ...ctx, viewer: ctx.fixtures.fixtures.sa.viewer }),
+      input,
+      probeDeps({ ...ctx, viewer: ctx.fixtures.fixtures.caG.viewer }),
     );
     return confirmAcademicImportAction(job, probeDeps(ctx));
   },
   "academic.grid.save": async (ctx) => {
-    const [session] = await ctx.tx
-      .insert(schema.academicSession)
-      .values({
-        label: `ACADEMIC PROBE ${randomUUID()}`,
-        startsOn: "2026-01-01",
-        endsOn: "2026-12-31",
-      })
-      .returning();
-    if (!session) throw new Error("Session missing");
-    const before = { sgpa: "" };
+    // Own student, batch and session per run: earlier probes commit their savepoints.
+    const { studentId, options } = await uploadInput(ctx);
     return saveAcademicGridAction(
       {
         context: {
           campusId: ctx.fixtures.campuses.G.id,
-          batchId: ctx.fixtures.batches.G1.id,
-          sessionId: session.id,
+          batchId: options.batchId,
+          sessionId: options.sessionId,
           semesterNo: 1,
         },
-        rows: [
-          {
-            studentId: ctx.fixtures.fixtures.stuG1.studentId,
-            before,
-            values: { sgpa: "8" },
-          },
-        ],
+        rows: [{ studentId, before: { sgpa: "" }, values: { sgpa: "8" } }],
       },
       probeDeps(ctx),
     );

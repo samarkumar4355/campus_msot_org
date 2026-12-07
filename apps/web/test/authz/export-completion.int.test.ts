@@ -15,7 +15,7 @@ import {
   type Transaction,
 } from "@campus-msot/core/authz/testing";
 import { consumeOwnExportQuota, getExportList } from "@campus-msot/core/exports";
-import { submitNewWork, reviewWorkAction, type WorkContent } from "@campus-msot/core/work";
+import { submitNewWork, type WorkContent } from "@campus-msot/core/work";
 
 import { handlePostExportPdf } from "@/lib/api-export-pdf";
 import { handleGetExportCsv } from "@/lib/api-exports";
@@ -91,18 +91,26 @@ describe("Export completion privacy and fresh authentication", () => {
         },
       };
       const item = await submitNewWork(content, { db, getViewer: () => Promise.resolve(owner) });
-      await reviewWorkAction(
-        {
-          id: item.id,
-          version: item.version,
-          decision: "verified",
-          mentorRating: 4,
-          liveLinkOk: true,
-          realUsersConfirmed: false,
-          privateNote: "PRIVATE_REVIEW_SENTINEL",
-        },
-        { db, getViewer: () => Promise.resolve(world.fixtures.caG.viewer) },
-      );
+      // A review row from before approvals were removed: the export still hides its private note.
+      // The database only accepts a review of a submitted ("pending") version, as before.
+      await db
+        .update(schema.workItem)
+        .set({ status: "pending" })
+        .where(eq(schema.workItem.id, item.id));
+      await db.insert(schema.workReview).values({
+        workItemId: item.id,
+        itemVersion: item.version,
+        reviewerUserId: world.fixtures.caG.userId!,
+        decision: "verified",
+        mentorRating: 4,
+        liveLinkOk: true,
+        realUsersConfirmed: false,
+        privateNote: "PRIVATE_REVIEW_SENTINEL",
+      });
+      await db
+        .update(schema.workItem)
+        .set({ status: "verified" })
+        .where(eq(schema.workItem.id, item.id));
       const privateReviews = await db
         .select({ note: schema.workReview.privateNote })
         .from(schema.workReview)
@@ -378,7 +386,7 @@ describe("Export completion privacy and fresh authentication", () => {
         (
           await handleGetExportCsv(
             request(`/api/v1/exports/academics.semester.csv?${query}`),
-            deps(db, world.fixtures.caG.viewer),
+            deps(db, world.fixtures.caJ.viewer),
           )
         ).status,
       ).toBe(403);

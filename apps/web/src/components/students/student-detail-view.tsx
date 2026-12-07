@@ -200,44 +200,49 @@ export function StudentDetailViewShell({
         conflicts={handleConflicts}
       />
 
-      <section className="rounded-card border border-border-subtle bg-card-bg p-5">
-        <h2 className="mb-3 text-lg font-semibold">Edit Roster Fields</h2>
-        <EditStudentForm
-          mode={mode}
-          detail={detail}
-          batches={batches}
-          canEditPhone={canEditPhone}
-        />
-      </section>
+      {/* HQ is view-only for student records: only the campus manager edits them. */}
+      {mode === "admin" ? (
+        <>
+          <section className="rounded-card border border-border-subtle bg-card-bg p-5">
+            <h2 className="mb-3 text-lg font-semibold">Edit Roster Fields</h2>
+            <EditStudentForm
+              mode={mode}
+              detail={detail}
+              batches={batches}
+              canEditPhone={canEditPhone}
+            />
+          </section>
 
-      {detail.student.status === "invited" ? (
-        <section className="rounded-card border border-border-subtle bg-card-bg p-5">
-          <h2 className="mb-2 text-lg font-semibold">Activation</h2>
-          <p className="mb-3 text-sm text-text-muted">
-            This student has not activated their account yet. Send a fresh 30-minute activation link
-            to {detail.student.officialEmail}.
-          </p>
-          <ResendActivationForm mode={mode} studentId={detail.student.id} />
-        </section>
-      ) : null}
+          {detail.student.status === "invited" ? (
+            <section className="rounded-card border border-border-subtle bg-card-bg p-5">
+              <h2 className="mb-2 text-lg font-semibold">Activation</h2>
+              <p className="mb-3 text-sm text-text-muted">
+                This student has not activated their account yet. Send a fresh 30-minute activation
+                link to {detail.student.officialEmail}.
+              </p>
+              <ResendActivationForm mode={mode} studentId={detail.student.id} />
+            </section>
+          ) : null}
 
-      {detail.student.status === "invited" || detail.student.status === "active" ? (
-        <section className="rounded-card border border-border-subtle bg-card-bg p-5">
-          <h2 className="mb-3 text-lg font-semibold">Deactivate Student</h2>
-          <DeactivateStudentForm
-            mode={mode}
-            studentId={detail.student.id}
-            activeGrantTitle={detail.activeAdminGrant?.title ?? null}
-            isSelf={isSelf}
-          />
-        </section>
-      ) : null}
+          {detail.student.status === "invited" || detail.student.status === "active" ? (
+            <section className="rounded-card border border-border-subtle bg-card-bg p-5">
+              <h2 className="mb-3 text-lg font-semibold">Deactivate Student</h2>
+              <DeactivateStudentForm
+                mode={mode}
+                studentId={detail.student.id}
+                activeGrantTitle={detail.activeAdminGrant?.title ?? null}
+                isSelf={isSelf}
+              />
+            </section>
+          ) : null}
 
-      {detail.student.status === "inactive" ? (
-        <section className="rounded-card border border-border-subtle bg-card-bg p-5">
-          <h2 className="mb-3 text-lg font-semibold">Reactivate Student</h2>
-          <ReactivateStudentForm mode={mode} studentId={detail.student.id} />
-        </section>
+          {detail.student.status === "inactive" ? (
+            <section className="rounded-card border border-border-subtle bg-card-bg p-5">
+              <h2 className="mb-3 text-lg font-semibold">Reactivate Student</h2>
+              <ReactivateStudentForm mode={mode} studentId={detail.student.id} />
+            </section>
+          ) : null}
+        </>
       ) : null}
 
       {mode === "hq" &&

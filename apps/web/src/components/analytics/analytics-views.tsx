@@ -178,7 +178,6 @@ const columns: readonly { readonly key: keyof CampusComparisonRow; readonly labe
   { key: "verifiedProjects", label: "Verified projects" },
   { key: "hackathonPoints", label: "Hackathon points" },
   { key: "liveOpportunities", label: "Live opportunities" },
-  { key: "verificationBacklog", label: "Verification backlog" },
   { key: "sgpa", label: "Average SGPA" },
 ];
 

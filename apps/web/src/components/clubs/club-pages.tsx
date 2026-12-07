@@ -14,6 +14,7 @@ import { ClubEditor, type ClubEditorInitial, type ClubStudentOption } from "./cl
 
 import { ExportMenu } from "@/components/exports/export-menu";
 import { PermissionDenied } from "@/components/ui/feedback";
+import { ReadOnlyRecord } from "@/components/ui/read-only-record";
 import { StatusChip } from "@/components/ui/status-chip";
 import { checkAdminZoneAccess, checkHqZoneAccess } from "@/lib/zone-guards";
 
@@ -38,12 +39,14 @@ export async function ClubAdminPage({ zone, id, newItem = false }: ClubAdminPage
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-semibold">Clubs</h1>
           <ExportMenu csvHref="/api/v1/exports/clubs.csv" />
-          <Link
-            className="rounded-md bg-primary-solid px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-solid-hover"
-            href={`${base}/new`}
-          >
-            New club
-          </Link>
+          {zone === "admin" ? (
+            <Link
+              className="rounded-md bg-primary-solid px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-solid-hover"
+              href={`${base}/new`}
+            >
+              New club
+            </Link>
+          ) : null}
         </div>
 
         {rows.length === 0 ? (
@@ -97,6 +100,27 @@ export async function ClubAdminPage({ zone, id, newItem = false }: ClubAdminPage
         throw error;
       })
     : null;
+
+  if (zone === "hq") {
+    if (!item) notFound();
+    return (
+      <div className="space-y-4">
+        <Link className="text-sm text-accent-text underline" href={base}>
+          ← All clubs
+        </Link>
+        <ReadOnlyRecord
+          title={item.name}
+          items={[
+            ["Campus", campuses.find((c) => c.id === item.campusId)?.name ?? "Campus"],
+            ["Category", item.category],
+            ["Description", item.description],
+            ["Mentors", item.mentors.map((m) => m.name).join(", ") || null],
+            ["Created by", `${item.creatorName} · Updated by ${item.updaterName}`],
+          ]}
+        />
+      </div>
+    );
+  }
 
   const studentEntries = await Promise.all(
     campuses.map(async (c) => [c.id, await listClubCampusStudents(scope, c.id)] as const),

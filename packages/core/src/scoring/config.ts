@@ -118,7 +118,8 @@ export const DEFAULT_SCORING_CONFIG_V1: ScoringConfig = scoringConfigSchema.pars
     projectsShare: 0.7,
     githubShare: 0.3,
     bestN: 3,
-    perProject: { mentorRating: 0.7, liveLink: 0.15, realUsers: 0.15 },
+    // No mentor approval step: projects score on a live link and evidence of real users.
+    perProject: { mentorRating: 0, liveLink: 0.5, realUsers: 0.5 },
     mentorRatingMax: 5,
     contributionsForFull: 300,
     contributionsWindowDays: 365,

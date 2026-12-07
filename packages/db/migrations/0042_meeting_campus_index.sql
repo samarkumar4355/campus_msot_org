@@ -1,0 +1,1 @@
+CREATE INDEX "presidents_meeting_campus_idx" ON "presidents_meeting" USING btree ("campus_id","held_on");

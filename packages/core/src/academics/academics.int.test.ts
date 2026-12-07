@@ -35,19 +35,19 @@ describe("SGPA transactional grid", () => {
   it("saves SGPA, audits every change, preserves zero and rejects stale saves", () =>
     withRollback(async (db) => {
       const { fixtures, context } = await setup(db);
-      const sa = deps(db, fixtures.sa.viewer);
+      const manager = deps(db, fixtures.caG.viewer);
       const studentId = fixtures.stuG1.studentId!;
       const result = await saveAcademicGridAction(
         { context, rows: [{ studentId, before: blank, values: { sgpa: "0" } }] },
-        sa,
+        manager,
       );
       expect(result.changedCells).toBe(1);
       expect(await queuedStudentRecomputes(db, studentId)).toBe(1);
       await saveAcademicGridAction(
         { context, rows: [{ studentId, before: { sgpa: "0" }, values: { sgpa: "9.25" } }] },
-        sa,
+        manager,
       );
-      const history = await academicHistoryAction({ studentId }, sa);
+      const history = await academicHistoryAction({ studentId }, manager);
       expect(history.map((r) => r.after)).toEqual(
         expect.arrayContaining([{ value: "0" }, { value: "9.25" }]),
       );
@@ -63,10 +63,10 @@ describe("SGPA transactional grid", () => {
       await expect(
         saveAcademicGridAction(
           { context, rows: [{ studentId, before: blank, values: { sgpa: "9" } }] },
-          sa,
+          manager,
         ),
       ).rejects.toMatchObject({ status: 422 });
-      const scope = await scopeFor(fixtures.sa.viewer, "academics", "read", { db });
+      const scope = await scopeFor(fixtures.caG.viewer, "academics", "read", { db });
       expect(
         (await getAcademicGrid(scope, context, db)).find((r) => r.studentId === studentId)?.values
           .sgpa,
@@ -81,12 +81,12 @@ describe("SGPA transactional grid", () => {
   it("rolls back earlier rows and audits when a later student is outside the batch; invalid cell writes nothing", () =>
     withRollback(async (db) => {
       const { fixtures, context } = await setup(db);
-      const sa = deps(db, fixtures.sa.viewer);
+      const manager = deps(db, fixtures.caG.viewer);
       const row = { studentId: fixtures.stuG1.studentId!, before: blank, values: { sgpa: "8" } };
       await expect(
         saveAcademicGridAction(
           { context, rows: [row, { ...row, studentId: fixtures.stuJ1.studentId! }] },
-          sa,
+          manager,
         ),
       ).rejects.toMatchObject({ status: 404 });
       expect(await db.select().from(schema.semesterResult)).toHaveLength(0);
@@ -102,29 +102,34 @@ describe("SGPA transactional grid", () => {
             context,
             rows: [row, { ...row, studentId: fixtures.stuG2.studentId!, values: { sgpa: "11" } }],
           },
-          sa,
+          manager,
         ),
       ).rejects.toMatchObject({ status: 422 });
       expect(await db.select().from(schema.semesterResult)).toHaveLength(0);
     }));
-  it("denies every non-HQ actor, denies stale authentication, and leaves SGPA rows unchanged", () =>
+  it("lets only the campus manager save (HQ is view-only), denies stale authentication, and leaves SGPA rows unchanged", () =>
     withRollback(async (db) => {
       const { fixtures, context } = await setup(db);
       const studentId = fixtures.stuG1.studentId!;
-      for (const id of ["caG", "presG", "caJ", "stuG1", "stuG2", "anon"] as const) {
-        const status = id === "anon" ? 401 : 403;
+      const expected = { sa: 403, caJ: 404, stuG1: 403, stuG2: 403, anon: 401 } as const;
+      for (const [id, status] of Object.entries(expected) as [keyof typeof expected, number][]) {
         await expect(
           saveAcademicGridAction(
             { context, rows: [{ studentId, before: blank, values: { sgpa: "8" } }] },
             deps(db, fixtures[id].viewer),
           ),
         ).rejects.toMatchObject({ status });
-        await expect(
-          academicHistoryAction({ studentId }, deps(db, fixtures[id].viewer)),
-        ).rejects.toMatchObject({ status });
+        if (id !== "sa")
+          await expect(
+            academicHistoryAction({ studentId }, deps(db, fixtures[id].viewer)),
+          ).rejects.toMatchObject({ status });
       }
-      const viewer = fixtures.sa.viewer;
-      if (!viewer.authenticated) throw new Error("Missing HQ viewer");
+      // HQ still reads the history.
+      await expect(
+        academicHistoryAction({ studentId }, deps(db, fixtures.sa.viewer)),
+      ).resolves.toEqual([]);
+      const viewer = fixtures.caG.viewer;
+      if (!viewer.authenticated) throw new Error("Missing campus manager viewer");
       await expect(
         saveAcademicGridAction(
           { context, rows: [{ studentId, before: blank, values: { sgpa: "8" } }] },

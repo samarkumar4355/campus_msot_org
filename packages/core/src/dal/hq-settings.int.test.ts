@@ -1,6 +1,6 @@
 // Prompt 7.4 integration tests: allowed email domains (validation, wildcard "*.", campus hint,
 // deactivate/reactivate), typed global settings via @campus-msot/core/settings, and scopeFor
-// reflecting `leaderboard.studentScope` changes in the database.
+// reflecting `directory.crossCampus` changes in the database.
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 
@@ -158,39 +158,25 @@ describe("global settings store, validation & scopeFor integration (Prompt 7.4)"
         grants: [],
       };
 
-      // Default is cohort.
-      const cohortScope = await scopeFor(studentViewer, "leaderboards", "read", { db });
-      expect(cohortScope.campusIds).toEqual([campus.id]);
-      expect(cohortScope.batchIds).toEqual(["batch-1"]);
+      // Leaderboards are always all-campus; there is no setting for it any more.
+      const lbScope = await scopeFor(studentViewer, "leaderboards", "read", { db });
+      expect(lbScope.campusIds).toBe("all");
+      expect(lbScope.batchIds).toBeUndefined();
 
-      // Update leaderboard.studentScope -> campus -> reflected immediately by scopeFor(db).
-      const campusChange = await updateHqSettings(db, {
+      // Update directory.crossCampus -> false, then an unchanged patch is rejected cleanly.
+      const change = await updateHqSettings(db, {
         actorUserId: hq.id,
-        patch: { "leaderboard.studentScope": "campus" },
+        patch: { "directory.crossCampus": false },
       });
-      expect(campusChange).toEqual({
-        keys: ["leaderboard.studentScope"],
-        before: { "leaderboard.studentScope": "cohort" },
-        after: { "leaderboard.studentScope": "campus" },
+      expect(change).toEqual({
+        keys: ["directory.crossCampus"],
+        before: { "directory.crossCampus": true },
+        after: { "directory.crossCampus": false },
       });
-      const campusScope = await scopeFor(studentViewer, "leaderboards", "read", { db });
-      expect(campusScope.campusIds).toEqual([campus.id]);
-      expect(campusScope.batchIds).toBeUndefined();
-
-      // Update leaderboard.studentScope -> all -> reflected immediately by scopeFor(db).
-      await updateHqSettings(db, {
-        actorUserId: hq.id,
-        patch: { "leaderboard.studentScope": "all" },
-      });
-      const allScope = await scopeFor(studentViewer, "leaderboards", "read", { db });
-      expect(allScope.campusIds).toBe("all");
-      expect(allScope.batchIds).toBeUndefined();
-
-      // Unchanged patch is rejected cleanly.
       await expectRule(
         updateHqSettings(db, {
           actorUserId: hq.id,
-          patch: { "leaderboard.studentScope": "all" },
+          patch: { "directory.crossCampus": false },
         }),
         "settings_unchanged",
       );
@@ -208,8 +194,8 @@ describe("global settings store, validation & scopeFor integration (Prompt 7.4)"
         },
       });
       const view = await getHqSettingsView(hqScope, db);
-      expect(view["leaderboard.studentScope"]).toMatchObject({
-        value: "all",
+      expect(view["directory.crossCampus"]).toMatchObject({
+        value: false,
         isDefault: false,
         updatedByName: "HQ Lead",
       });

@@ -170,9 +170,6 @@ function settingsAction<S extends z.ZodType>(
 
 const accessSchema = z.object({
   crossCampus: checkbox,
-  studentScope: z.enum(["cohort", "campus", "all"], {
-    error: "Choose cohort, campus or all.",
-  }),
 });
 
 export const updateAccessSettingsAction = settingsAction(
@@ -180,7 +177,6 @@ export const updateAccessSettingsAction = settingsAction(
   accessSchema,
   (input) => ({
     "directory.crossCampus": input.crossCampus,
-    "leaderboard.studentScope": input.studentScope,
   }),
 );
 

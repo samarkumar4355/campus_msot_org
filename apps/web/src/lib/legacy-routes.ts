@@ -12,15 +12,7 @@ const direct: Readonly<Record<string, string>> = {
   "/communities": "/practice/roadmaps",
   "/register": "/activate",
 };
-const hqOnly = [
-  "campuses",
-  "admins",
-  "academics",
-  "audit",
-  "jobs",
-  "settings",
-  "readiness/snapshots",
-] as const;
+const hqOnly = ["campuses", "admins", "audit", "jobs", "settings", "readiness/snapshots"] as const;
 
 export function legacyDestination(pathname: string): string | null {
   if (isReservedPracticePath(pathname)) return null;

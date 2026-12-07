@@ -31,8 +31,6 @@ const REPORT_NOTES: Readonly<Record<ReportKey, string>> = {
     "Each month uses the latest retained observation per student and platform. Missing ratings and problem totals stay unknown. Historical observations are not current account statistics.",
   "open-source":
     "Monthly opened, merged and closed-unmerged events use their own event dates in IST. Only qualifying PRs on active linked accounts are included. Contributors and organisations are distinct within each month.",
-  verification:
-    "Project and achievement statuses use retained current records. Pending age is measured from submission. Approval rate counts verified decisions divided by all retained review decisions in the selected date window.",
   opportunities:
     "Each listing is counted once per targeted campus. Eligibility means at least one active filtered student matches roster year, degree and branch; applicants must check other eligibility conditions. Source mix is Manual. Date filters select listing creation; bookmarks are current saves for those listings. Bookmark creation dates are not retained.",
   sgpa: "SGPA is the only academic mark kept. Each semester row counts active students with an SGPA for that semester and their average SGPA.",

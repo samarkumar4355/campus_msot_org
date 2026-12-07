@@ -72,20 +72,19 @@ describe("clubs CRUD, membership, and same-campus visibility", () => {
       ).rejects.toBeInstanceOf(NotFoundError);
       await expect(deleteClubAction({ id: created.id }, caJ)).rejects.toBeInstanceOf(NotFoundError);
 
-      // HQ can update and delete campus clubs.
-      await updateClubAction(
-        {
-          id: created.id,
-          campusId: fixture.campuses.G.id,
-          fields: {
-            ...validClubFields,
-            slug: "campus-g-robotics",
-            name: "Campus G Robotics v2",
-            leadStudentId: stuG1.student?.id ?? null,
-          },
+      // HQ is view-only; the campus manager updates and deletes their own clubs.
+      const update = {
+        id: created.id,
+        fields: {
+          ...validClubFields,
+          slug: "campus-g-robotics",
+          name: "Campus G Robotics v2",
+          leadStudentId: stuG1.student?.id ?? null,
         },
-        hq,
-      );
+      };
+      await expect(updateClubAction(update, hq)).rejects.toBeInstanceOf(ForbiddenError);
+      await expect(deleteClubAction({ id: created.id }, hq)).rejects.toBeInstanceOf(ForbiddenError);
+      await updateClubAction(update, caG);
       await deleteClubAction({ id: created.id }, caG);
 
       const audits = await db
@@ -95,40 +94,6 @@ describe("clubs CRUD, membership, and same-campus visibility", () => {
       expect(audits.map((a) => a.action)).toEqual(
         expect.arrayContaining(["club.create", "club.update", "club.delete"]),
       );
-    }));
-
-  it("preserves campus membership when HQ attempts to move a populated club", () =>
-    withRollback(async (db) => {
-      const fixture = await seedAuthzFixtures(db);
-      const hq = deps(db, fixture.fixtures.sa.viewer);
-      const student = fixture.fixtures.stuG1.viewer;
-      const created = await createClubAction(
-        { fields: validClubFields },
-        deps(db, fixture.fixtures.caG.viewer),
-      );
-      await joinClubAction({ clubId: created.id }, deps(db, student));
-
-      await expect(
-        updateClubAction(
-          { id: created.id, campusId: fixture.campuses.J.id, fields: validClubFields },
-          hq,
-        ),
-      ).rejects.toThrow("A club with members cannot move to another campus.");
-
-      const scope = await scopeFor(student, "events_clubs", "read", {
-        db,
-        studentContext: true,
-      });
-      const detail = await getMemberClubBySlug(student, scope, validClubFields.slug, db);
-      expect(detail?.members.map((member) => member.studentId)).toEqual([student.student?.id]);
-
-      await leaveClubAction({ clubId: created.id }, deps(db, student));
-      await updateClubAction(
-        { id: created.id, campusId: fixture.campuses.J.id, fields: validClubFields },
-        hq,
-      );
-      const [moved] = await db.select().from(schema.club).where(eq(schema.club.id, created.id));
-      expect(moved?.campusId).toBe(fixture.campuses.J.id);
     }));
 
   it("supports join/leave and hides member lists from other campuses and anonymous users", () =>

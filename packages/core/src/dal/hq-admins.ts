@@ -189,6 +189,17 @@ export async function searchAssignableStudents(
   db: Executor = getDb(),
 ): Promise<AssignableStudentRow[]> {
   assertHqScope(scope);
+  return queryAssignableStudents(db, params);
+}
+
+/**
+ * Unscoped candidate search. Callers check scope first: HQ via `searchAssignableStudents`, a
+ * campus manager (own campus only) via `searchHandoverCandidates` in `community/team`.
+ */
+export async function queryAssignableStudents(
+  db: Executor,
+  params: { campusId: string; q: string },
+): Promise<AssignableStudentRow[]> {
   const q = params.q.trim();
   if (q.length < 2) return [];
   const pattern = `%${q.replaceAll(/[\\%_]/g, (c) => `\\${c}`)}%`;

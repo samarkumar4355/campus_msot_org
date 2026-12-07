@@ -154,7 +154,13 @@ export function ImportJobView({
           </Link>{" "}
           /{" "}
           <Link
-            href={academic ? "/hq/academics/import" : `/${zone}/students/import`}
+            href={
+              zone === "hq"
+                ? `/hq/${academic ? "academics" : "students"}`
+                : academic
+                  ? "/admin/academics/import"
+                  : "/admin/students/import"
+            }
             className="underline"
           >
             Import
@@ -192,7 +198,11 @@ export function ImportJobView({
         <h2 id="import-actions" className="text-lg font-semibold">
           {job.status === "validated" ? "Confirm" : "Report"}
         </h2>
-        {job.status === "validated" ? (
+        {job.status === "validated" && zone === "hq" ? (
+          <Notice tone="info">
+            HQ is view-only. The campus manager of this campus confirms imports.
+          </Notice>
+        ) : job.status === "validated" ? (
           academic && s.rejectCount > 0 ? (
             <Notice tone="warning">
               Fix every rejected row and upload again. No records can be applied from this file.
@@ -217,7 +227,7 @@ export function ImportJobView({
             </p>
           )
         ) : null}
-        {job.status === "applied" && job.pendingActivationCount > 0 ? (
+        {zone === "admin" && job.status === "applied" && job.pendingActivationCount > 0 ? (
           <ImportSendActivationsForm
             zone={zone}
             jobId={job.id}

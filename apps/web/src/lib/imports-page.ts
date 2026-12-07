@@ -1,6 +1,6 @@
 /**
  * Server loaders for the student import pages (Prompt 9.3): `/admin/students/import`,
- * `/hq/students/import`, `/admin/imports/[jobId]`, `/hq/imports/[jobId]`. The zone decides who may
+ * `/admin/imports/[jobId]`, `/hq/imports/[jobId]`. The zone decides who may
  * enter (campus admins in /admin, the Super Admin in /hq); the `imports` Scope decides which jobs
  * exist for the caller (another campus's job is "not found").
  */

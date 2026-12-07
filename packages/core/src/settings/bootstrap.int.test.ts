@@ -51,7 +51,7 @@ describe("seed:prod-bootstrap (bootstrapSettings)", () => {
   it("is idempotent and never overwrites a value HQ already changed", () =>
     withRollback(async (db) => {
       await db.execute(sql`DELETE FROM system_setting`);
-      await setSetting(db, "leaderboard.studentScope", "campus");
+      await setSetting(db, "opportunities.closingSoonDays", 10);
       const first = await bootstrapSettings(db);
       const second = await bootstrapSettings(db);
       expect(first).toEqual({
@@ -65,7 +65,7 @@ describe("seed:prod-bootstrap (bootstrapSettings)", () => {
         scoringConfigInserted: false,
       });
       expect((await counts(db)).system_setting).toBe(SETTING_KEYS.length);
-      await expect(getSetting(db, "leaderboard.studentScope")).resolves.toBe("campus");
+      await expect(getSetting(db, "opportunities.closingSoonDays")).resolves.toBe(10);
       await expect(getSetting(db, "exports.fileTtlHours")).resolves.toBe(24);
     }));
 });

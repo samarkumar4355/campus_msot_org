@@ -1,6 +1,6 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
 
-import { schema, type Executor, type Transaction } from "@campus-msot/db";
+import { schema, type Executor } from "@campus-msot/db";
 
 import {
   action,
@@ -14,11 +14,9 @@ import {
   type Scope,
   type Viewer,
 } from "../authz";
-import { createNotification } from "../notifications";
 import { enqueueStudentRecompute } from "../scoring/recompute";
 import {
   editWorkSchema,
-  reviewWorkSchema,
   workContentSchema,
   workTargetSchema,
   type WorkContent,
@@ -214,20 +212,23 @@ function simpleAction(event: Extract<WorkEvent, "submit" | "withdraw" | "delete"
       const item = await lockTarget(tx, viewer, policy, input);
       const next = transitionWork(item, event);
       if (event === "submit") await readContent(tx, item);
+      const now = new Date();
       const [updated] = await tx
         .update(schema.workItem)
         .set(
           next === "deleted"
-            ? { deletedAt: new Date() }
+            ? { deletedAt: now }
             : {
                 status: next,
-                submittedAt:
-                  next === "pending" || next === "correction_pending" ? new Date() : null,
+                submittedAt: next === "verified" ? now : null,
+                verifiedAt: next === "verified" ? now : null,
               },
         )
         .where(eq(schema.workItem.id, item.id))
         .returning();
       if (!updated) throw new Error("Work transition failed.");
+      // Submitted work counts straight away, so readiness updates on every change.
+      await enqueueStudentRecompute(item.studentId, tx);
       return result(updated);
     },
   );
@@ -254,158 +255,13 @@ export const editWorkAction = action<typeof editWorkSchema, WorkPolicy, WorkMuta
         title: input.content.title,
         status: next,
         version: item.version + 1,
-        submittedAt: next === "pending" ? new Date() : null,
+        submittedAt: next === "verified" ? new Date() : null,
+        verifiedAt: next === "verified" ? new Date() : null,
       })
       .where(eq(schema.workItem.id, item.id))
       .returning();
     if (!updated) throw new Error("Work edit failed.");
-    return result(updated);
-  },
-);
-const correctionSchema = workTargetSchema.extend({ content: workContentSchema.optional() });
-export const requestWorkCorrectionAction = action<
-  typeof correctionSchema,
-  WorkPolicy,
-  WorkMutationResult
->(
-  {
-    key: "work.request_correction",
-    module: "work_items",
-    policy: (viewer, input, ctx) => policyFor(viewer, ctx, false, input),
-    audit: audit("work.request_correction"),
-  },
-  correctionSchema,
-  async ({ tx, viewer, policy, input }) => {
-    const previous = await lockTarget(tx, viewer, policy, input);
-    transitionWork(previous, "request_correction");
-    const [existing] = await tx
-      .select({ id: schema.workItem.id })
-      .from(schema.workItem)
-      .where(
-        and(
-          eq(schema.workItem.supersedesId, previous.id),
-          isNull(schema.workItem.deletedAt),
-          isNull(schema.workItem.archivedAt),
-        ),
-      );
-    if (existing)
-      throw new ValidationError(
-        "Edit or delete the existing correction before requesting another.",
-      );
-    const content = input.content ?? (await readContent(tx, previous));
-    if (content.kind !== previous.kind)
-      throw new ValidationError("A correction cannot change kind.");
-    const [item] = await tx
-      .insert(schema.workItem)
-      .values({
-        studentId: previous.studentId,
-        campusId: previous.campusId,
-        kind: previous.kind,
-        title: content.title,
-        status: "correction_pending",
-        version: previous.version + 1,
-        supersedesId: previous.id,
-        submittedAt: new Date(),
-      })
-      .returning();
-    if (!item) throw new Error("Work correction insert failed.");
-    await writeContent(tx, item, content);
-    return result(item);
-  },
-);
-async function approveCorrection(tx: Transaction, item: WorkItemRow): Promise<void> {
-  if (!item.supersedesId) return;
-  const [previous] = await tx
-    .select()
-    .from(schema.workItem)
-    .where(eq(schema.workItem.id, item.supersedesId))
-    .for("update");
-  if (
-    !previous ||
-    previous.status !== "verified" ||
-    previous.deletedAt ||
-    previous.archivedAt ||
-    previous.studentId !== item.studentId ||
-    previous.kind !== item.kind
-  )
-    throw new ValidationError("The original verified item is no longer current.");
-  await tx
-    .update(schema.workItem)
-    .set({ archivedAt: new Date() })
-    .where(eq(schema.workItem.id, previous.id));
-}
-export const reviewWorkAction = action<typeof reviewWorkSchema, WorkPolicy, WorkMutationResult>(
-  {
-    key: "work.review",
-    module: "work_items",
-    policy: (viewer, input, ctx) => policyFor(viewer, ctx, true, input),
-    audit: audit("work.review"),
-  },
-  reviewWorkSchema,
-  async ({ tx, viewer, policy, input }) => {
-    const item = await lockTarget(tx, viewer, policy, input);
-    const next = transitionWork(item, input.decision === "verified" ? "approve" : "reject");
-    if (next === "deleted" || !viewer.authenticated) throw new Error("Invalid review transition.");
-    if (input.decision === "verified") {
-      if (
-        item.kind === "project" &&
-        (input.mentorRating == null ||
-          input.liveLinkOk !== true ||
-          input.realUsersConfirmed == null)
-      )
-        throw new ValidationError("Confirm the live link, real-user status and mentor rating.");
-      if (item.kind === "certificate" && input.certificateChecked !== true)
-        throw new ValidationError("Check the certificate verification URL.");
-      if (item.kind === "hackathon") {
-        if (!input.level || !input.result)
-          throw new ValidationError("Confirm the hackathon level and result.");
-        await tx
-          .update(schema.hackathonEntry)
-          .set({ level: input.level, result: input.result })
-          .where(eq(schema.hackathonEntry.workItemId, item.id));
-      }
-    }
-    const [review] = await tx
-      .insert(schema.workReview)
-      .values({
-        workItemId: item.id,
-        itemVersion: item.version,
-        reviewerUserId: viewer.userId,
-        decision: input.decision,
-        mentorRating: item.kind === "project" ? input.mentorRating : null,
-        liveLinkOk: item.kind === "project" ? input.liveLinkOk : null,
-        realUsersConfirmed: item.kind === "project" ? input.realUsersConfirmed : null,
-        certificateChecked: item.kind === "certificate" ? input.certificateChecked : null,
-        studentReason: input.studentReason,
-        privateNote: input.privateNote,
-      })
-      .returning({ id: schema.workReview.id });
-    if (!review) throw new Error("Work review insert failed.");
-    if (input.decision === "verified") await approveCorrection(tx, item);
-    const [updated] = await tx
-      .update(schema.workItem)
-      .set({ status: next, verifiedAt: next === "verified" ? new Date() : null })
-      .where(eq(schema.workItem.id, item.id))
-      .returning();
-    if (!updated) throw new Error("Work review failed.");
-    await enqueueStudentRecompute(item.studentId, tx);
-    const [owner] = await tx
-      .select({ userId: schema.student.userId })
-      .from(schema.student)
-      .where(eq(schema.student.id, item.studentId));
-    if (!owner?.userId)
-      throw new ValidationError("The student needs an active account to receive a decision.");
-    const label = input.decision === "verified" ? "Verified" : "Needs fixing";
-    await createNotification(tx, {
-      userId: owner.userId,
-      kind: item.supersedesId ? "work.correction" : "work.decision",
-      eventKey: `work.review:${review.id}`,
-      payload: {
-        title: `${item.supersedesId ? "Correction" : "Submission"} ${input.decision === "verified" ? "verified" : "needs fixing"}: ${item.title}`,
-        message: `${label}.${input.studentReason ? `\n${input.studentReason}` : ""}${item.supersedesId ? (input.decision === "verified" ? "\nThe corrected version replaces the previous verified version." : "\nYour previous verified version remains visible.") : ""}`,
-        href: `/app/me/work/${item.id}`,
-      },
-    });
+    if (next === "verified") await enqueueStudentRecompute(item.studentId, tx);
     return result(updated);
   },
 );

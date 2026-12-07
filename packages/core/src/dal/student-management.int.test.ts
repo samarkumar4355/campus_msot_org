@@ -294,7 +294,7 @@ describe("Student management DAL (Prompt 8.3)", () => {
       expect(allEnrols.filter((e) => e.isActive)).toHaveLength(1);
       expect(allEnrols.find((e) => e.isActive)?.reason).toBe("repeat");
 
-      // campus_admin_student cannot overwrite phone (existing phone preserved; null returned)
+      // The President edits like campus staff, phone included
       const presScope = await scopeFor(
         adminViewer(f.presUser.id, f.c1.id, "president"),
         "students",
@@ -309,12 +309,12 @@ describe("Student management DAL (Prompt 8.3)", () => {
         batchId: f.b1Alt.id,
         phone: "+911111111111",
       });
-      expect(resPres.after.phone).toBeNull();
+      expect(resPres.after.phone).toBe("+911111111111");
       const [dbRow] = await tx
         .select({ phone: schema.student.phone })
         .from(schema.student)
         .where(eq(schema.student.id, f.activeStu.id));
-      expect(dbRow?.phone).toBe("+919876543210");
+      expect(dbRow?.phone).toBe("+911111111111");
 
       // Cross-campus target returns NotFoundError (404)
       await expect(
@@ -616,7 +616,6 @@ describe("Student management DAL (Prompt 8.3)", () => {
       const activityForPresC2 = await listStudentActivity(presC2Scope, f.activeStu.id, tx);
       expect(activityForPresC2).toHaveLength(1);
       expect(activityForPresC2[0]!.action).toBe("student.transfer");
-      expect(activityForPresC2[0]!.after).not.toHaveProperty("phone");
-      expect(activityForPresC2[0]!.after).not.toHaveProperty("deactivationReason");
+      expect(activityForPresC2[0]!.after).toHaveProperty("phone");
     }));
 });

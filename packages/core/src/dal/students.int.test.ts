@@ -234,12 +234,11 @@ describe("listStudents DAL (Prompt 8.2)", () => {
       expect(staffRes.rows[0]).toHaveProperty("phone", "+919000000002");
       expect(staffRes.rows[0]).not.toHaveProperty("userId");
 
-      // President (campus_admin_student) never receives phone or deactivationReason.
+      // The President runs the campus, so they see the same fields as campus staff.
       const presRes = await listStudents(presScope, STUDENT_LIST_DEFINITION.defaults(), db);
       expect(presRes.total).toBe(3);
-      expect(presRes.rows[0]).not.toHaveProperty("phone");
+      expect(presRes.rows[0]).toHaveProperty("phone", "+919000000002");
       expect(presRes.rows[0]).not.toHaveProperty("userId");
-      expect(presRes.rows[0]).not.toHaveProperty("deactivationReason");
 
       // Cross-campus campusId filter in DAL is rejected; anonymous scope is rejected.
       await expect(

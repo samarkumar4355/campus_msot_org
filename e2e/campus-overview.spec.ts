@@ -139,8 +139,6 @@ test("campus overview aggregates, every tile destination, mobile layout and HQ s
     await expect(value("students-total")).toHaveAttribute("value", "2");
     await expect(value("students-active")).toHaveAttribute("value", "1");
     await expect(value("students-invited")).toHaveAttribute("value", "1");
-    await expect(value("verification-pending")).toHaveAttribute("value", "1");
-    await expect(value("verification-overdue")).toHaveAttribute("value", "1");
     await expect(value("followup-count")).toHaveAttribute("value", "2");
     await page.goto("/admin/reports/readiness");
     await expect(
@@ -192,7 +190,7 @@ test("campus overview aggregates, every tile destination, mobile layout and HQ s
         ),
       ),
     ];
-    expect(destinations.length).toBeGreaterThan(20);
+    expect(destinations.length).toBeGreaterThan(15);
     for (const destination of destinations) {
       const response = await page.goto(
         destination.startsWith("#") ? `/admin${destination}` : destination,
@@ -206,8 +204,6 @@ test("campus overview aggregates, every tile destination, mobile layout and HQ s
     await page.goto("/admin/students?needsFollowup=true");
     await expect(page.getByRole("button", { name: "Remove filter Needs follow-up" })).toBeVisible();
     await expect(page.getByRole("link", { name: local.fullName, exact: true })).toBeVisible();
-    await page.goto("/admin/verification?status=pending&olderThan=7");
-    await expect(page.getByText("DEMO Overview Verification", { exact: true })).toBeVisible();
     await page.goto(`/admin?campusId=${remoteCampus.id}`);
     await expect(page.locator("[data-campus-overview]")).toHaveCount(0);
     expect(await page.content()).not.toContain(remote.fullName);
@@ -326,7 +322,6 @@ test("campus overview aggregates, every tile destination, mobile layout and HQ s
       await page.getByLabel("Campus filter").selectOption(remoteCampus.id);
       await expect(page.getByRole("heading", { level: 1, name: remoteCampus.name })).toBeVisible();
       await expect(value("students-total")).toHaveAttribute("value", "1");
-      await expect(value("verification-pending")).toHaveAttribute("value", "0");
       await page.getByLabel("Campus filter").selectOption("");
       await expect(
         page.getByText("Select one campus in the campus filter to view its overview."),

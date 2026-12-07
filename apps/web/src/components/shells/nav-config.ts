@@ -29,6 +29,13 @@ export const PUBLIC_NAV: readonly NavItem[] = [
     deliveredBy: "Phase 5 (placeholder; full module deferred, prompts.md §12)",
   },
   { id: "events", label: "Events", href: "/events", status: "live", deliveredBy: "Phase 19" },
+  {
+    id: "blogs",
+    label: "Blogs",
+    href: "/blogs",
+    status: "live",
+    deliveredBy: "President blogs (2026-12)",
+  },
 ];
 
 /** The header's call to action. */
@@ -132,12 +139,13 @@ export const ADMIN_NAV: readonly NavItem[] = [
     deliveredBy: "Phase 8 (Prompt 8.2)",
   },
   {
-    id: "verification",
-    label: "Verification",
-    href: "/admin/verification",
+    id: "sgpa",
+    label: "SGPA",
+    href: "/admin/academics",
     status: "live",
-    deliveredBy: "Phase 13",
+    deliveredBy: "Campus manager SGPA (2026-12)",
   },
+
   {
     id: "readiness",
     label: "Readiness",
@@ -165,6 +173,20 @@ export const ADMIN_NAV: readonly NavItem[] = [
     href: "/admin/clubs",
     status: "live",
     deliveredBy: "Phase 19",
+  },
+  {
+    id: "blogs",
+    label: "Blogs",
+    href: "/admin/blogs",
+    status: "live",
+    deliveredBy: "President blogs (2026-12)",
+  },
+  {
+    id: "meetings",
+    label: "Presidents' meeting",
+    href: "/admin/meetings",
+    status: "live",
+    deliveredBy: "Weekly presidents' meeting (2026-12)",
   },
   { id: "team", label: "Team", href: "/admin/team", status: "live", deliveredBy: "Phase 21" },
 ];
@@ -227,13 +249,7 @@ export const HQ_NAV: readonly NavItem[] = [
     status: "live",
     deliveredBy: "Phase 14",
   },
-  {
-    id: "verification",
-    label: "Verification",
-    href: "/hq/verification",
-    status: "live",
-    deliveredBy: "Phase 13",
-  },
+
   {
     id: "open-source",
     label: "Open Source",
@@ -247,6 +263,13 @@ export const HQ_NAV: readonly NavItem[] = [
     href: "/hq/jobs",
     status: "live",
     deliveredBy: "Phase 11 (Prompt 11.2)",
+  },
+  {
+    id: "meetings",
+    label: "Presidents' meeting",
+    href: "/hq/meetings",
+    status: "live",
+    deliveredBy: "Weekly presidents' meeting (2026-12)",
   },
   { id: "overview", label: "Overview", href: "/hq", status: "live", deliveredBy: "Phase 22" },
   {

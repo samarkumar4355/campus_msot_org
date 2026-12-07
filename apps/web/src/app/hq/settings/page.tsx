@@ -219,18 +219,15 @@ export default async function HqSettingsPage({
       <Section
         id="access"
         title="Access"
-        description="How widely students may read across campuses (DS-3). Campus admins and HQ are not affected."
+        description="Whether students may browse profiles across campuses. Leaderboards are always open to every student across all campuses."
         meta={
           <SettingMeta
-            defaults="cross-campus directory on; leaderboards by cohort"
-            details={[view["directory.crossCampus"], view["leaderboard.studentScope"]]}
+            defaults="cross-campus directory on"
+            details={[view["directory.crossCampus"]]}
           />
         }
       >
-        <AccessForm
-          crossCampus={view["directory.crossCampus"].value}
-          studentScope={view["leaderboard.studentScope"].value}
-        />
+        <AccessForm crossCampus={view["directory.crossCampus"].value} />
       </Section>
 
       <Section

@@ -95,7 +95,9 @@ export type Module =
   | "exports"
   | "audit"
   | "integrations"
-  | "reports";
+  | "reports"
+  | "blogs"
+  | "meetings";
 
 export type ScopeIntent = "read" | "write";
 
@@ -141,6 +143,7 @@ export type Action =
   | "readiness:snapshot_manage"
   | "admin_team:read"
   | "admin_team:manage"
+  | "admin_team:handover"
   | "tenancy:read"
   | "tenancy:manage"
   | "settings:read"
@@ -154,7 +157,10 @@ export type Action =
   | "integrations:resync_own"
   | "integrations:resync_student"
   | "integrations:configure"
-  | "reports:read";
+  | "reports:read"
+  | "blogs:manage"
+  | "meetings:read"
+  | "meetings:manage";
 
 export type Capability =
   "anonymous" | "student" | "campus_admin" | "super_admin" | "content_editor";
@@ -168,7 +174,6 @@ export interface ResourceRef {
   readonly isOwn?: boolean;
   readonly isGlobalTarget?: boolean;
   readonly allowCrossCampus?: boolean;
-  readonly leaderboardScope?: "cohort" | "campus" | "all";
   readonly fields?: readonly string[];
 }
 

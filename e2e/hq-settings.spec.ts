@@ -31,11 +31,7 @@ test.describe("HQ global settings (Prompt 7.4)", () => {
       .select()
       .from(schema.systemSetting)
       .where(
-        inArray(schema.systemSetting.key, [
-          "directory.crossCampus",
-          "leaderboard.studentScope",
-          "sync.stalenessThresholds",
-        ]),
+        inArray(schema.systemSetting.key, ["directory.crossCampus", "sync.stalenessThresholds"]),
       );
 
     let createdDomainId: string | undefined;
@@ -122,11 +118,7 @@ test.describe("HQ global settings (Prompt 7.4)", () => {
       await db
         .delete(schema.systemSetting)
         .where(
-          inArray(schema.systemSetting.key, [
-            "directory.crossCampus",
-            "leaderboard.studentScope",
-            "sync.stalenessThresholds",
-          ]),
+          inArray(schema.systemSetting.key, ["directory.crossCampus", "sync.stalenessThresholds"]),
         );
       if (priorSettings.length > 0) {
         await db.insert(schema.systemSetting).values(priorSettings);

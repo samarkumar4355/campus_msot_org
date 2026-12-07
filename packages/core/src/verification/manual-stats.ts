@@ -3,11 +3,7 @@ import { and, eq, inArray, lt } from "drizzle-orm";
 import { campusCondition, schema, type Executor } from "@campus-msot/db";
 
 import { NotFoundError, type Scope } from "../authz";
-import {
-  manualStatPayloadSchema,
-  reviewManualStatsAction,
-  type ManualStatPayload,
-} from "../manual-stats";
+import { manualStatPayloadSchema, type ManualStatPayload } from "../manual-stats";
 import {
   assertReviewScope,
   registerQueueItemKind,
@@ -204,5 +200,4 @@ registerQueueItemKind({
   detail,
   render,
   reviewControls: () => [],
-  decisionHandler: reviewManualStatsAction,
 });

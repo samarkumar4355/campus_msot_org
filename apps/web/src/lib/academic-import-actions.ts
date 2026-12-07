@@ -53,7 +53,7 @@ export async function uploadAcademicImportForm(
       return fail(error.message);
     throw error;
   }
-  redirect(`/hq/imports/${jobId}`);
+  redirect(`/admin/imports/${jobId}`);
 }
 export async function confirmAcademicImportForm(
   _previous: FormState,
@@ -66,8 +66,8 @@ export async function confirmAcademicImportForm(
     form,
     async (input) => confirmAcademicImportAction(input, { headers: await headers() }),
     {
-      successPath: (r) => `/hq/imports/${r.jobId}?saved=${r.outcome}`,
-      reauthNext: `/hq/imports/${jobId}`,
+      successPath: (r) => `/admin/imports/${r.jobId}?saved=${r.outcome}`,
+      reauthNext: `/admin/imports/${jobId}`,
     },
   );
 }

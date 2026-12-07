@@ -39,14 +39,14 @@ async function reportPolicy(
   _input: unknown,
   ctx: RoutePolicyEvalContext,
 ): Promise<ReportPolicyContext> {
+  if (!viewer.authenticated) throw new UnauthenticatedError();
+  // Campus managers run imports; HQ is view-only but still reads every import report.
   const decision = can(viewer, "imports:students", {});
-  if (!decision.allowed) {
-    if (decision.reason === "unauthenticated") throw new UnauthenticatedError();
+  const scope = await ctx.scopeFor("imports", "read");
+  if (!decision.allowed && scope.audience !== "super_admin")
     throw new ForbiddenError(decision.message, decision.reason);
-  }
   const jobId = parseJobId(new URL(ctx.request.url));
   if (!jobId) throw new NotFoundError("Import not found.");
-  const scope = await ctx.scopeFor("imports", "read");
   requireFreshAuth(viewer.session, 15);
   return { scope, jobId };
 }

@@ -98,7 +98,7 @@ export function WorkForm({ kind, mode, id, version, values = {}, projects }: Wor
         {mode === "new" ? (
           <>
             <SubmitButton name="intent" value="create_submit">
-              Submit for review
+              Publish
             </SubmitButton>
             <SubmitButton variant="secondary" name="intent" value="create">
               Save draft
@@ -106,11 +106,7 @@ export function WorkForm({ kind, mode, id, version, values = {}, projects }: Wor
           </>
         ) : (
           <SubmitButton name="intent" value={mode === "correction" ? "correction" : "edit"}>
-            {mode === "correction"
-              ? "Submit correction"
-              : mode === "draft"
-                ? "Save draft"
-                : "Save and resubmit"}
+            {mode === "draft" ? "Save draft" : "Save changes"}
           </SubmitButton>
         )}
       </div>

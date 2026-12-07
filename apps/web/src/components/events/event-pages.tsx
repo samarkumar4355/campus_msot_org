@@ -16,6 +16,7 @@ import { EventTimeRange } from "./event-time";
 
 import { ExportMenu } from "@/components/exports/export-menu";
 import { PermissionDenied } from "@/components/ui/feedback";
+import { ReadOnlyRecord } from "@/components/ui/read-only-record";
 import { StatusChip } from "@/components/ui/status-chip";
 import { readHqCampusFilter } from "@/lib/hq-campus-filter";
 import { checkAdminZoneAccess, checkHqZoneAccess } from "@/lib/zone-guards";
@@ -57,12 +58,14 @@ export async function EventAdminPage({
               csvHref={`/api/v1/exports/events.csv?${EVENT_LIST.toSearchParams(query)}`}
               csvLabel="Export CSV"
             />
-            <Link
-              className="rounded-md bg-primary-solid px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-solid-hover"
-              href={`${base}/new`}
-            >
-              New event
-            </Link>
+            {zone === "admin" ? (
+              <Link
+                className="rounded-md bg-primary-solid px-4 py-2 text-sm font-medium text-on-primary hover:bg-primary-solid-hover"
+                href={`${base}/new`}
+              >
+                New event
+              </Link>
+            ) : null}
           </div>
         </div>
 
@@ -120,6 +123,37 @@ export async function EventAdminPage({
         throw error;
       })
     : null;
+
+  if (zone === "hq") {
+    if (!item) notFound();
+    return (
+      <div className="space-y-4">
+        <Link className="text-sm text-accent-text underline" href={base}>
+          ← All events
+        </Link>
+        <ReadOnlyRecord
+          title={item.title}
+          items={[
+            ["Campus", campuses.find((c) => c.id === item.campusId)?.name ?? "All campuses"],
+            ["Category", item.category],
+            ["Visibility", item.visibility],
+            [
+              "Starts",
+              <EventTimeRange
+                key="t"
+                startsAt={item.startsAt}
+                endsAt={item.endsAt}
+                showLocal={false}
+              />,
+            ],
+            ["Speaker", item.speakerName],
+            ["Description", item.descriptionMd],
+            ["Created by", `${item.creatorName} · Updated by ${item.updaterName}`],
+          ]}
+        />
+      </div>
+    );
+  }
 
   const fields: EventFields | undefined = item
     ? {

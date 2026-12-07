@@ -325,6 +325,8 @@ export const ACADEMIC_EXPORTS = [
       ["name", "Student"],
       ...ACADEMIC_COLUMNS.map((column) => [column.key, column.label, true] as const),
     ],
+    // Campus managers enter SGPA and export their own campus; HQ exports every campus.
+    "campus_admin_student",
   ),
 ];
 
@@ -358,7 +360,6 @@ export const COMPARISON_EXPORT = registerExportList({
         "verifiedProjects",
         "hackathonPoints",
         "liveOpportunities",
-        "verificationBacklog",
         "sgpa",
       ] as const
     ).map((key) => ({

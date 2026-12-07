@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { applyAcademicChanges, assertAcademicHqScope, getAcademicGrid } from "../academics";
+import { applyAcademicChanges, assertAcademicManagerScope, getAcademicGrid } from "../academics";
 import {
   ACADEMIC_COLUMNS,
   academicContextSchema,
@@ -90,9 +90,9 @@ export function createAcademicImportContract(
           normalizeRollNo(row.roll_no ?? "").length > 0 && (row.roll_no ?? "") !== CLEAR_TOKEN,
         { message: "roll_no is required." },
       ),
-    assertColumnsAllowed: (scope) => assertAcademicHqScope(scope),
+    assertColumnsAllowed: (scope) => assertAcademicManagerScope(scope),
     resolveRefs: (ctx) => {
-      assertAcademicHqScope(ctx.scope);
+      assertAcademicManagerScope(ctx.scope);
       return Promise.resolve(null);
     },
     matchExisting: () => Promise.resolve(null),
@@ -183,7 +183,7 @@ export function createAcademicImportContract(
       return planned;
     },
     apply: async (ctx, rows, hooks) => {
-      assertAcademicHqScope(ctx.scope);
+      assertAcademicManagerScope(ctx.scope);
       for (const row of [...rows].sort((a, b) =>
         (a.targetStudentId ?? "").localeCompare(b.targetStudentId ?? ""),
       )) {

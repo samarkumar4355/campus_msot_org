@@ -24,9 +24,11 @@ function auditValue(value: unknown): string {
 interface AcademicGridProps {
   readonly context: AcademicContext;
   readonly rows: readonly AcademicGridRow[];
+  /** HQ is view-only: values render as text and nothing can be saved. */
+  readonly readOnly?: boolean;
 }
 type History = Awaited<ReturnType<typeof loadAcademicHistory>>;
-export function AcademicGrid({ context, rows }: AcademicGridProps) {
+export function AcademicGrid({ context, rows, readOnly = false }: AcademicGridProps) {
   const router = useRouter();
   const [base, setBase] = useState<readonly AcademicGridRow[]>(rows);
   const [values, setValues] = useState<readonly AcademicValues[]>(rows.map((r) => r.values));
@@ -152,17 +154,21 @@ export function AcademicGrid({ context, rows }: AcademicGridProps) {
   }
   return (
     <section className="space-y-4 min-w-0" aria-label="SGPA grid">
-      <p>
-        Arrow keys, Enter and Tab move between cells. Paste a column of SGPA values from a
-        spreadsheet. SGPA is 0 to 10 with up to 2 decimals.
-      </p>
+      {readOnly ? (
+        <p>View only. The campus manager of each campus enters SGPA.</p>
+      ) : (
+        <p>
+          Arrow keys, Enter and Tab move between cells. Paste a column of SGPA values from a
+          spreadsheet. SGPA is 0 to 10 with up to 2 decimals.
+        </p>
+      )}
       <p role="status" aria-live="polite">
         {message}
       </p>
       {reauth && (
         <a
           className="underline"
-          href="/reauth?next=%2Fhq%2Facademics"
+          href="/reauth?next=%2Fadmin%2Facademics"
           target="_blank"
           rel="noreferrer"
         >
@@ -209,30 +215,36 @@ export function AcademicGrid({ context, rows }: AcademicGridProps) {
                   return (
                     <td key={c.key} className="min-w-0 border-t p-2">
                       <span className="mb-1 block font-medium sm:hidden">{c.label}</span>
-                      <input
-                        ref={(el) => {
-                          if (el) inputs.current.set(`${i}:${j}`, el);
-                          else inputs.current.delete(`${i}:${j}`);
-                        }}
-                        className={`w-full rounded border p-2 sm:w-32 ${dirty ? "border-primary bg-surface-sunken" : "border-border-strong"}`}
-                        aria-label={`${row.rollNo} ${c.label}`}
-                        aria-invalid={!!error}
-                        aria-describedby={error ? `error-${i}-${j}` : undefined}
-                        value={values[i]?.[c.key] ?? ""}
-                        disabled={pending}
-                        onChange={(e) => update(i, c.key, e.target.value)}
-                        onKeyDown={(e) => navigate(e, i, j)}
-                        onPaste={(e) => paste(e, i, j)}
-                      />
-                      {dirty && <span className="block text-xs">Changed</span>}
-                      {error && (
-                        <span
-                          id={`error-${i}-${j}`}
-                          className="block max-w-40 text-xs"
-                          role="alert"
-                        >
-                          {error}
-                        </span>
+                      {readOnly ? (
+                        <span>{row.values[c.key] || "Not recorded"}</span>
+                      ) : (
+                        <>
+                          <input
+                            ref={(el) => {
+                              if (el) inputs.current.set(`${i}:${j}`, el);
+                              else inputs.current.delete(`${i}:${j}`);
+                            }}
+                            className={`w-full rounded border p-2 sm:w-32 ${dirty ? "border-primary bg-surface-sunken" : "border-border-strong"}`}
+                            aria-label={`${row.rollNo} ${c.label}`}
+                            aria-invalid={!!error}
+                            aria-describedby={error ? `error-${i}-${j}` : undefined}
+                            value={values[i]?.[c.key] ?? ""}
+                            disabled={pending}
+                            onChange={(e) => update(i, c.key, e.target.value)}
+                            onKeyDown={(e) => navigate(e, i, j)}
+                            onPaste={(e) => paste(e, i, j)}
+                          />
+                          {dirty && <span className="block text-xs">Changed</span>}
+                          {error && (
+                            <span
+                              id={`error-${i}-${j}`}
+                              className="block max-w-40 text-xs"
+                              role="alert"
+                            >
+                              {error}
+                            </span>
+                          )}
+                        </>
                       )}
                     </td>
                   );
@@ -254,15 +266,17 @@ export function AcademicGrid({ context, rows }: AcademicGridProps) {
         </table>
       </div>
       {!base.length && <p>No students in this batch.</p>}
-      <button
-        ref={reviewTrigger}
-        type="button"
-        className="rounded bg-primary-solid px-4 py-2 text-on-primary disabled:opacity-50"
-        disabled={!changed.length || invalid || pending}
-        onClick={() => setReview(true)}
-      >
-        Review changes
-      </button>
+      {readOnly ? null : (
+        <button
+          ref={reviewTrigger}
+          type="button"
+          className="rounded bg-primary-solid px-4 py-2 text-on-primary disabled:opacity-50"
+          disabled={!changed.length || invalid || pending}
+          onClick={() => setReview(true)}
+        >
+          Review changes
+        </button>
+      )}
       <Modal
         open={review}
         onOpenChange={setReview}

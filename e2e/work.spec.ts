@@ -12,11 +12,10 @@ import {
   removeUser,
   signIn,
   signInSuperAdmin,
-  waitForMailText,
   type ProvisionedUser,
 } from "./support/hq";
 
-test("My Work: links-only forms, lifecycle, correction and owner isolation", async ({
+test("My Work: links-only forms, publish without approval, edit and owner isolation", async ({
   page,
   browser,
 }, testInfo) => {
@@ -116,7 +115,7 @@ test("My Work: links-only forms, lifecycle, correction and owner isolation", asy
     await page.getByLabel(/^Full description/).fill("DEMO complete description");
     await page.getByLabel(/^Category/).selectOption("personal");
     await page.getByLabel(/^Your role/).fill("Developer");
-    await page.getByRole("button", { name: "Submit for review" }).click();
+    await page.getByRole("button", { name: "Publish", exact: true }).click();
     await expect(page.getByRole("alert").filter({ hasText: "Please correct" })).toContainText(
       "Live URL",
     );
@@ -136,8 +135,9 @@ test("My Work: links-only forms, lifecycle, correction and owner isolation", asy
     await page.getByLabel(/^Live URL/).fill("https://demo.example.test/app?utm_source=demo");
     await expect(page.getByLabel(/^Repository URL/)).toHaveValue("");
     await expect(page.locator('input[type="file"]')).toHaveCount(0);
-    await page.getByRole("button", { name: "Submit for review" }).click();
-    await expect(page.getByTestId("work-status")).toHaveText("In review");
+    // No approval step: publishing makes the work count straight away.
+    await page.getByRole("button", { name: "Publish", exact: true }).click();
+    await expect(page.getByTestId("work-status")).toHaveText("Published");
     const projectId = new URL(page.url()).pathname.split("/").at(-1)!;
     const [savedProject] = await db
       .select()
@@ -145,140 +145,33 @@ test("My Work: links-only forms, lifecycle, correction and owner isolation", asy
       .where(eq(schema.project.workItemId, projectId));
     expect(savedProject?.repoUrl).toBeNull();
     expect(savedProject?.liveUrl).toBe("https://demo.example.test/app");
+    const [savedItem] = await db
+      .select()
+      .from(schema.workItem)
+      .where(eq(schema.workItem.id, projectId));
+    expect(savedItem?.status).toBe("verified");
+    expect(savedItem?.verifiedAt).not.toBeNull();
     await expect(page.getByRole("link", { name: /^Live URL \(/ })).toHaveAttribute(
       "rel",
       "noopener noreferrer nofollow ugc",
     );
     await page.getByLabel(/^Title/).fill(`DEMO edited project ${tag}`);
-    await page.getByRole("button", { name: "Save and resubmit" }).click();
+    await page.getByRole("button", { name: "Save changes", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(`DEMO edited project ${tag}`);
-    await page.getByRole("button", { name: "Withdraw", exact: true }).click();
+    await expect(page.getByTestId("work-status")).toHaveText("Published");
+    await page.getByRole("button", { name: "Unpublish (move to drafts)", exact: true }).click();
     await expect(page.getByTestId("work-status")).toHaveText("Draft");
-    await page.getByRole("button", { name: "Submit for review", exact: true }).click();
-    await expect(page.getByTestId("work-status")).toHaveText("In review");
-    const review = async (
-      id: string,
-      decision: "Verify" | "Reject",
-      reason = "DEMO explain the deployment",
-    ) => {
-      await reviewPage.goto(
-        "/admin/verification?student=" + studentIds[0] + "&item=" + id + "&itemKind=project",
-      );
-      await expect(
-        reviewPage.getByRole("heading", { name: "Verification queue", exact: true }),
-      ).toBeVisible();
-      await expect(reviewPage.locator('input[type="file"]')).toHaveCount(0);
-      await expect(reviewPage.getByRole("link", { name: /demo.example.test/ })).toHaveAttribute(
-        "target",
-        "_blank",
-      );
-      await reviewPage.screenshot({
-        path: testInfo.outputPath("verification.png"),
-        fullPage: true,
-      });
-      if (decision === "Verify") {
-        await reviewPage.getByLabel("Mentor rating", { exact: true }).fill("4");
-        await reviewPage.getByLabel("Live link works").check();
-        await reviewPage.getByRole("button", { name: "Preview impact" }).click();
-        await expect(
-          reviewPage.getByRole("status").filter({ hasText: "Readiness impact if verified" }),
-        ).toContainText("Projects & GitHub");
-        await expect(reviewPage.getByLabel("Mentor rating", { exact: true })).toHaveValue("4");
-        await expect(reviewPage.getByLabel("Live link works")).toBeChecked();
-      } else {
-        await reviewPage.getByRole("button", { name: "Reject", exact: true }).click();
-        await expect(
-          reviewPage.getByRole("alert").filter({ hasText: "A rejection reason is required" }),
-        ).toBeVisible();
-        await expect(reviewPage.getByRole("button", { name: "Reject", exact: true })).toBeEnabled();
-        await reviewPage.getByLabel("Student-visible reason").fill(reason);
-      }
-      await reviewPage.getByLabel("Private note", { exact: true }).fill("DEMO STAFF ONLY");
-      await reviewPage.getByRole("button", { name: decision, exact: true }).click();
-      await expect(
-        reviewPage.getByRole("status").filter({ hasText: "Decision saved" }),
-      ).toBeVisible();
-      expect(
-        await reviewPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-      ).toBe(true);
-    };
-    await review(projectId, "Reject");
-    await page.reload();
-    await expect(page.getByTestId("work-status")).toHaveText("Needs fixing");
-    await expect(page.getByText("DEMO explain the deployment", { exact: true })).toBeVisible();
-    await expect(page.locator("body")).not.toContainText("DEMO STAFF ONLY");
-    await page.getByLabel(/^Full description/).fill("DEMO deployment explanation");
-    await page.getByRole("button", { name: "Save and resubmit" }).click();
-    await expect(page.getByTestId("work-status")).toHaveText("In review");
-    await review(projectId, "Verify");
-    await page.reload();
-    await expect(page.getByTestId("work-status")).toHaveText("Verified");
-    await expect(page.getByRole("button", { name: "Delete", exact: true })).toHaveCount(0);
-    await page.getByRole("link", { name: "Request correction", exact: true }).click();
-    await page.getByLabel(/^Title/).fill(`DEMO correction ${tag}`);
-    await page.getByRole("button", { name: "Submit correction" }).click();
-    await expect(page.getByTestId("work-status")).toHaveText("Correction in review");
-    const correctionId = new URL(page.url()).pathname.split("/").at(-1)!;
-    expect(correctionId).not.toBe(projectId);
-    expect(
-      (await db.select().from(schema.workItem).where(eq(schema.workItem.id, projectId)))[0]?.status,
-    ).toBe("verified");
-    await review(correctionId, "Reject", "DEMO correction needs evidence");
-    await page.reload();
-    await expect(page.getByTestId("work-status")).toHaveText("Needs fixing");
-    await expect(page.getByText("DEMO correction needs evidence", { exact: true })).toBeVisible();
-    expect(
-      (await db.select().from(schema.workItem).where(eq(schema.workItem.id, projectId)))[0]
-        ?.archivedAt,
-    ).toBeNull();
-    await page.getByLabel(/^Full description/).fill("DEMO corrected evidence");
-    await page.getByRole("button", { name: "Save and resubmit" }).click();
-    await expect(page.getByTestId("work-status")).toHaveText("In review");
-    await review(correctionId, "Verify");
-    await page.reload();
-    await expect(page.getByTestId("work-status")).toHaveText("Verified");
-    expect(
-      (await db.select().from(schema.workItem).where(eq(schema.workItem.id, projectId)))[0]
-        ?.archivedAt,
-    ).not.toBeNull();
-    await expect(page.getByRole("button", { name: "Save and resubmit" })).toHaveCount(0);
-    await page.goto("/app/notifications");
-    await expect(
-      page.getByText("Correction verified: DEMO correction " + tag, { exact: true }),
-    ).toBeVisible();
-    await expect(page.locator("body")).not.toContainText("DEMO STAFF ONLY");
-    const mail = await waitForMailText(owner.email, "Correction verified: DEMO correction " + tag);
-    expect(mail).toContain(correctionId);
-    expect(mail).not.toContain("DEMO STAFF ONLY");
-    await page.getByRole("button", { name: "Mark as read" }).first().click();
-    await expect(page.getByText(/· Read$/).first()).toBeVisible();
+    await page.getByRole("button", { name: "Publish", exact: true }).click();
+    await expect(page.getByTestId("work-status")).toHaveText("Published");
+    // The campus manager sees the published work on the student record; nothing to approve.
     await reviewPage.goto("/admin/students/" + studentIds[0] + "?tab=work");
     await expect(reviewPage.getByRole("tab", { name: "Work", exact: true })).toHaveAttribute(
       "data-state",
       "active",
     );
-    await expect(
-      reviewPage.getByRole("link", { name: "DEMO correction " + tag, exact: true }),
-    ).toBeVisible();
+    await expect(reviewPage.getByText(`DEMO edited project ${tag}`, { exact: true })).toBeVisible();
     await expect(reviewPage.getByRole("tab", { name: "Achievements", exact: true })).toBeVisible();
     await expect(reviewPage.getByRole("tab", { name: "Certificates", exact: true })).toBeVisible();
-    await page.goto("/app/me/work/" + correctionId);
-    await page.getByRole("link", { name: "Request correction", exact: true }).click();
-    await page.getByRole("button", { name: "Submit correction", exact: true }).click();
-    await expect(page.getByTestId("work-status")).toHaveText("Correction in review");
-    const deletedCorrectionId = new URL(page.url()).pathname.split("/").at(-1)!;
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    const deleteCorrection = page.getByRole("button", { name: "Delete", exact: true });
-    await deleteCorrection.focus();
-    await expect(deleteCorrection).toBeFocused();
-    await deleteCorrection.press("Enter");
-    await page.getByRole("button", { name: "Confirm delete", exact: true }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Submission deleted." })).toBeVisible();
-    expect(
-      (
-        await db.select().from(schema.workItem).where(eq(schema.workItem.id, deletedCorrectionId))
-      )[0]?.deletedAt,
-    ).not.toBeNull();
 
     const cases: readonly {
       kind: string;
@@ -314,7 +207,7 @@ test("My Work: links-only forms, lifecycle, correction and owner isolation", asy
           eventDate: "2026-11-01",
           proofUrl: "https://example.test/hackathon",
         },
-        selects: { level: "college", result: "finalist", projectWorkItemId: correctionId },
+        selects: { level: "college", result: "finalist", projectWorkItemId: projectId },
       },
       {
         kind: "oss_evidence",
@@ -342,7 +235,7 @@ test("My Work: links-only forms, lifecycle, correction and owner isolation", asy
       ).toBe(true);
     }
     await page.goto("/app/me/work");
-    await expect(page.getByRole("heading", { name: "Verified (1)", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Published (1)", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Drafts (5)", exact: true })).toBeVisible();
     await page.getByRole("link", { name: "Certificate (1)", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Drafts (1)", exact: true })).toBeVisible();
@@ -374,31 +267,8 @@ test("My Work: links-only forms, lifecycle, correction and owner isolation", asy
         );
       }
       if (kind !== "achievement") {
-        await page.getByRole("button", { name: "Submit for review", exact: true }).click();
-        await expect(page.getByTestId("work-status")).toHaveText("In review");
-      }
-      if (["certificate", "hackathon", "oss_program"].includes(kind)) {
-        await reviewPage.goto("/admin/verification?item=" + item.id + "&itemKind=" + kind);
-        if (kind === "certificate") await reviewPage.getByLabel("Verification URL checked").check();
-        if (kind === "hackathon") {
-          await expect(
-            reviewPage.locator("dl").getByText("DEMO correction " + tag, { exact: true }),
-          ).toBeVisible();
-          await reviewPage.getByLabel("Confirmed level").selectOption("national");
-          await reviewPage.getByLabel("Confirmed result").selectOption("winner");
-        }
-        if (kind === "oss_program")
-          await reviewPage.getByLabel("Student-visible reason").fill("DEMO missing program proof");
-        await reviewPage
-          .getByRole("button", { name: kind === "oss_program" ? "Reject" : "Verify", exact: true })
-          .click();
-        await expect(
-          reviewPage.getByRole("status").filter({ hasText: "Decision saved" }),
-        ).toBeVisible();
-        await page.reload();
-        await expect(page.getByTestId("work-status")).toHaveText(
-          kind === "oss_program" ? "Needs fixing" : "Verified",
-        );
+        await page.getByRole("button", { name: "Publish", exact: true }).click();
+        await expect(page.getByTestId("work-status")).toHaveText("Published");
       }
       if (!["certificate", "hackathon"].includes(kind)) {
         await page.getByRole("button", { name: "Delete", exact: true }).click();
@@ -424,7 +294,7 @@ test("My Work: links-only forms, lifecycle, correction and owner isolation", asy
       forge: "github",
       prUrl: "https://github.com/demo/repo/pull/2",
     });
-    for (const hiddenId of [peerItem.id, deletedCorrectionId]) {
+    for (const hiddenId of [peerItem.id]) {
       const response = await page.goto(`/app/me/work/${hiddenId}`);
       expect([200, 404]).toContain(response?.status());
       await expect(
@@ -445,66 +315,22 @@ test("My Work: links-only forms, lifecycle, correction and owner isolation", asy
         })
       ).status(),
     ).toBe(400);
-    const [otherCampus] = await db
-      .select()
-      .from(schema.campus)
-      .where(eq(schema.campus.slug, "jaipur"));
-    if (!otherCampus) throw new Error("Expected second seeded campus");
-    const tamperedQueue = await reviewPage.goto("/admin/verification?campusId=" + otherCampus.id);
-    expect([200, 404]).toContain(tamperedQueue?.status());
-    await expect(
-      reviewPage.getByRole("heading", { name: "Page not found", exact: true }),
-    ).toBeVisible();
-    await expect(
-      reviewPage.locator('meta[name="robots"][content*="noindex"]').first(),
-    ).toBeAttached();
-    expect(await tamperedQueue!.text()).not.toContain("DEMO correction " + tag);
-    const csv = await reviewPage.request.get(
-      "/api/v1/exports/verification.csv?status=all&student=" + studentIds[0],
-    );
-    expect(csv.status()).toBe(200);
-    expect(await csv.text()).toContain("DEMO correction " + tag);
-    expect(await csv.text()).not.toContain("DEMO STAFF ONLY");
-    await db.insert(schema.roleAssignment).values({
-      userId: owner.userId,
-      role: "campus_admin",
-      campusId: campus.id,
-      title: "president",
-    });
-    await page.goto("/admin/verification?item=" + correctionId + "&itemKind=project");
-    await expect(page.getByText("You cannot review your own submission.")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Verify", exact: true })).toHaveCount(0);
-    await expect(page.locator("body")).not.toContainText("DEMO STAFF ONLY");
     const anonymous = await browser.newContext();
     const guest = await anonymous.newPage();
-    await guest.goto("/admin/verification");
+    await guest.goto("/admin/students");
     await expect(guest).toHaveURL(/\/login\?next=/);
     await anonymous.close();
     const hqContext = await browser.newContext(contextOptions);
     try {
       const hqPage = await hqContext.newPage();
       users.push(await signInSuperAdmin(hqPage, db, env.BETTER_AUTH_SECRET!, tag));
-      await hqPage.goto("/hq/verification?status=all&student=" + studentIds[0]);
-      await expect(
-        hqPage.getByRole("link", { name: "DEMO correction " + tag, exact: true }),
-      ).toBeVisible();
-      await hqPage.getByLabel("Campus filter").selectOption(otherCampus.id);
-      await expect(hqPage).toHaveURL(/\/hq\/verification$/);
-      await expect(hqPage.getByLabel("Campus filter")).toHaveValue(otherCampus.id);
-      await expect(
-        hqPage
-          .getByLabel("Student", { exact: true })
-          .locator('option[value="' + studentIds[0] + '"]'),
-      ).toHaveCount(0);
-      await hqPage.getByLabel("Campus filter").selectOption(campus.id);
-      await expect(hqPage.getByLabel("Campus filter")).toHaveValue(campus.id);
       await hqPage.goto("/hq/students/" + studentIds[0] + "?tab=certificates");
       await expect(hqPage.getByRole("tab", { name: "Certificates", exact: true })).toHaveAttribute(
         "data-state",
         "active",
       );
       await expect(
-        hqPage.getByRole("link", { name: "DEMO edited certificate " + tag, exact: true }),
+        hqPage.getByText("DEMO edited certificate " + tag, { exact: true }),
       ).toBeVisible();
     } finally {
       await hqContext.close();

@@ -23,6 +23,15 @@ function deps(db: Executor, viewer: Viewer) {
   return { db, getViewer: () => Promise.resolve(viewer) };
 }
 
+/**
+ * HQ is view-only now, so no action creates an all-campus event; rows from before the change
+ * still exist, so tests seed one the same way: a campus event moved to campus_id NULL.
+ */
+async function toGlobal<T extends { id: string }>(db: Executor, created: T): Promise<T> {
+  await db.update(schema.event).set({ campusId: null }).where(eq(schema.event.id, created.id));
+  return created;
+}
+
 describe("events CRUD, public/member isolation, speaker consent, and CSV export", () => {
   it("enforces campus-scoped CRUD, denies global/cross-campus tampering, and audits mutations", () =>
     withRollback(async (db) => {
@@ -105,7 +114,13 @@ describe("events CRUD, public/member isolation, speaker consent, and CSV export"
         NotFoundError,
       );
 
-      // HQ creates a global event; campus admin G gets 404 trying to edit/delete HQ's global event.
+      // HQ is view-only: it cannot create events. Campus admin G gets 404 editing a global event.
+      await expect(
+        createEventAction(
+          { fields: { ...validEventFields, slug: "hq-denied" }, campusId: null },
+          hq,
+        ),
+      ).rejects.toBeInstanceOf(ForbiddenError);
       const globalEvent = await createEventAction(
         {
           fields: {
@@ -114,10 +129,9 @@ describe("events CRUD, public/member isolation, speaker consent, and CSV export"
             title: "HQ Global Webinar",
             visibility: "public",
           },
-          campusId: null,
         },
-        hq,
-      );
+        caG,
+      ).then((created) => toGlobal(db, created));
       await expect(
         updateEventAction(
           {
@@ -156,7 +170,6 @@ describe("events CRUD, public/member isolation, speaker consent, and CSV export"
   it("AC-PUB-09 & OQ-28: hides members-only events publicly and gates speaker name by consent", () =>
     withRollback(async (db) => {
       const fixture = await seedAuthzFixtures(db);
-      const hq = deps(db, fixture.fixtures.sa.viewer);
       const caG = deps(db, fixture.fixtures.caG.viewer);
 
       await createEventAction(
@@ -169,10 +182,9 @@ describe("events CRUD, public/member isolation, speaker consent, and CSV export"
             speakerName: "Consented Speaker",
             speakerConsent: true,
           },
-          campusId: null,
         },
-        hq,
-      );
+        caG,
+      ).then((created) => toGlobal(db, created));
       await createEventAction(
         {
           fields: {
@@ -183,10 +195,9 @@ describe("events CRUD, public/member isolation, speaker consent, and CSV export"
             speakerName: "Private Speaker Name",
             speakerConsent: false,
           },
-          campusId: null,
         },
-        hq,
-      );
+        caG,
+      ).then((created) => toGlobal(db, created));
       await createEventAction(
         {
           fields: {
@@ -227,7 +238,6 @@ describe("events CRUD, public/member isolation, speaker consent, and CSV export"
   it("shows own-campus plus global events (upcoming first) to members and scopes CSV export", () =>
     withRollback(async (db) => {
       const fixture = await seedAuthzFixtures(db);
-      const hq = deps(db, fixture.fixtures.sa.viewer);
       const caG = deps(db, fixture.fixtures.caG.viewer);
       const caJ = deps(db, fixture.fixtures.caJ.viewer);
 
@@ -241,10 +251,9 @@ describe("events CRUD, public/member isolation, speaker consent, and CSV export"
             startsAt: new Date("2025-01-10T10:00:00.000Z"),
             endsAt: new Date("2025-01-10T11:00:00.000Z"),
           },
-          campusId: null,
         },
-        hq,
-      );
+        caG,
+      ).then((created) => toGlobal(db, created));
       await createEventAction(
         {
           fields: {
@@ -255,10 +264,9 @@ describe("events CRUD, public/member isolation, speaker consent, and CSV export"
             startsAt: new Date("2028-02-10T10:00:00.000Z"),
             endsAt: new Date("2028-02-10T11:00:00.000Z"),
           },
-          campusId: null,
         },
-        hq,
-      );
+        caG,
+      ).then((created) => toGlobal(db, created));
       await createEventAction(
         {
           fields: {

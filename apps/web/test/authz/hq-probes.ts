@@ -339,7 +339,7 @@ export const HQ_SETTINGS_ACTION_PROBES: Readonly<Record<string, Probe>> = {
     return setEmailDomainActiveAction({ domainId: row!.id, active: false }, probeDeps(ctx));
   },
   "settings.update_access": (ctx) =>
-    updateAccessSettingsAction({ crossCampus: false, studentScope: "campus" }, probeDeps(ctx)),
+    updateAccessSettingsAction({ crossCampus: false }, probeDeps(ctx)),
   "settings.update_staleness": (ctx) =>
     updateStalenessSettingsAction({ apiHours: 48, manualDays: 30 }, probeDeps(ctx)),
   "settings.update_rate_limits": (ctx) =>

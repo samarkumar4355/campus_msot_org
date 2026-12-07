@@ -54,7 +54,6 @@ describe("campus overview presentation", () => {
       "Readiness",
       "Coding participation",
       "Open source",
-      "Verification",
       "Opportunities and events",
       "Follow-up",
       "Activity",
@@ -66,10 +65,6 @@ describe("campus overview presentation", () => {
     );
     expect(table).toHaveTextContent("DEMO 2026");
     expect(table).toHaveTextContent("Needs Work");
-    expect(screen.getByRole("link", { name: "View older than 7 days" })).toHaveAttribute(
-      "href",
-      "/admin/verification?status=pending&olderThan=7",
-    );
     expect(screen.getByRole("link", { name: "View missing resume" })).toHaveAttribute(
       "href",
       "/admin/students?completion=missing_resume",

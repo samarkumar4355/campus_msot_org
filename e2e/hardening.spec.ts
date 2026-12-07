@@ -291,7 +291,7 @@ for (const role of ["member", "staff", "hq"] as const) {
             "/app/opportunities",
           ]
         : role === "staff"
-          ? ["/admin", "/admin/verification", "/admin/students"]
+          ? ["/admin", "/admin/academics", "/admin/students"]
           : ["/hq", "/hq/academics", "/hq/rankings/codeforces"];
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
@@ -426,7 +426,7 @@ test("keyboard: My Work form and error summary", async ({ page }) => {
   await page.goto("/app/me/work/new?kind=project");
   await tabTo(page, page.getByLabel(/^Title(?:\s*\(required\))?$/));
   await page.keyboard.insertText("DEMO keyboard project draft");
-  await tabTo(page, page.getByRole("button", { name: "Submit for review", exact: true }));
+  await tabTo(page, page.getByRole("button", { name: "Publish", exact: true }));
   await page.keyboard.press("Enter");
   await expect(page.getByRole("alert")).toBeVisible();
   await tabTo(page, page.getByRole("link", { name: "Back to My Work", exact: true }));
@@ -434,23 +434,10 @@ test("keyboard: My Work form and error summary", async ({ page }) => {
   await expect(page).toHaveURL(/\/app\/me\/work$/);
 });
 
-test("keyboard: verification queue and review controls", async ({ page }) => {
+test("keyboard: SGPA grid Tab, invalid value and review dialog", async ({ page }) => {
   test.setTimeout(90_000);
+  // The campus manager enters SGPA; HQ only reads it.
   await login(page, "staff");
-  await page.goto("/admin/verification");
-  await tabTo(page, page.getByRole("link", { name: "DEMO QA keyboard project", exact: true }));
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("region", { name: "Review panel" })).toBeVisible();
-  await tabTo(page, page.getByLabel(/^Student-visible reason(?:\s*\(required\))?$/));
-  await page.keyboard.insertText("DEMO keyboard feedback");
-  await tabTo(page, page.getByRole("button", { name: "Reject", exact: true }));
-  await page.keyboard.press("Shift+Tab");
-  await expect(page.getByRole("button", { name: "Verify", exact: true })).toBeFocused();
-});
-
-test("keyboard: academic grid Tab, arrows, invalid value and review dialog", async ({ page }) => {
-  test.setTimeout(90_000);
-  await login(page, "hq");
   const [enrolment] = await fixture.db
     .select()
     .from(schema.enrolment)
@@ -465,18 +452,12 @@ test("keyboard: academic grid Tab, arrows, invalid value and review dialog", asy
     .where(eq(schema.academicSession.isCurrent, true));
   if (!enrolment || !student || !session) throw new Error("Missing grid fixture.");
   await page.goto(
-    `/hq/academics?campusId=${student.campusId}&batchId=${enrolment.batchId}&sessionId=${session.id}`,
+    `/admin/academics?campusId=${student.campusId}&batchId=${enrolment.batchId}&sessionId=${session.id}`,
   );
-  const cell = (label: string) =>
-    page.getByRole("textbox", { name: `${student.rollNo} ${label}`, exact: true });
-  await tabTo(page, cell("10th %"));
-  await page.keyboard.insertText("85");
-  await page.keyboard.press("Tab");
-  await expect(cell("12th %")).toBeFocused();
-  await page.keyboard.press("ArrowRight");
-  await expect(cell("CGPA")).toBeFocused();
+  const cell = page.getByRole("textbox", { name: `${student.rollNo} SGPA`, exact: true });
+  await tabTo(page, cell);
   await page.keyboard.insertText("11");
-  await expect(cell("CGPA")).toHaveAttribute("aria-invalid", "true");
+  await expect(cell).toHaveAttribute("aria-invalid", "true");
   await page.keyboard.press("ControlOrMeta+A");
   await page.keyboard.insertText("8.5");
   await tabTo(

@@ -85,6 +85,7 @@ export async function listFollowup(
 
 const teamSchema = z.object({
   id: z.uuid(),
+  userId: z.string(),
   name: z.string(),
   title: z.enum(["campus_manager", "faculty_coordinator", "president", "vice_president", "other"]),
   lastLogin: z.string().nullable(),
@@ -99,7 +100,7 @@ export async function listCampusTeam(
 ): Promise<readonly CampusTeamRow[]> {
   const campus = administrativeCampus(scope, sql`g.campus_id`, requested);
   const result = await db.execute<{ data: unknown }>(sql`
-    SELECT jsonb_build_object('id', g.id, 'name', u.name, 'title', g.title,
+    SELECT jsonb_build_object('id', g.id, 'userId', u.id, 'name', u.name, 'title', g.title,
       'lastLogin', greatest(u.last_login_at, (SELECT max(created_at) FROM session WHERE user_id = u.id)),
       'lastActivity', greatest(u.last_activity_at, (SELECT max(last_active_at) FROM session WHERE user_id = u.id),
         (SELECT max(at) FROM audit_log WHERE actor_user_id = u.id AND campus_id = g.campus_id))) AS data

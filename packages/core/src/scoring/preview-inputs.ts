@@ -147,8 +147,9 @@ export async function loadScoringInputs(
         state: accountState(platform),
       };
   }
+  // No approval step: submitted (verified) work counts as soon as the student submits it.
   const verifiedWork = work.filter(
-    (row) => row.item.archivedAt === null && row.item.deletedAt === null && row.review !== null,
+    (row) => row.item.archivedAt === null && row.item.deletedAt === null,
   );
   return {
     asOf,
@@ -170,17 +171,16 @@ export async function loadScoringInputs(
       state: gfgMetric?.solvedTotal == null ? "failed" : accountState("gfg"),
     },
     platformRatings: ratings,
+    // Projects score on what the student submits: a live link and evidence of real users. A
+    // legacy mentor review, where one exists, still supplies its rating and checks.
     projects: verifiedWork
-      .filter(
-        (row) =>
-          row.item.kind === "project" &&
-          row.review?.mentorRating !== null &&
-          row.review?.mentorRating !== undefined,
-      )
+      .filter((row) => row.item.kind === "project" && row.project !== null)
       .map((row) => ({
-        mentorRating: row.review!.mentorRating!,
-        liveLinkOk: row.review!.liveLinkOk === true,
-        realUsersConfirmed: row.review!.realUsersConfirmed === true,
+        mentorRating: row.review?.mentorRating ?? 0,
+        liveLinkOk: row.review?.liveLinkOk ?? row.project!.liveUrl.length > 0,
+        realUsersConfirmed:
+          row.review?.realUsersConfirmed ??
+          (row.project!.hasRealUsers && Boolean(row.project!.realUsersEvidence?.trim())),
       })),
     github: {
       state: activity[0]?.contributions365d == null ? "failed" : accountState("github"),

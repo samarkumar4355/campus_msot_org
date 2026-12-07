@@ -11,7 +11,7 @@ export async function saveAcademicGrid(
 ): Promise<{ ok: true; changedCells: number } | { ok: false; message: string; reauth: boolean }> {
   try {
     const result = await saveAcademicGridAction(input, { headers: await headers() });
-    revalidatePath("/hq/academics");
+    revalidatePath("/admin/academics");
     return { ok: true, changedCells: result.changedCells };
   } catch (error) {
     if (error instanceof FreshAuthRequiredError)

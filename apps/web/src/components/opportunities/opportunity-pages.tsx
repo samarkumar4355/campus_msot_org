@@ -15,6 +15,7 @@ import { OpportunityEditor, type OpportunityEditorInitial } from "./opportunity-
 
 import { ExportMenu } from "@/components/exports/export-menu";
 import { PermissionDenied } from "@/components/ui/feedback";
+import { ReadOnlyRecord } from "@/components/ui/read-only-record";
 import { readHqCampusFilter } from "@/lib/hq-campus-filter";
 import { checkAdminZoneAccess, checkHqZoneAccess } from "@/lib/zone-guards";
 
@@ -53,9 +54,11 @@ export async function OpportunityPage({
               csvHref={`/api/v1/exports/opportunities.csv?${OPPORTUNITY_LIST.toSearchParams(query)}`}
               csvLabel="Export CSV"
             />
-            <Link className="rounded-md border px-4 py-2" href={`${base}/new`}>
-              New listing
-            </Link>
+            {zone === "admin" ? (
+              <Link className="rounded-md border px-4 py-2" href={`${base}/new`}>
+                New listing
+              </Link>
+            ) : null}
           </div>
         </div>
         {query.filters.deadlineWithinDays ? (
@@ -100,6 +103,28 @@ export async function OpportunityPage({
         throw error;
       })
     : null;
+  if (zone === "hq") {
+    if (!item) notFound();
+    return (
+      <div className="space-y-4">
+        <Link className="underline" href={base}>
+          ← All opportunities
+        </Link>
+        <ReadOnlyRecord
+          title={item.title}
+          items={[
+            ["Organiser", item.organiser],
+            ["Category", item.category],
+            ["Status", item.publishStatus],
+            ["Mode", item.mode],
+            ["Apply link", item.applyUrl],
+            ["Description", item.descriptionMd],
+            ["Created by", `${item.creatorName} · Updated by ${item.updaterName}`],
+          ]}
+        />
+      </div>
+    );
+  }
   const fields: OpportunityFields | undefined = item
     ? {
         category: item.category,

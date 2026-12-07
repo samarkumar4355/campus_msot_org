@@ -288,6 +288,20 @@
       "when": 1796625542264,
       "tag": "0040_sgpa_only",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1796632976113,
+      "tag": "0041_campus_manager_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1796639894367,
+      "tag": "0042_meeting_campus_index",
+      "breakpoints": true
     }
   ]
 }

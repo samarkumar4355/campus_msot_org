@@ -37,7 +37,7 @@ async function snapshot(db: Executor) {
   };
 }
 describe("15.5 academic enforcement", () => {
-  it("AC-ROLE-05: every SGPA action denies both campus titles with 403 and no domain changes", () =>
+  it("AC-ROLE-05: every SGPA action denies HQ (view-only) and other campuses, with no domain changes", () =>
     withRollback(async (db) => {
       const f = await fixture(db);
       const context = {
@@ -54,7 +54,7 @@ describe("15.5 academic enforcement", () => {
           `roll_no,semester_no,sgpa\n${f.fixtures.stuG1.viewer.student!.rollNo},1,9\n`,
         ),
       };
-      const job = await uploadAcademicImportAction(upload, deps(db, f.fixtures.sa.viewer));
+      const job = await uploadAcademicImportAction(upload, deps(db, f.fixtures.caG.viewer));
       const input = {
         context,
         rows: [
@@ -78,16 +78,24 @@ describe("15.5 academic enforcement", () => {
         .sort();
       expect(protectedKeys).toEqual(Object.keys(attempts).sort());
       const before = await snapshot(db);
-      for (const id of ["caG", "presG"] as const) {
+      for (const id of ["sa", "caJ"] as const) {
         const viewer = f.fixtures[id].viewer;
         for (const [key, run] of Object.entries(attempts)) {
-          await expect(run(viewer), `${key} as ${id}`).rejects.toMatchObject({ status: 403 });
+          await expect(run(viewer), `${key} as ${id}`).rejects.toMatchObject({
+            status: id === "sa" ? 403 : (expect.any(Number) as number),
+          });
           expect(await snapshot(db), `${key} changed data as ${id}`).toEqual(before);
         }
+        if (id === "sa") {
+          const scope = await scopeFor(viewer, "academics", "write", { db });
+          await expect(
+            applyAcademicChanges(scope, input, viewer.userId!, "grid", db),
+          ).rejects.toMatchObject({ status: 403 });
+        }
+      }
+      for (const id of ["caG", "presG"] as const) {
+        const viewer = f.fixtures[id].viewer;
         const scope = await scopeFor(viewer, "imports", "write", { db });
-        await expect(
-          applyAcademicChanges(scope, input, viewer.userId!, "grid", db),
-        ).rejects.toMatchObject({ status: 403 });
         await expect(
           runDryRunImport(
             scope,
@@ -110,7 +118,7 @@ describe("15.5 academic enforcement", () => {
           .where(eq(schema.auditLog.action, "academic.semester.sgpa")),
       ).toHaveLength(0);
     }));
-  it("AC-ROLE-06: self and HQ see SGPA, peers and other campuses are denied", () =>
+  it("AC-ROLE-06: self, the campus manager and HQ see SGPA; peers and other campuses are denied", () =>
     withRollback(async (db) => {
       const f = await fixture(db);
       const read = async (id: keyof typeof f.fixtures, studentId = f.studentId) =>
@@ -122,16 +130,13 @@ describe("15.5 academic enforcement", () => {
       const own = await read("stuG1");
       expect(own).toEqual({ semesters: [{ semesterNo: 1, sgpa: "8.75", publishedOn: null }] });
       expect(await read("sa")).toEqual(own);
+      expect(await read("caG")).toEqual(own);
+      expect(await read("presG")).toEqual(own);
       await expect(read("stuG2")).rejects.toMatchObject({ status: 404 });
       await expect(read("caJ")).rejects.toMatchObject({ status: 404 });
       await expect(read("anon")).rejects.toMatchObject({ status: 401 });
       expect(
-        project(
-          { sgpa: "8.25", unregistered: "private" },
-          "semester_result",
-          "campus_admin_student",
-          { audiences: { sgpa: "anonymous" } },
-        ),
+        project({ sgpa: "8.25", unregistered: "private" }, "semester_result", "anonymous"),
       ).toEqual({});
     }));
 });

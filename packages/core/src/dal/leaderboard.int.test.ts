@@ -113,7 +113,7 @@ describe("student programming leaderboard", () => {
       expect(ossRows.every((row) => row.name === "Student" && row.profileSlug === null)).toBe(true);
     }));
 
-  it("ranks one scoped cohort with competition ties, NULL unranked and not-linked last", () =>
+  it("ranks every campus together with competition ties, NULL unranked and not-linked last", () =>
     withRollback(async (db) => {
       const { fixtures, campuses } = await seedAuthzFixtures(db);
       const batchId = fixtures.stuG1.batchId!;
@@ -162,13 +162,14 @@ describe("student programming leaderboard", () => {
       const peerTie = data.rows.find((row) => row.studentId === fixtures.stuG2.studentId);
       expect(peerTie?.rank).toBe(2);
       expect(data.rows.find((row) => row.studentId === low.id)?.rank).toBe(4);
-      expect(data.rows.at(-1)).toMatchObject({
-        studentId: notLinked.id,
+      expect(data.rows.find((row) => row.studentId === notLinked.id)).toMatchObject({
         rank: null,
         state: "not_linked",
       });
-      expect(data.rows.map((row) => row.studentId)).not.toContain(fixtures.stuG3.studentId);
-      expect(data.rows.map((row) => row.studentId)).not.toContain(fixtures.stuJ1.studentId);
+      expect(data.rows.at(-1)?.rank).toBeNull();
+      // Students see every campus now, not only their own batch.
+      expect(data.rows.map((row) => row.studentId)).toContain(fixtures.stuG3.studentId);
+      expect(data.rows.map((row) => row.studentId)).toContain(fixtures.stuJ1.studentId);
       const tiedIds = [fixtures.stuG1.studentId!, fixtures.stuG2.studentId!].sort();
       expect(
         [data.ownRow, ...data.rows]
@@ -176,7 +177,7 @@ describe("student programming leaderboard", () => {
           .map((row) => row.studentId)
           .sort(),
       ).toEqual(tiedIds);
-      expect(data.scopeKind).toBe("cohort");
+      expect(data.scopeKind).toBe("all");
       expect(data.scopeCount).toBeGreaterThanOrEqual(5);
     }));
 
@@ -244,32 +245,27 @@ describe("student programming leaderboard", () => {
       expect(codechef.ownRow).toMatchObject({ rating: 1700, solvedTotal: null });
     }));
 
-  it("honours the configured campus and all-student scope while retaining active-only DS-4", () =>
+  it("shows all campuses by default, own campus on request, and keeps active-only DS-4", () =>
     withRollback(async (db) => {
       const { fixtures } = await seedAuthzFixtures(db);
       await db
         .update(schema.student)
         .set({ status: "graduated" })
         .where(eq(schema.student.id, fixtures.stuG2.studentId!));
-      const campusScope = await scopeFor(fixtures.stuG1.viewer, "leaderboards", "read", {
+      const allScope = await scopeFor(fixtures.stuG1.viewer, "leaderboards", "read", {
         db,
         studentContext: true,
-        settings: { "leaderboard.studentScope": "campus" },
       });
       const campus = await leaderboard(
-        campusScope,
+        allScope,
         "leetcode",
-        programmingQuery("leetcode", {}),
+        programmingQuery("leetcode", { view: "campus" }),
         db,
       );
       expect(campus.scopeKind).toBe("campus");
       expect(campus.rows.map((row) => row.studentId)).toContain(fixtures.stuG3.studentId);
       expect(campus.rows.map((row) => row.studentId)).not.toContain(fixtures.stuG2.studentId);
-      const allScope = await scopeFor(fixtures.stuG1.viewer, "leaderboards", "read", {
-        db,
-        studentContext: true,
-        settings: { "leaderboard.studentScope": "all" },
-      });
+      expect(campus.rows.map((row) => row.studentId)).not.toContain(fixtures.stuJ1.studentId);
       const all = await leaderboard(allScope, "leetcode", programmingQuery("leetcode", {}), db);
       expect(all.scopeKind).toBe("all");
       expect(all.rows.map((row) => row.studentId)).toContain(fixtures.stuJ1.studentId);

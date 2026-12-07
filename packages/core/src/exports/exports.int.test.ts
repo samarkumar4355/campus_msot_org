@@ -275,7 +275,7 @@ describe("Students streaming CSV export integration (Prompt 8.4)", () => {
       // Total logical data rows: 1 header + 237 data rows (+ 1 embedded LF inside "Line A\nLine B")
       expect(lines.length).toBe(239);
 
-      // AC-EXP-02: Student campus admin (president) does NOT receive phone, deactivatedAt, or deactivationReason
+      // AC-EXP-02: the President runs the campus, so their export carries the staff columns
       const presScope = await scopeFor(
         adminViewer(presUser.id, c1.id, "president"),
         "students",
@@ -289,11 +289,8 @@ describe("Students streaming CSV export integration (Prompt 8.4)", () => {
         tx,
       );
       expect(presExport.rowCount).toBe(237);
-      expect(presExport.columns).not.toContain("phone");
-      expect(presExport.columns).not.toContain("deactivatedAt");
-      expect(presExport.columns).not.toContain("deactivationReason");
-      const { text: presCsv } = await readCsvText(presExport.stream);
-      expect(presCsv).not.toContain("+919800000001");
+      expect(presExport.columns).toContain("phone");
+      await readCsvText(presExport.stream);
 
       // AC-EXP-02: HQ exports across both campuses (237 + 5 = 242 active/invited) or filtered to c2 (5)
       const saScope = await scopeFor(superAdminViewer(saUser.id), "students", "read", { db: tx });

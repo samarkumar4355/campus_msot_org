@@ -48,7 +48,6 @@ const PRIVATE_ROUTES = [
   "/hq/campuses/ghaziabad",
   "/hq/admins",
   "/hq/students",
-  "/hq/students/new",
   "/hq/rankings/leetcode",
 ];
 

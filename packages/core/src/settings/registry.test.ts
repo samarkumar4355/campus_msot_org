@@ -19,7 +19,6 @@ describe("settings registry", () => {
 
   it("carries the plan.md §20 / §10.1 / §11.2 defaults", () => {
     expect(SETTINGS["directory.crossCampus"].default).toBe(true);
-    expect(SETTINGS["leaderboard.studentScope"].default).toBe("cohort");
     expect(SETTINGS["sync.stalenessThresholds"].default).toEqual({ apiHours: 72, manualDays: 45 });
     expect(SETTINGS["sync.cadenceHours"].default).toEqual({ github: 24, codeforces: 12 });
     expect(SETTINGS["opportunities.closingSoonDays"].default).toBe(7);
@@ -39,8 +38,8 @@ describe("settings registry", () => {
     }
   });
 
-  it("schemas reject wrong shapes (e.g. a widened leaderboard scope or extra keys)", () => {
-    expect(SETTINGS["leaderboard.studentScope"].schema.safeParse("public").success).toBe(false);
+  it("schemas reject wrong shapes (e.g. an out-of-range number or extra keys)", () => {
+    expect(SETTINGS["opportunities.closingSoonDays"].schema.safeParse(0).success).toBe(false);
     expect(
       SETTINGS["sync.stalenessThresholds"].schema.safeParse({ apiHours: 72, manualDays: 45, x: 1 })
         .success,

@@ -15,7 +15,7 @@ import {
 } from "./support/hq";
 import { clearStudentPlatformData } from "./support/platform-cleanup";
 
-test("events: HQ global/public events, speaker consent, campus isolation, /app/events and CSV export", async ({
+test("events: HQ view-only, public events, speaker consent, campus isolation, /app/events and CSV export", async ({
   page,
 }, testInfo) => {
   test.setTimeout(120_000);
@@ -163,8 +163,16 @@ test("events: HQ global/public events, speaker consent, campus isolation, /app/e
   const createdSlugs = [publicConsentSlug, publicNoConsentSlug, membersCampusSlug];
 
   try {
-    // 1. HQ creates a public webinar WITH speaker consent via /hq/events/new
-    await page.goto("/hq/events/new");
+    // HQ is view-only: no "New event" control. The campus manager creates the events.
+    await page.goto("/hq/events");
+    await expect(page.getByRole("heading", { name: "Events", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "New event" })).toHaveCount(0);
+    await page.context().clearCookies();
+    await signIn(page, adminG);
+    await expect(page).toHaveURL(/\/admin$/);
+
+    // 1. Campus manager creates a public webinar WITH speaker consent
+    await page.goto("/admin/events/new");
     await expect(page.getByRole("heading", { name: "New event" })).toBeVisible();
     await page.getByLabel("Title").fill(`DEMO Public Webinar ${tag}`);
     await page.getByLabel("Slug").fill(publicConsentSlug);
@@ -177,11 +185,10 @@ test("events: HQ global/public events, speaker consent, campus isolation, /app/e
     await page.getByLabel(/Speaker consents/).check();
     await page.getByLabel("Description").fill("Open public webinar on distributed systems.");
     await page.getByRole("button", { name: "Create event" }).click();
-    await expect(page).toHaveURL(/\/hq\/events\/[0-9a-f-]+$/);
-    await expect(page.getByText(/Created by E2E Super Admin/)).toBeVisible();
+    await expect(page).toHaveURL(/\/admin\/events\/[0-9a-f-]+$/);
 
-    // 2. HQ creates a public event WITHOUT speaker consent
-    await page.goto("/hq/events/new");
+    // 2. A public event WITHOUT speaker consent
+    await page.goto("/admin/events/new");
     await page.getByLabel("Title").fill(`DEMO Open Contest ${tag}`);
     await page.getByLabel("Slug").fill(publicNoConsentSlug);
     await page.getByLabel("Category").selectOption("contest");
@@ -192,7 +199,12 @@ test("events: HQ global/public events, speaker consent, campus isolation, /app/e
     await page.getByLabel("Speaker name (optional)").fill(`Hidden Speaker ${tag}`);
     await page.getByLabel("Description").fill("Public coding contest without speaker consent.");
     await page.getByRole("button", { name: "Create event" }).click();
-    await expect(page).toHaveURL(/\/hq\/events\/[0-9a-f-]+$/);
+    await expect(page).toHaveURL(/\/admin\/events\/[0-9a-f-]+$/);
+    // All-campus events exist from before HQ became view-only; seed these two that way.
+    await db
+      .update(schema.event)
+      .set({ campusId: null })
+      .where(inArray(schema.event.slug, [publicConsentSlug, publicNoConsentSlug]));
 
     // 3. Campus Admin creates a members-only event on Ghaziabad via /admin/events/new and exports CSV
     await page.context().clearCookies();

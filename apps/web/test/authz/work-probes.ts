@@ -1,14 +1,12 @@
 import { and, eq } from "drizzle-orm";
 
 import { schema } from "@campus-msot/core/authz/testing";
-import { reviewManualStatsAction, submitManualStatsAction } from "@campus-msot/core/manual-stats";
+import { submitManualStatsAction } from "@campus-msot/core/manual-stats";
 import { markNotificationReadAction } from "@campus-msot/core/notifications";
 import {
   createWorkDraftAction,
   deleteWorkAction,
   editWorkAction,
-  requestWorkCorrectionAction,
-  reviewWorkAction,
   submitWorkAction,
   withdrawWorkAction,
   type WorkContent,
@@ -76,37 +74,6 @@ async function ensureManualAccount(ctx: ProbeContext, studentId: string) {
   if (!account) throw new Error("Manual stats account probe fixture failed.");
   return account;
 }
-async function manualSubmission(ctx: ProbeContext) {
-  const campusId = ctx.viewer.grants.find((grant) => grant.role === "campus_admin")?.campusId;
-  const owner =
-    campusId === ctx.fixtures.campuses.J.id
-      ? ctx.fixtures.fixtures.stuJ1
-      : ctx.fixtures.fixtures.stuG2;
-  const account = await ensureManualAccount(ctx, owner.studentId!);
-  const [existing] = await ctx.tx
-    .select({ id: schema.manualStatSubmission.id })
-    .from(schema.manualStatSubmission)
-    .where(
-      and(
-        eq(schema.manualStatSubmission.studentId, owner.studentId!),
-        eq(schema.manualStatSubmission.platform, "gfg"),
-        eq(schema.manualStatSubmission.status, "pending"),
-      ),
-    );
-  if (existing) return { id: existing.id, version: 1 as const };
-  const [submission] = await ctx.tx
-    .insert(schema.manualStatSubmission)
-    .values({
-      studentId: owner.studentId!,
-      externalAccountId: account.id,
-      platform: "gfg",
-      payload: { platform: "gfg", solved: 1 },
-      evidenceUrl: account.profileUrl,
-    })
-    .returning();
-  if (!submission) throw new Error("Manual stats probe fixture failed.");
-  return { id: submission.id, version: 1 as const };
-}
 export const WORK_ACTION_PROBES: Readonly<Record<string, Probe>> = {
   "notification.read": async (ctx) => {
     const [notice] = await ctx.tx
@@ -127,32 +94,14 @@ export const WORK_ACTION_PROBES: Readonly<Record<string, Probe>> = {
   },
   "work.create": (ctx) => createWorkDraftAction(content, probeDeps(ctx)),
   "work.submit": async (ctx) => submitWorkAction(await item(ctx, "draft"), probeDeps(ctx)),
-  "work.withdraw": async (ctx) => withdrawWorkAction(await item(ctx, "pending"), probeDeps(ctx)),
+  "work.withdraw": async (ctx) => withdrawWorkAction(await item(ctx, "verified"), probeDeps(ctx)),
   "work.delete": async (ctx) => deleteWorkAction(await item(ctx, "draft"), probeDeps(ctx)),
   "work.edit": async (ctx) =>
-    editWorkAction({ ...(await item(ctx, "pending")), content }, probeDeps(ctx)),
-  "work.request_correction": async (ctx) =>
-    requestWorkCorrectionAction(await item(ctx, "verified"), probeDeps(ctx)),
-  "work.review": async (ctx) =>
-    reviewWorkAction(
-      {
-        ...(await item(ctx, "pending", true)),
-        decision: "verified",
-        mentorRating: 4,
-        liveLinkOk: true,
-        realUsersConfirmed: false,
-      },
-      probeDeps(ctx),
-    ),
+    editWorkAction({ ...(await item(ctx, "verified")), content }, probeDeps(ctx)),
   "manual_stats.submit": async (ctx) => {
     if (ctx.viewer.authenticated && ctx.viewer.student) {
       await ensureManualAccount(ctx, ctx.viewer.student.id);
     }
     return submitManualStatsAction({ platform: "gfg", solved: 1 }, probeDeps(ctx));
   },
-  "manual_stats.review": async (ctx) =>
-    reviewManualStatsAction(
-      { ...(await manualSubmission(ctx)), decision: "verified" },
-      probeDeps(ctx),
-    ),
 };

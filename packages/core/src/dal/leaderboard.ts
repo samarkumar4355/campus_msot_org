@@ -1,7 +1,7 @@
-import { sql, type SQL } from "drizzle-orm";
+import { eq, sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 
-import { assertCampusScope, getDb, type Executor } from "@campus-msot/db";
+import { assertCampusScope, getDb, schema, type Executor } from "@campus-msot/db";
 
 import { ForbiddenError, project, type EntityKey, type Scope } from "../authz";
 import { defineList, type SearchParamsInput } from "../list";
@@ -36,6 +36,8 @@ export const PROGRAMMING_FILTERS = {
   badge: z.string().trim().max(100),
   rankTitle: z.string().trim().max(100),
   stars: z.coerce.number().int().min(0).max(7),
+  /** Member view: every campus (default) or only the viewer's own campus ("top in campus"). */
+  view: z.enum(["all", "campus"]),
 } as const;
 
 export const PROGRAMMING_LIST = defineList({
@@ -539,7 +541,15 @@ export async function leaderboard(
   assertCampusScope(scope.campusIds);
   if (scope.audience !== "members")
     throw new ForbiddenError("Student leaderboard scope is required.");
-  const query = rankingsQuery(platform, PROGRAMMING_LIST.toSearchParams(rawQuery));
+  const parsed = rankingsQuery(platform, PROGRAMMING_LIST.toSearchParams(rawQuery));
+  let query = parsed;
+  if (parsed.filters.view === "campus" && scope.ownStudentId) {
+    const [own] = await db
+      .select({ campusId: schema.student.campusId })
+      .from(schema.student)
+      .where(eq(schema.student.id, scope.ownStudentId));
+    if (own) query = { ...parsed, filters: { ...parsed.filters, campusId: own.campusId } };
+  }
   const result = await runLeaderboard(
     scope,
     platform,
@@ -557,7 +567,11 @@ export async function leaderboard(
     filteredCount: result.filteredCount,
     latestAt: result.latestAt,
     sections: result.sections,
-    scopeKind: scope.batchIds ? "cohort" : scope.campusIds === "all" ? "all" : "campus",
+    scopeKind: scope.batchIds
+      ? "cohort"
+      : scope.campusIds === "all" && !query.filters.campusId
+        ? "all"
+        : "campus",
   };
 }
 

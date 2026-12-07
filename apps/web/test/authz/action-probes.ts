@@ -3,6 +3,7 @@ import { schema } from "@campus-msot/core/authz/testing";
 import { ACADEMIC_ACTION_PROBES } from "./academic-probes";
 import { CLUB_AND_LANDING_ACTION_PROBES } from "./club-landing-probes";
 import { CODEFORCES_ACTION_PROBES } from "./codeforces-probes";
+import { COMMUNITY_ACTION_PROBES } from "./community-probes";
 import { EVENT_ACTION_PROBES } from "./event-probes";
 import { GITHUB_ACTION_PROBES } from "./github-probes";
 import { HANDLE_ACTION_PROBES } from "./handle-probes";
@@ -52,4 +53,5 @@ export const ACTION_PROBES: Readonly<Record<string, Probe>> = {
   ...EVENT_ACTION_PROBES,
   ...CLUB_AND_LANDING_ACTION_PROBES,
   ...JOB_ACTION_PROBES,
+  ...COMMUNITY_ACTION_PROBES,
 };

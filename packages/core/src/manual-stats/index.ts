@@ -14,11 +14,9 @@ import {
   type Viewer,
 } from "../authz";
 import { assertValidScope } from "../dal";
-import { createNotification } from "../notifications";
 import { enqueueStudentRecompute } from "../scoring/recompute";
 import {
   manualStatPayloadSchema,
-  reviewManualStatsSchema,
   submitManualStatsSchema,
   type ManualStatPayload,
   type ManualStatPlatform,
@@ -61,34 +59,6 @@ async function selfPolicy(viewer: Viewer, ctx: PolicyEvalContext): Promise<Manua
     throw new ForbiddenError(decision.message, decision.reason);
   }
   return { scope: await ctx.scopeFor("manual_stats", "write"), review: false };
-}
-
-async function reviewPolicy(
-  viewer: Viewer,
-  input: { readonly id: string },
-  ctx: PolicyEvalContext,
-): Promise<ManualStatsPolicy> {
-  const decision = can(viewer, "manual_stats:verify");
-  if (!decision.allowed) {
-    if (!viewer.authenticated) throw new UnauthenticatedError();
-    throw new ForbiddenError(decision.message, decision.reason);
-  }
-  const scope = await ctx.scopeFor("manual_stats", "write");
-  const [target] = await ctx.db
-    .select({ studentId: schema.student.id, campusId: schema.student.campusId })
-    .from(schema.manualStatSubmission)
-    .innerJoin(schema.student, eq(schema.student.id, schema.manualStatSubmission.studentId))
-    .where(
-      and(
-        eq(schema.manualStatSubmission.id, input.id),
-        campusCondition(schema.student.campusId, scope.campusIds),
-      ),
-    );
-  if (!target) throw new NotFoundError();
-  const targetDecision = can(viewer, "manual_stats:verify", target);
-  if (!targetDecision.allowed)
-    throw new ForbiddenError(targetDecision.message, targetDecision.reason);
-  return { scope, review: true };
 }
 
 export async function getOwnManualStats(
@@ -147,7 +117,8 @@ export const submitManualStatsAction = action<
     },
   },
   submitManualStatsSchema,
-  async ({ tx, policy, input }) => {
+  async ({ tx, policy, input, viewer }) => {
+    if (!viewer.authenticated) throw new UnauthenticatedError();
     const studentId = policy.scope.ownStudentId;
     if (!studentId) throw new NotFoundError();
     const [owner] = await tx
@@ -184,7 +155,16 @@ export const submitManualStatsAction = action<
         ),
       )
       .for("update");
+    // No approval step: a student's stats are applied straight away (self-reported, public and
+    // comparable on the leaderboards). The submission row keeps the history.
     const payload = manualStatPayloadSchema.parse(input);
+    const now = new Date();
+    const decided = {
+      status: "verified" as const,
+      reviewedBy: viewer.userId,
+      reviewedAt: now,
+      reason: null,
+    };
     const [submission] = existing
       ? await tx
           .update(schema.manualStatSubmission)
@@ -192,7 +172,8 @@ export const submitManualStatsAction = action<
             externalAccountId: account.id,
             payload,
             evidenceUrl: account.profileUrl,
-            updatedAt: new Date(),
+            updatedAt: now,
+            ...decided,
           })
           .where(eq(schema.manualStatSubmission.id, existing.id))
           .returning({ id: schema.manualStatSubmission.id })
@@ -204,19 +185,39 @@ export const submitManualStatsAction = action<
             platform: input.platform,
             payload,
             evidenceUrl: account.profileUrl,
+            ...decided,
           })
           .returning({ id: schema.manualStatSubmission.id });
     if (!submission) throw new Error("Manual stats submission failed.");
+    const metrics = metricValues(payload, viewer.userId, now);
+    await tx
+      .insert(schema.codingMetricsCurrent)
+      .values({ studentId, ...metrics })
+      .onConflictDoUpdate({
+        target: [schema.codingMetricsCurrent.studentId, schema.codingMetricsCurrent.platform],
+        set: metrics,
+      });
     await tx
       .insert(schema.platformSyncState)
       .values({
         externalAccountId: account.id,
-        status: "manual_pending",
+        status: "manual_verified",
+        lastAttemptAt: now,
+        lastSuccessAt: now,
+        consecutiveFailures: 0,
         adapterVersion: "manual-1",
       })
       .onConflictDoUpdate({
         target: schema.platformSyncState.externalAccountId,
-        set: { status: "manual_pending", failureReason: null, adapterVersion: "manual-1" },
+        set: {
+          status: "manual_verified",
+          lastAttemptAt: now,
+          lastSuccessAt: now,
+          nextDueAt: null,
+          consecutiveFailures: 0,
+          failureReason: null,
+          adapterVersion: "manual-1",
+        },
       });
     await enqueueStudentRecompute(studentId, tx);
     return {
@@ -224,7 +225,7 @@ export const submitManualStatsAction = action<
       studentId,
       campusId: owner.campusId,
       platform: input.platform,
-      status: "pending",
+      status: "verified",
       version: 1,
     };
   },
@@ -345,134 +346,3 @@ function metricValues(payload: ManualStatPayload, reviewer: string, now: Date) {
     },
   };
 }
-
-export const reviewManualStatsAction = action<
-  typeof reviewManualStatsSchema,
-  ManualStatsPolicy,
-  ManualStatsMutationResult
->(
-  {
-    key: "manual_stats.review",
-    module: "manual_stats",
-    policy: (viewer, input, ctx) => reviewPolicy(viewer, input, ctx),
-    audit: {
-      action: "manual_stats.review",
-      entityType: "manual_stat_submission",
-      entityId: ({ result }) => result.id,
-      campusId: ({ result }) => result.campusId,
-      meta: ({ result }) => ({ platform: result.platform, status: result.status }),
-    },
-  },
-  reviewManualStatsSchema,
-  async ({ tx, viewer, policy, input }) => {
-    if (!viewer.authenticated) throw new UnauthenticatedError();
-    const [row] = await tx
-      .select({
-        submission: schema.manualStatSubmission,
-        campusId: schema.student.campusId,
-        ownerUserId: schema.student.userId,
-      })
-      .from(schema.manualStatSubmission)
-      .innerJoin(schema.student, eq(schema.student.id, schema.manualStatSubmission.studentId))
-      .where(
-        and(
-          eq(schema.manualStatSubmission.id, input.id),
-          campusCondition(schema.student.campusId, policy.scope.campusIds),
-        ),
-      )
-      .for("update");
-    if (!row || row.submission.status !== "pending") throw new NotFoundError();
-    if (!row.ownerUserId) throw new ValidationError("The student needs an active account.");
-    const payload = manualStatPayloadSchema.parse(row.submission.payload);
-    const now = new Date();
-    const status = input.decision;
-    if (status === "verified") {
-      const metrics = metricValues(payload, viewer.userId, now);
-      await tx
-        .insert(schema.codingMetricsCurrent)
-        .values({ studentId: row.submission.studentId, ...metrics })
-        .onConflictDoUpdate({
-          target: [schema.codingMetricsCurrent.studentId, schema.codingMetricsCurrent.platform],
-          set: metrics,
-        });
-      await tx
-        .insert(schema.platformSyncState)
-        .values({
-          externalAccountId: row.submission.externalAccountId,
-          status: "manual_verified",
-          lastAttemptAt: now,
-          lastSuccessAt: now,
-          consecutiveFailures: 0,
-          adapterVersion: "manual-1",
-        })
-        .onConflictDoUpdate({
-          target: schema.platformSyncState.externalAccountId,
-          set: {
-            status: "manual_verified",
-            lastAttemptAt: now,
-            lastSuccessAt: now,
-            nextDueAt: null,
-            consecutiveFailures: 0,
-            failureReason: null,
-            adapterVersion: "manual-1",
-          },
-        });
-    } else {
-      const [state] = await tx
-        .select({ lastSuccessAt: schema.platformSyncState.lastSuccessAt })
-        .from(schema.platformSyncState)
-        .where(eq(schema.platformSyncState.externalAccountId, row.submission.externalAccountId));
-      await tx
-        .insert(schema.platformSyncState)
-        .values({
-          externalAccountId: row.submission.externalAccountId,
-          status: state?.lastSuccessAt ? "manual_verified" : "pending_first_sync",
-          adapterVersion: "manual-1",
-        })
-        .onConflictDoUpdate({
-          target: schema.platformSyncState.externalAccountId,
-          set: {
-            status: state?.lastSuccessAt ? "manual_verified" : "pending_first_sync",
-            failureReason: null,
-          },
-        });
-    }
-    await tx
-      .update(schema.manualStatSubmission)
-      .set({
-        status,
-        reviewedBy: viewer.userId,
-        reviewedAt: now,
-        reason: input.studentReason ?? null,
-      })
-      .where(eq(schema.manualStatSubmission.id, row.submission.id));
-    await enqueueStudentRecompute(row.submission.studentId, tx);
-    const label =
-      payload.platform === "gfg"
-        ? "GFG"
-        : payload.platform === "codechef"
-          ? "CodeChef"
-          : "LeetCode";
-    await createNotification(tx, {
-      userId: row.ownerUserId,
-      kind: "manual_stats.decision",
-      eventKey: `manual_stats.review:${row.submission.id}`,
-      payload: {
-        title: `${label} stats ${status === "verified" ? "verified" : "rejected"}`,
-        message:
-          status === "verified"
-            ? "Your verified platform stats are now used in scoring."
-            : `Your submitted platform stats were rejected.\n${input.studentReason}`,
-        href: "/app/me/profile",
-      },
-    });
-    return {
-      id: row.submission.id,
-      studentId: row.submission.studentId,
-      campusId: row.campusId,
-      platform: payload.platform,
-      status,
-      version: 1,
-    };
-  },
-);

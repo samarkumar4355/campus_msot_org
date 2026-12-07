@@ -37,13 +37,31 @@ export interface AcademicSaveResult {
   readonly changedCells: number;
   readonly change: AcademicChangeEvent;
 }
-export function assertAcademicHqScope(scope: Scope): void {
+const ACADEMIC_MANAGER_AUDIENCES: readonly string[] = [
+  "campus_admin_staff",
+  "campus_admin_student",
+];
+
+/** SGPA is entered by the campus manager (Tech Club president) for their own campus only. */
+export function assertAcademicManagerScope(scope: Scope): void {
   assertValidScope(scope);
-  if (scope.audience !== "super_admin")
-    throw new ForbiddenError("Academic management requires Super Admin.");
+  if (!ACADEMIC_MANAGER_AUDIENCES.includes(scope.audience))
+    throw new ForbiddenError("SGPA is entered by the campus manager of each campus.");
+}
+/** HQ and campus managers may view the SGPA grid; HQ is view-only. */
+export function assertAcademicReadScope(scope: Scope): void {
+  assertValidScope(scope);
+  if (scope.audience !== "super_admin" && !ACADEMIC_MANAGER_AUDIENCES.includes(scope.audience))
+    throw new ForbiddenError("The SGPA grid is for campus managers and HQ.");
+}
+function assertCampusInScope(scope: Scope, campusId: string): void {
+  if (scope.campusIds !== "all" && !scope.campusIds.includes(campusId))
+    throw new NotFoundError("Batch or academic session not found.");
 }
 export async function getAcademicOptions(scope: Scope, db: Executor = getDb()) {
-  assertAcademicHqScope(scope);
+  assertAcademicReadScope(scope);
+  const inScope = (campusId: string) =>
+    scope.campusIds === "all" || scope.campusIds.includes(campusId);
   const [campuses, batches, sessions] = await Promise.all([
     db
       .select({ id: schema.campus.id, name: schema.campus.name })
@@ -59,7 +77,11 @@ export async function getAcademicOptions(scope: Scope, db: Executor = getDb()) {
       .from(schema.academicSession)
       .orderBy(desc(schema.academicSession.startsOn)),
   ]);
-  return { campuses, batches, sessions };
+  return {
+    campuses: campuses.filter((campus) => inScope(campus.id)),
+    batches: batches.filter((batch) => inScope(batch.campusId)),
+    sessions,
+  };
 }
 async function academicRecords(
   context: AcademicContext,
@@ -87,8 +109,9 @@ export async function getAcademicGrid(
   rawContext: AcademicContext,
   db: Executor = getDb(),
 ): Promise<AcademicGridRow[]> {
-  assertAcademicHqScope(scope);
+  assertAcademicReadScope(scope);
   const context = academicContextSchema.parse(rawContext);
+  assertCampusInScope(scope, context.campusId);
   const [batch] = await db
     .select({ id: schema.batch.id })
     .from(schema.batch)
@@ -131,7 +154,13 @@ export async function getAcademicGrid(
   }));
 }
 export async function getAcademicHistory(scope: Scope, studentId: string, db: Executor = getDb()) {
-  assertAcademicHqScope(scope);
+  assertAcademicReadScope(scope);
+  const [target] = await db
+    .select({ campusId: schema.student.campusId })
+    .from(schema.student)
+    .where(eq(schema.student.id, studentId));
+  if (!target) throw new NotFoundError("Student not found.");
+  assertCampusInScope(scope, target.campusId);
   return db
     .select({
       id: schema.auditLog.id,
@@ -180,9 +209,10 @@ export const academicHistoryAction = action(
     key: "academic.history",
     module: "academics",
     policy: async (viewer, _input, ctx) => {
-      const decision = can(viewer, "academics:mutate", {});
-      if (!decision.allowed) throw new ForbiddenError(decision.message, decision.reason);
-      return ctx.scopeFor("academics", "read");
+      if (!viewer.authenticated) throw new UnauthenticatedError();
+      const scope = await ctx.scopeFor("academics", "read");
+      assertAcademicReadScope(scope);
+      return scope;
     },
   },
   z.strictObject({ studentId: z.uuid() }),
@@ -197,7 +227,8 @@ export async function applyAcademicChanges(
   tx: Executor,
 ): Promise<AcademicSaveResult> {
   const input = saveAcademicSchema.parse(rawInput);
-  assertAcademicHqScope(policy);
+  assertAcademicManagerScope(policy);
+  assertCampusInScope(policy, input.context.campusId);
 
   const ids = input.rows.map((r) => r.studentId).sort();
   await tx

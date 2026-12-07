@@ -97,7 +97,7 @@ function nextSteps(
     {
       key: "project",
       area: "projectsGithub",
-      label: "Submit a deployed project for review",
+      label: "Publish a deployed project",
       actionability: 0.9,
       gain:
         (config.weights.projectsGithub *

@@ -36,7 +36,6 @@ function createScope(value: ScopeValue, context: ScopeAuditContext): Scope {
 
 export interface ScopeSettingsSnapshot {
   readonly "directory.crossCampus"?: SettingValue<"directory.crossCampus">;
-  readonly "leaderboard.studentScope"?: SettingValue<"leaderboard.studentScope">;
 }
 
 export interface ScopeForOptions {
@@ -66,6 +65,8 @@ const INCOMPLETE_PROFILE_ALLOWED_MODULES: ReadonlySet<Module> = new Set([
   "manual_stats",
 ]);
 const ADMIN_ONLY_MODULES: ReadonlySet<Module> = new Set([
+  "blogs",
+  "meetings",
   "students",
   "review_notes",
   "admin_team",
@@ -79,19 +80,21 @@ const ADMIN_ONLY_MODULES: ReadonlySet<Module> = new Set([
 const SUPER_ADMIN_ONLY_WRITE_MODULES: ReadonlySet<Module> = new Set([
   "public",
   "campus_public",
-  "academics",
   "admin_team",
   "tenancy",
   "settings",
 ]);
 const SUPER_ADMIN_ONLY_READ_MODULES: ReadonlySet<Module> = new Set(["settings"]);
 
+/**
+ * Every campus admin is a full campus manager. The campus manager account is run by the Tech Club
+ * president, so a President (or Vice President) grant sees and does exactly what staff grants do.
+ * The narrower "campus_admin_student" audience stays in the type for field ceilings only.
+ */
 export function campusAdminAudience(
-  grant: Extract<ViewerGrant, { role: "campus_admin" }>,
+  _grant: Extract<ViewerGrant, { role: "campus_admin" }>,
 ): "campus_admin_staff" | "campus_admin_student" {
-  return grant.title === "president" || grant.title === "vice_president"
-    ? "campus_admin_student"
-    : "campus_admin_staff";
+  return "campus_admin_staff";
 }
 
 export function findCampusAdminGrant(
@@ -140,7 +143,7 @@ async function readSetting<K extends keyof ScopeSettingsSnapshot>(
   const override = options?.settings?.[key];
   if (override !== undefined) return override;
   const db = options?.db ?? getDb();
-  return getSetting(db, key) as Promise<NonNullable<ScopeSettingsSnapshot[K]>>;
+  return getSetting(db, key);
 }
 
 /**
@@ -296,58 +299,11 @@ export async function scopeFor(
     });
   }
 
-  if (module === "leaderboards" && intent === "read") {
-    const lbScope = await readSetting("leaderboard.studentScope", options);
-    if (lbScope === "all") {
-      return buildScope({
-        campusIds: "all",
-        ownStudentId: viewer.student.id,
-        audience: "members",
-      });
-    }
-    if (options?.requestedCampusId && options.requestedCampusId !== viewer.student.campusId) {
-      throw new ForbiddenError(
-        "Requested campus is outside student scope.",
-        "campus_scope_mismatch",
-      );
-    }
-    if (lbScope === "campus") {
-      return buildScope({
-        campusIds: [viewer.student.campusId],
-        ownStudentId: viewer.student.id,
-        audience: "members",
-      });
-    }
-    if (!viewer.student.batchId) {
-      throw new ForbiddenError(
-        "Active batch enrolment is required for cohort reads.",
-        "cohort_scope_mismatch",
-      );
-    }
+  // Leaderboards (programming and open source) are open to every student across all campuses;
+  // a campus filter narrows the view to "top in campus".
+  if ((module === "leaderboards" || module === "open_source") && intent === "read") {
     return buildScope({
-      campusIds: [viewer.student.campusId],
-      batchIds: [viewer.student.batchId],
-      ownStudentId: viewer.student.id,
-      audience: "members",
-    });
-  }
-
-  if (module === "open_source" && intent === "read") {
-    if (options?.requestedCampusId && options.requestedCampusId !== viewer.student.campusId) {
-      throw new ForbiddenError(
-        "Requested campus is outside student scope.",
-        "campus_scope_mismatch",
-      );
-    }
-    if (!viewer.student.batchId) {
-      throw new ForbiddenError(
-        "Active batch enrolment is required for cohort reads.",
-        "cohort_scope_mismatch",
-      );
-    }
-    return buildScope({
-      campusIds: [viewer.student.campusId],
-      batchIds: [viewer.student.batchId],
+      campusIds: "all",
       ownStudentId: viewer.student.id,
       audience: "members",
     });

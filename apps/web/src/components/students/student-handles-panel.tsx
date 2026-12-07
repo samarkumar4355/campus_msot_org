@@ -43,8 +43,9 @@ export function StudentHandlesPanel({
     <section className="rounded-card border border-border-subtle bg-card-bg p-5">
       <h2 className="mb-1 text-lg font-semibold">Platform handles</h2>
       <p className="mb-4 text-sm text-text-muted">
-        Correct a handle when a student linked the wrong account. A handle can belong to only one
-        student.
+        {mode === "hq"
+          ? "HQ is view-only. The campus manager corrects handles and resolves conflicts."
+          : "Correct a handle when a student linked the wrong account. A handle can belong to only one student."}
       </p>
 
       <dl
@@ -75,9 +76,13 @@ export function StudentHandlesPanel({
         })}
       </dl>
 
-      {byPlatform.has("codeforces") ? <CodeforcesResync mode={mode} studentId={studentId} /> : null}
+      {mode === "admin" && byPlatform.has("codeforces") ? (
+        <CodeforcesResync mode={mode} studentId={studentId} />
+      ) : null}
 
-      <HandleCorrectionForm mode={mode} studentId={studentId} handles={byPlatform} />
+      {mode === "admin" ? (
+        <HandleCorrectionForm mode={mode} studentId={studentId} handles={byPlatform} />
+      ) : null}
 
       {conflicts.length > 0 ? (
         <div className="mt-6 border-t border-border-subtle pt-4">
@@ -106,7 +111,9 @@ export function StudentHandlesPanel({
                   )}
                 </p>
                 <p className="mt-1 text-text-muted">Raised {formatAbsolute(c.createdAt)}</p>
-                <ResolveConflictForm mode={mode} studentId={studentId} conflictId={c.id} />
+                {mode === "admin" ? (
+                  <ResolveConflictForm mode={mode} studentId={studentId} conflictId={c.id} />
+                ) : null}
               </li>
             ))}
           </ul>

@@ -98,7 +98,6 @@ describe("nine scoped reports", () => {
       expect(overview).toMatchObject({
         students: 1,
         verifiedProjects: 1,
-        verificationBacklog: 1,
         hackathonPoints: 9,
       });
       const transferredWork = await db
@@ -109,7 +108,6 @@ describe("nine scoped reports", () => {
       expect(transferredWork.every((row) => row.campusId === f.empty.id)).toBe(true);
       expect((await getHqComparison(f.hq, { campusId: f.campus.id }, db))[0]).toMatchObject({
         verifiedProjects: 0,
-        verificationBacklog: 0,
         hackathonPoints: 0,
       });
       const query = { ...REPORT_LIST.defaults(), pageSize: 100, filters: { campusId: f.empty.id } };
@@ -121,7 +119,6 @@ describe("nine scoped reports", () => {
           (row) => row.metric === "Decisions per week",
         ),
       ).toBe(false);
-      expect((await getReport(f.hq, "verification", oldQuery, db)).total).toBe(0);
     }));
   it("counts each snapshot row once when academic session date ranges overlap", () =>
     withRollback(async (db) => {
@@ -194,14 +191,6 @@ describe("nine scoped reports", () => {
         ["Contributing students", 1],
       ] as const)
         expect(metric(oss, name)?.value, name).toBe(value);
-      const verification = await read("verification");
-      expect(metric(verification, "Status: pending")?.value).toBe(1);
-      expect(metric(verification, "Approval rate")?.value).toBe(100);
-      expect(
-        verification
-          .filter((row) => row.metric.startsWith("Pending age:"))
-          .reduce((sum, row) => sum + (row.value ?? 0), 0),
-      ).toBe(1);
       const opportunities = await read("opportunities");
       for (const name of [
         "Listings",

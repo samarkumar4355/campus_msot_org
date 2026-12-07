@@ -12,11 +12,10 @@ import { loadOwnWork } from "@/lib/work-page";
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = { title: "My Work", robots: { index: false, follow: false } };
+// No approval step: submitted work is published (and counted) straight away.
 const groups = [
-  { label: "Verified", statuses: ["verified"] },
-  { label: "In review", statuses: ["pending", "correction_pending"] },
-  { label: "Needs fixing", statuses: ["rejected"] },
-  { label: "Drafts", statuses: ["draft"] },
+  { label: "Published", statuses: ["verified", "pending", "correction_pending"] },
+  { label: "Drafts", statuses: ["draft", "rejected"] },
 ];
 export default async function MyWorkPage({
   searchParams,
@@ -48,7 +47,9 @@ async function WorkList({
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold">My Work</h1>
-          <p className="text-text-muted">Submit your work and follow its review.</p>
+          <p className="text-text-muted">
+            Add your projects, achievements and certificates. Published work counts straight away.
+          </p>
         </div>
         <Link className="text-accent-text underline" href="/app/me/work/new">
           Add work

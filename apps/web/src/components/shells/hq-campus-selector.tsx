@@ -38,10 +38,7 @@ export function HqCampusSelector({
       ? `${COOKIE}=${encodeURIComponent(value)}; Path=/hq; Max-Age=31536000; SameSite=Lax${secure}`
       : `${COOKIE}=; Path=/hq; Max-Age=0; SameSite=Lax${secure}`;
     startTransition(() => {
-      if (window.location.pathname === "/hq/verification" && window.location.search) {
-        // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Reload the shared layout after changing its cookie and clearing queue parameters.
-        window.location.assign("/hq/verification");
-      } else if (
+      if (
         (window.location.pathname === "/hq" ||
           window.location.pathname.startsWith("/hq/reports/")) &&
         window.location.search

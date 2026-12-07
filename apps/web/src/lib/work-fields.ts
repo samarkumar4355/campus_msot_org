@@ -11,10 +11,10 @@ export const WORK_KINDS: Readonly<Record<WorkKind, string>> = {
 };
 export const WORK_STATUSES: Readonly<Record<WorkStatus, string>> = {
   draft: "Draft",
-  pending: "In review",
-  rejected: "Needs fixing",
-  verified: "Verified",
-  correction_pending: "Correction in review",
+  pending: "Published",
+  rejected: "Draft",
+  verified: "Published",
+  correction_pending: "Published",
 };
 export function isWorkKind(value: string | undefined): value is WorkKind {
   return value !== undefined && Object.hasOwn(WORK_KINDS, value);

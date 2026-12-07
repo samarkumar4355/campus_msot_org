@@ -82,6 +82,21 @@ const ADMIN_ROUTE_OUTCOMES: Readonly<Record<AuthzFixtureId, MatrixOutcome>> = {
   sa: "deny",
 };
 
+/** Campus-manager actions (SGPA, blogs, meeting, handover): campus admins only; HQ is view-only. */
+const CAMPUS_MANAGER_ACTION_OUTCOMES: Readonly<Record<AuthzFixtureId, MatrixOutcome>> = {
+  ...outcomesForAll("deny"),
+  caG: "allow",
+  presG: "allow",
+  caJ: "allow",
+};
+
+/** Campus-manager actions on a campus G record: campus J's admin is denied. */
+const CAMPUS_G_MANAGER_ACTION_OUTCOMES: Readonly<Record<AuthzFixtureId, MatrixOutcome>> = {
+  ...outcomesForAll("deny"),
+  caG: "allow",
+  presG: "allow",
+};
+
 /** Student management actions: Campus Admins (own campus) and Super Admin (all campuses) allowed. */
 const STUDENT_ADMIN_AND_HQ_OUTCOMES: Readonly<Record<AuthzFixtureId, MatrixOutcome>> = {
   ...outcomesForAll("deny"),
@@ -191,13 +206,14 @@ const ALL_ACADEMIC_KEYS = ACADEMIC_DETAIL_KEYS;
 export const ACADEMIC_FORBIDDEN_KEYS: Readonly<Record<Audience, readonly string[]>> = {
   anonymous: ALL_ACADEMIC_KEYS,
   members: ALL_ACADEMIC_KEYS,
-  campus_admin_student: ALL_ACADEMIC_KEYS,
-  campus_admin_staff: ACADEMIC_DETAIL_KEYS,
+  // Campus managers enter SGPA for their campus (HQ is view-only), so they read it.
+  campus_admin_student: ["updatedBy", "password", "passwordHash", "secret"],
+  campus_admin_staff: ["updatedBy", "password", "passwordHash", "secret"],
   self: ["updatedBy", "sessionId", "studentId"],
   super_admin: ["password", "passwordHash", "secret"],
 };
 
-export const AUTHZ_MATRIX: readonly AuthzMatrixRow[] = [
+const MATRIX_ROWS: readonly AuthzMatrixRow[] = [
   ...["route.hq.reports", "route.hq.report"].map((key) => ({
     key,
     kind: "route" as const,
@@ -246,14 +262,12 @@ export const AUTHZ_MATRIX: readonly AuthzMatrixRow[] = [
     module: "opportunities" as const,
     outcomes: ADMIN_ROUTE_OUTCOMES,
   })),
-  ...["route.hq.opportunities", "route.hq.opportunities_new", "route.hq.opportunities_detail"].map(
-    (key) => ({
-      key,
-      kind: "route" as const,
-      module: "opportunities" as const,
-      outcomes: HQ_ROUTE_OUTCOMES,
-    }),
-  ),
+  ...["route.hq.opportunities", "route.hq.opportunities_detail"].map((key) => ({
+    key,
+    kind: "route" as const,
+    module: "opportunities" as const,
+    outcomes: HQ_ROUTE_OUTCOMES,
+  })),
   ...["opportunity.create", "opportunity.update", "opportunity.status", "opportunity.delete"].map(
     (key) => ({
       key,
@@ -274,7 +288,7 @@ export const AUTHZ_MATRIX: readonly AuthzMatrixRow[] = [
     module: "events_clubs" as const,
     outcomes: ADMIN_ROUTE_OUTCOMES,
   })),
-  ...["route.hq.events", "route.hq.events_new", "route.hq.events_detail"].map((key) => ({
+  ...["route.hq.events", "route.hq.events_detail"].map((key) => ({
     key,
     kind: "route" as const,
     module: "events_clubs" as const,
@@ -298,7 +312,7 @@ export const AUTHZ_MATRIX: readonly AuthzMatrixRow[] = [
     module: "events_clubs" as const,
     outcomes: ADMIN_ROUTE_OUTCOMES,
   })),
-  ...["route.hq.clubs", "route.hq.clubs_new", "route.hq.clubs_detail"].map((key) => ({
+  ...["route.hq.clubs", "route.hq.clubs_detail"].map((key) => ({
     key,
     kind: "route" as const,
     module: "events_clubs" as const,
@@ -385,22 +399,76 @@ export const AUTHZ_MATRIX: readonly AuthzMatrixRow[] = [
     module: "readiness",
     outcomes: HQ_ACTION_OUTCOMES,
   },
-  {
-    key: "route.hq.academics.import",
-    kind: "route",
-    module: "academics",
-    outcomes: HQ_ROUTE_OUTCOMES,
-  },
+  // SGPA: the campus manager enters it for their own campus; HQ reads every campus.
+  ...["route.admin.academics", "route.admin.academics.import"].map((key) => ({
+    key,
+    kind: "route" as const,
+    module: "academics" as const,
+    outcomes: ADMIN_ROUTE_OUTCOMES,
+  })),
   {
     key: "import.academic.preview",
     kind: "action",
     module: "imports",
-    outcomes: HQ_ACTION_OUTCOMES,
+    outcomes: CAMPUS_G_MANAGER_ACTION_OUTCOMES,
   },
-  { key: "import.academic.apply", kind: "action", module: "imports", outcomes: HQ_ACTION_OUTCOMES },
+  {
+    key: "import.academic.apply",
+    kind: "action",
+    module: "imports",
+    outcomes: { ...CAMPUS_G_MANAGER_ACTION_OUTCOMES, caJ: "404" },
+  },
   { key: "route.hq.academics", kind: "route", module: "academics", outcomes: HQ_ROUTE_OUTCOMES },
-  { key: "academic.grid.save", kind: "action", module: "academics", outcomes: HQ_ACTION_OUTCOMES },
-  { key: "academic.history", kind: "action", module: "academics", outcomes: HQ_ACTION_OUTCOMES },
+  {
+    key: "academic.grid.save",
+    kind: "action",
+    module: "academics",
+    outcomes: { ...CAMPUS_G_MANAGER_ACTION_OUTCOMES, caJ: "404" },
+  },
+  {
+    key: "academic.history",
+    kind: "action",
+    module: "academics",
+    outcomes: { ...outcomesForAll("deny"), caG: "allow", presG: "allow", caJ: "404", sa: "allow" },
+  },
+  // President blogs (public) and the weekly presidents' meeting.
+  ...["route.public.blogs", "route.public.blog_detail"].map((key) => ({
+    key,
+    kind: "route" as const,
+    module: "blogs" as const,
+    outcomes: PUBLIC_ALLOW_ALL,
+  })),
+  ...["route.admin.blogs", "route.admin.blogs_new", "route.admin.blogs_detail"].map((key) => ({
+    key,
+    kind: "route" as const,
+    module: "blogs" as const,
+    outcomes: ADMIN_ROUTE_OUTCOMES,
+  })),
+  ...["route.admin.meetings", "route.admin.meetings_detail"].map((key) => ({
+    key,
+    kind: "route" as const,
+    module: "meetings" as const,
+    outcomes: ADMIN_ROUTE_OUTCOMES,
+  })),
+  { key: "route.hq.meetings", kind: "route", module: "meetings", outcomes: HQ_ROUTE_OUTCOMES },
+  ...["blog.create", "blog.update", "blog.delete"].map((key) => ({
+    key,
+    kind: "action" as const,
+    module: "blogs" as const,
+    outcomes: CAMPUS_MANAGER_ACTION_OUTCOMES,
+  })),
+  ...["meeting.create", "meeting.update", "meeting.delete"].map((key) => ({
+    key,
+    kind: "action" as const,
+    module: "meetings" as const,
+    outcomes: CAMPUS_MANAGER_ACTION_OUTCOMES,
+  })),
+  ...["team.handover", "team.revoke"].map((key) => ({
+    key,
+    kind: "action" as const,
+    module: "admin_team" as const,
+    outcomes: CAMPUS_MANAGER_ACTION_OUTCOMES,
+  })),
   {
     key: "route.admin.rankings",
     kind: "route",
@@ -414,62 +482,29 @@ export const AUTHZ_MATRIX: readonly AuthzMatrixRow[] = [
     outcomes: HQ_ROUTE_OUTCOMES,
   },
   {
-    key: "route.admin.verification",
-    kind: "route",
-    module: "work_items",
-    outcomes: ADMIN_ROUTE_OUTCOMES,
-  },
-  {
-    key: "route.hq.verification",
-    kind: "route",
-    module: "work_items",
-    outcomes: HQ_ROUTE_OUTCOMES,
-  },
-  {
     key: "notification.read",
     kind: "action",
     module: "profile",
     outcomes: OWN_HANDLE_OUTCOMES,
     forbiddenKeys: { self: ["privateNote", "private_note", "emailSentAt", "eventKey"] },
   },
-  ...[
-    "work.create",
-    "work.submit",
-    "work.withdraw",
-    "work.edit",
-    "work.delete",
-    "work.request_correction",
-  ].map((key): AuthzMatrixRow => ({
-    key,
-    kind: "action",
-    module: "work_items",
-    outcomes: OWN_HANDLE_OUTCOMES,
-    forbiddenKeys: {
-      self: ["privateNote", "private_note"],
-      members: ["privateNote", "private_note", "mentorRating"],
-    },
-  })),
-  {
-    key: "work.review",
-    kind: "action",
-    module: "work_items",
-    outcomes: STUDENT_ADMIN_AND_HQ_OUTCOMES,
-    forbiddenKeys: {
-      self: ["privateNote", "private_note"],
-      members: ["privateNote", "private_note", "mentorRating"],
-    },
-  },
+  ...["work.create", "work.submit", "work.withdraw", "work.edit", "work.delete"].map(
+    (key): AuthzMatrixRow => ({
+      key,
+      kind: "action",
+      module: "work_items",
+      outcomes: OWN_HANDLE_OUTCOMES,
+      forbiddenKeys: {
+        self: ["privateNote", "private_note"],
+        members: ["privateNote", "private_note", "mentorRating"],
+      },
+    }),
+  ),
   {
     key: "manual_stats.submit",
     kind: "action",
     module: "manual_stats",
     outcomes: OWN_HANDLE_OUTCOMES,
-  },
-  {
-    key: "manual_stats.review",
-    kind: "action",
-    module: "manual_stats",
-    outcomes: STUDENT_ADMIN_AND_HQ_OUTCOMES,
   },
   ...[
     "github.verify_start",
@@ -893,13 +928,6 @@ export const AUTHZ_MATRIX: readonly AuthzMatrixRow[] = [
     notes: "All campuses; top-bar campus filter never narrows Scope (DS-5).",
   },
   {
-    key: "route.hq.students_new",
-    kind: "route",
-    module: "students",
-    outcomes: HQ_ROUTE_OUTCOMES,
-    notes: "HQ student creation with campus selector.",
-  },
-  {
     key: "route.hq.campus_overview",
     kind: "route",
     module: "students",
@@ -989,13 +1017,6 @@ export const AUTHZ_MATRIX: readonly AuthzMatrixRow[] = [
     module: "imports",
     outcomes: ADMIN_ROUTE_OUTCOMES,
     notes: "Own campus jobs only; another campus's job id returns 404.",
-  },
-  {
-    key: "route.hq.students_import",
-    kind: "route",
-    module: "imports",
-    outcomes: HQ_ROUTE_OUTCOMES,
-    notes: "HQ chooses the target campus.",
   },
   {
     key: "route.hq.import_job",
@@ -1290,3 +1311,38 @@ export function assertMatrixCoverage(input: MatrixCoverageCheckInput): void {
     throw new Error(problems.join(" | "));
   }
 }
+
+/**
+ * HQ is view-only for campus work (campus managers run their campus): the Super Admin is denied
+ * these writes. HQ keeps campus structure, admin grants, settings, readiness rules and transfers.
+ */
+export const HQ_VIEW_ONLY_ACTION_KEYS: ReadonlySet<string> = new Set([
+  "club.create",
+  "club.update",
+  "club.delete",
+  "codeforces.resync_student",
+  "event.create",
+  "event.update",
+  "event.delete",
+  "handle.conflict_resolve",
+  "import.activation_send",
+  "import.apply",
+  "import.dry_run",
+  "opportunity.create",
+  "opportunity.update",
+  "opportunity.delete",
+  "opportunity.status",
+  "pr.disqualify",
+  "student.create",
+  "student.update",
+  "student.deactivate",
+  "student.reactivate",
+  "student.resend_activation",
+  "student.handle_correct",
+]);
+
+export const AUTHZ_MATRIX: readonly AuthzMatrixRow[] = MATRIX_ROWS.map((row) =>
+  HQ_VIEW_ONLY_ACTION_KEYS.has(row.key)
+    ? { ...row, outcomes: { ...row.outcomes, sa: "deny" }, notes: "HQ is view-only." }
+    : row,
+);

@@ -213,7 +213,7 @@ test("final system: one roster identity across HQ, all admin titles, student and
       record("student", "same imported identity activated and onboarded");
     });
     for (const { title, page } of admins) {
-      await test.step(`${title} follows the same student from roster through verification and readiness`, async () => {
+      await test.step(`${title} follows the same student from roster through published work and readiness`, async () => {
         await page.goto(`/admin/students/${studentId}`);
         await expect(page.getByRole("heading", { level: 1 })).toContainText(studentName);
         await studentPage.goto("/app/me/work/new?kind=project");
@@ -223,18 +223,9 @@ test("final system: one roster identity across HQ, all admin titles, student and
         await studentPage.getByLabel(/^Category/).selectOption("personal");
         await studentPage.getByLabel(/^Your role/).fill("Developer");
         await studentPage.getByLabel(/^Live URL/).fill(`https://example.test/${title}`);
-        await studentPage.getByRole("button", { name: "Submit for review", exact: true }).click();
-        await expect(studentPage.getByTestId("work-status")).toHaveText("In review");
-        const workId = new URL(studentPage.url()).pathname.split("/").at(-1)!;
-        await page.goto(`/admin/verification?student=${studentId}&item=${workId}&itemKind=project`);
-        await page.getByLabel("Mentor rating", { exact: true }).fill("4");
-        await page.getByLabel("Live link works").check();
-        await page.getByLabel("Private note", { exact: true }).fill(`DEMO private ${title}`);
-        await page.getByRole("button", { name: "Verify", exact: true }).click();
-        await expect(page.getByRole("status").filter({ hasText: "Decision saved" })).toBeVisible();
-        await studentPage.reload();
-        await expect(studentPage.getByTestId("work-status")).toHaveText("Verified");
-        await expect(studentPage.locator("body")).not.toContainText(`DEMO private ${title}`);
+        // No approval step: publishing makes the project count straight away.
+        await studentPage.getByRole("button", { name: "Publish", exact: true }).click();
+        await expect(studentPage.getByTestId("work-status")).toHaveText("Published");
         await expect
           .poll(
             async () =>
@@ -281,34 +272,45 @@ test("final system: one roster identity across HQ, all admin titles, student and
       expect(row?.campusId).toBe(campusId);
       await studentPage.goto("/app/me/readiness");
       await expect(studentPage.locator("body")).toContainText(label);
-      await hqPage.goto("/hq/opportunities/new");
-      await hqPage.getByLabel("Title", { exact: true }).fill(`DEMO Journey opportunity ${tag}`);
-      await hqPage.getByLabel("Organiser").fill("DEMO HQ");
-      await hqPage.getByLabel("Description", { exact: true }).fill("DEMO same-cohort opportunity");
-      await hqPage.getByLabel("Apply URL (HTTPS)").fill("https://example.test/apply");
-      await hqPage.getByRole("group", { name: "Target campuses" }).getByLabel(campusName).check();
-      await hqPage.getByRole("button", { name: "Save and publish" }).click();
-      await expect(hqPage).toHaveURL(/\/hq\/opportunities\/[0-9a-f-]+$/);
-      opportunityId = new URL(hqPage.url()).pathname.split("/").at(-1)!;
+      // HQ is view-only: the campus manager posts the campus opportunity.
+      const managerPage = admins[0]!.page;
+      await managerPage.goto("/admin/opportunities/new");
+      await managerPage
+        .getByLabel("Title", { exact: true })
+        .fill(`DEMO Journey opportunity ${tag}`);
+      await managerPage.getByLabel("Organiser").fill("DEMO Campus Team");
+      await managerPage
+        .getByLabel("Description", { exact: true })
+        .fill("DEMO same-cohort opportunity");
+      await managerPage.getByLabel("Apply URL (HTTPS)").fill("https://example.test/apply");
+      await managerPage.getByRole("button", { name: "Save and publish" }).click();
+      await expect(managerPage).toHaveURL(/\/admin\/opportunities\/[0-9a-f-]+$/);
+      opportunityId = new URL(managerPage.url()).pathname.split("/").at(-1)!;
       await studentPage.goto(`/app/opportunities/item/${opportunityId}`);
       await studentPage.getByRole("button", { name: "Save", exact: true }).click();
       await expect(studentPage.getByRole("button", { name: /Saved/ })).toBeVisible();
-      record("super_admin", "same student snapshot row and targeted opportunity");
+      record("super_admin", "same student snapshot row; campus manager posts the opportunity");
       record("student", "verified work, own snapshot timeline, saved opportunity");
     });
     for (const { title, page } of [...admins, { title: "super_admin", page: hqPage }]) {
       await test.step(`${title} finishes with scoped reports and real CSV/PDF downloads`, async () => {
         const zone = title === "super_admin" ? "hq" : "admin";
         await page.goto(`/${zone}/opportunities/${opportunityId}`);
-        await expect(page.getByRole("heading", { level: 1 })).toHaveText("Edit opportunity");
-        await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
-          `DEMO Journey opportunity ${tag}`,
-        );
-        await page.goto(`/${zone}/reports/verification?campusId=${campusId}`);
-        await expect(page.getByRole("heading", { level: 1 })).toContainText(
-          "Verification status and age",
-        );
-        const menu = page.locator('[data-export-list="reports.verification"]');
+        if (zone === "hq") {
+          // HQ is view-only: a read-only record, no edit form.
+          await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+            `DEMO Journey opportunity ${tag}`,
+          );
+          await expect(page.getByLabel("Title", { exact: true })).toHaveCount(0);
+        } else {
+          await expect(page.getByRole("heading", { level: 1 })).toHaveText("Edit opportunity");
+          await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
+            `DEMO Journey opportunity ${tag}`,
+          );
+        }
+        await page.goto(`/${zone}/reports/sgpa?campusId=${campusId}`);
+        await expect(page.getByRole("heading", { level: 1 })).toContainText("SGPA by semester");
+        const menu = page.locator('[data-export-list="reports.sgpa"]');
         const [download] = await Promise.all([
           page.waitForEvent("download"),
           menu.getByRole("link", { name: "Export filtered CSV", exact: true }).click(),
@@ -324,7 +326,7 @@ test("final system: one roster identity across HQ, all admin titles, student and
         expect(pdf.pages.join(" ")).toContain(campusName);
         expect(pdf.pages.join(" ")).not.toContain("DEMO private");
         await page.screenshot({ path: testInfo.outputPath(`${title}-report.png`), fullPage: true });
-        record(title, "targeted opportunity -> verification report -> parsed CSV and PDF");
+        record(title, "targeted opportunity -> SGPA report -> parsed CSV and PDF");
       });
     }
     await test.step("student own export and guest boundaries close the journey", async () => {

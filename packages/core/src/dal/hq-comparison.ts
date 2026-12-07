@@ -38,7 +38,6 @@ const comparisonSchema = z.object({
   verifiedProjects: count,
   hackathonPoints: nullable,
   liveOpportunities: count,
-  verificationBacklog: count,
   /** Mean of each student's average SGPA (SGPA is the only academic mark kept). */
   sgpa: nullable,
 });
@@ -97,7 +96,6 @@ export async function getHqComparison(
       WHERE ${analyticsWindow(sql`p.gh_created_at`, f)} GROUP BY s.campus_id
     ), work AS (
       SELECT s.campus_id, count(*) FILTER (WHERE w.kind = 'project' AND w.status = 'verified') AS projects,
-        count(*) FILTER (WHERE w.status IN ('pending', 'correction_pending')) AS pending,
         sum(CASE WHEN w.kind = 'hackathon' AND w.status = 'verified' THEN
           (v.config -> 'hackathons' -> 'levels' ->> h.level)::numeric *
           (v.config -> 'hackathons' -> 'results' ->> h.result)::numeric END) AS hackathons
@@ -121,8 +119,7 @@ export async function getHqComparison(
       'prsOpen', coalesce(p.open, 0), 'prsMerged', coalesce(p.merged, 0), 'prsClosed', coalesce(p.closed, 0),
       'contributorsPct', round(100.0 * coalesce(p.contributors, 0) / nullif(s.students, 0), 1),
       'verifiedProjects', coalesce(w.projects, 0), 'hackathonPoints', CASE WHEN EXISTS (SELECT 1 FROM scoring_config_version WHERE status = 'active') THEN coalesce(w.hackathons, 0) END,
-      'verificationBacklog', coalesce(w.pending, 0) + (SELECT count(*) FROM manual_stat_submission m JOIN cohort x ON x.id = m.student_id
-        WHERE x.campus_id = c.id AND m.status = 'pending' AND ${analyticsWindow(sql`m.created_at`, f)}), 'sgpa', s.sgpa,
+      'sgpa', s.sgpa,
       'liveOpportunities', (SELECT count(*) FROM opportunity o WHERE o.publish_status = 'published'
         AND (o.opens_at IS NULL OR o.opens_at <= now()) AND (o.deadline_at IS NULL OR o.deadline_at >= now())
         AND ${analyticsWindow(sql`o.created_at`, f)}

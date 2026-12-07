@@ -99,7 +99,11 @@ describe("manual opportunity scope and targeting", () => {
           (item) => item.opportunity.id === created.id,
         ),
       ).toBe(true);
-      await deleteOpportunityAction({ id: created.id }, hq);
+      // HQ is view-only: it cannot delete a campus listing; the campus manager can.
+      await expect(deleteOpportunityAction({ id: created.id }, hq)).rejects.toBeInstanceOf(
+        ForbiddenError,
+      );
+      await deleteOpportunityAction({ id: created.id }, caG);
       expect(
         (await db.select().from(schema.opportunity).where(eq(schema.opportunity.id, created.id)))
           .length,
@@ -113,86 +117,39 @@ describe("manual opportunity scope and targeting", () => {
       );
     }));
 
-  it("AC-OPP-03 targets two campuses and then all, and hides HQ drafts from campus admins", () =>
+  it("AC-OPP-03 HQ is view-only: it cannot post, retarget or publish opportunities", () =>
     withRollback(async (db) => {
       const fixture = await seedAuthzFixtures(db);
       const hq = deps(db, fixture.fixtures.sa.viewer);
+      await expect(
+        createOpportunityAction(
+          {
+            fields: validOpportunityFields,
+            targetCampusIds: [fixture.campuses.G.id, fixture.campuses.J.id],
+            targetsAll: false,
+          },
+          hq,
+        ),
+      ).rejects.toBeInstanceOf(ForbiddenError);
+      await expect(
+        createOpportunityAction(
+          { fields: validOpportunityFields, targetCampusIds: [], targetsAll: true },
+          hq,
+        ),
+      ).rejects.toBeInstanceOf(ForbiddenError);
       const created = await createOpportunityAction(
-        {
-          fields: validOpportunityFields,
-          targetCampusIds: [fixture.campuses.G.id, fixture.campuses.J.id],
-          targetsAll: false,
-        },
-        hq,
+        { fields: validOpportunityFields, targetCampusIds: [], targetsAll: false },
+        deps(db, fixture.fixtures.caG.viewer),
       );
-      const scopeG = await scopeFor(fixture.fixtures.caG.viewer, "opportunities", "read", { db });
-      const scopeJ = await scopeFor(fixture.fixtures.caJ.viewer, "opportunities", "read", { db });
+      await expect(
+        setOpportunityStatusAction({ id: created.id, status: "published" }, hq),
+      ).rejects.toBeInstanceOf(ForbiddenError);
       const scopeHq = await scopeFor(fixture.fixtures.sa.viewer, "opportunities", "read", { db });
       expect(
         (await listAdminOpportunities(scopeHq, db)).some(
           (item) => item.opportunity.id === created.id,
         ),
       ).toBe(true);
-      expect(
-        (await listAdminOpportunities(scopeG, db)).some(
-          (item) => item.opportunity.id === created.id,
-        ),
-      ).toBe(false);
-      await expect(getAdminOpportunity(scopeG, created.id, db)).rejects.toBeInstanceOf(
-        NotFoundError,
-      );
-      await setOpportunityStatusAction({ id: created.id, status: "published" }, hq);
-      expect(
-        (await listAdminOpportunities(scopeG, db)).some(
-          (item) => item.opportunity.id === created.id,
-        ),
-      ).toBe(true);
-      expect(
-        (await listAdminOpportunities(scopeJ, db)).some(
-          (item) => item.opportunity.id === created.id,
-        ),
-      ).toBe(true);
-      await updateOpportunityAction(
-        {
-          id: created.id,
-          fields: validOpportunityFields,
-          targetCampusIds: [fixture.campuses.G.id],
-          targetsAll: false,
-        },
-        hq,
-      );
-      expect(
-        (await listAdminOpportunities(scopeJ, db)).some(
-          (item) => item.opportunity.id === created.id,
-        ),
-      ).toBe(false);
-      await updateOpportunityAction(
-        { id: created.id, fields: validOpportunityFields, targetCampusIds: [], targetsAll: true },
-        hq,
-      );
-      expect(
-        (await listAdminOpportunities(scopeJ, db)).some(
-          (item) => item.opportunity.id === created.id,
-        ),
-      ).toBe(true);
-      await expect(
-        updateOpportunityAction(
-          {
-            id: created.id,
-            fields: validOpportunityFields,
-            targetCampusIds: [],
-            targetsAll: false,
-          },
-          deps(db, fixture.fixtures.caG.viewer),
-        ),
-      ).rejects.toBeInstanceOf(NotFoundError);
-      const result = await db.execute<{ count: number }>(
-        sql`SELECT count(*)::int AS count FROM opportunity_target_campus WHERE opportunity_id = ${created.id}::uuid`,
-      );
-      expect(result.rows[0]?.count).toBe(0);
-      await db.execute(
-        sql`SET CONSTRAINTS opportunity_targets_after_row, opportunity_targets_after_target IMMEDIATE`,
-      );
     }));
 
   it("enforces the manual-only origin and a campus's exact target in PostgreSQL", () =>

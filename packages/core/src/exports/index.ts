@@ -29,7 +29,6 @@ export {
   CODEFORCES_RANKING_EXPORT,
   LEETCODE_RANKING_EXPORT,
 } from "./rankings";
-export { VERIFICATION_EXPORT } from "./verification";
 export { SNAPSHOT_EXPORT } from "./snapshot";
 export { READINESS_EXPORT } from "./readiness";
 export { OPPORTUNITIES_EXPORT } from "./opportunities";

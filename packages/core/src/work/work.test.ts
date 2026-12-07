@@ -7,21 +7,15 @@ import { FIELD_REGISTRY, project, ValidationError } from "../authz";
 import { workContentSchema } from "./input";
 import { transitionWork, type WorkEvent, type WorkStatus } from "./state";
 
-const events: readonly WorkEvent[] = [
-  "edit",
-  "submit",
-  "withdraw",
-  "delete",
-  "request_correction",
-  "approve",
-  "reject",
-];
+const events: readonly WorkEvent[] = ["edit", "submit", "withdraw", "delete"];
+// No approval step: submit publishes ("verified"); a published item stays editable and deletable.
+// "pending", "rejected" and "correction_pending" exist only on rows from before the change.
 const cases: readonly [WorkStatus, readonly (WorkStatus | "deleted" | null)[]][] = [
-  ["draft", ["draft", "pending", null, "deleted", null, null, null]],
-  ["pending", ["pending", null, "draft", "deleted", null, "verified", "rejected"]],
-  ["verified", [null, null, null, null, "correction_pending", null, null]],
-  ["rejected", ["pending", null, null, "deleted", null, null, null]],
-  ["correction_pending", [null, null, null, "deleted", null, "verified", "rejected"]],
+  ["draft", ["draft", "verified", null, "deleted"]],
+  ["pending", ["verified", null, "draft", "deleted"]],
+  ["verified", ["verified", null, "draft", "deleted"]],
+  ["rejected", ["verified", null, null, "deleted"]],
+  ["correction_pending", [null, null, null, "deleted"]],
 ];
 describe("work transition contract", () => {
   for (const [status, expected] of cases)

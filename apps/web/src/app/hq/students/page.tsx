@@ -49,16 +49,9 @@ export default async function HqStudentsPage({
           </h1>
           <p className="text-sm text-text-muted">
             Students across Mirai campuses. Use the top-bar campus filter to narrow to one campus,
-            or the Activation status filter to view deactivated records.
+            or the Activation status filter to view deactivated records. HQ is view-only: campus
+            managers add and import students.
           </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link href="/hq/students/import" className={buttonClasses("secondary", "sm")}>
-            Import CSV
-          </Link>
-          <Link href="/hq/students/new" className={buttonClasses("primary", "sm")}>
-            Add student
-          </Link>
         </div>
       </div>
 

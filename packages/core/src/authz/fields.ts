@@ -130,8 +130,9 @@ const WORK_ENTITIES: ReadonlySet<EntityKey> = new Set([
 
 export const FIELD_REGISTRY: Readonly<Record<EntityKey, readonly FieldDefinition[]>> = {
   semester_result: [
+    // SGPA is public and comparable: every member, campus managers and HQ may read it.
     ...["semesterNo", "sgpa", "publishedOn"].map((key) =>
-      field("semester_result", key, "super_admin", "super_admin", true),
+      field("semester_result", key, "members", "members", false),
     ),
     ...["id", "studentId", "sessionId", "updatedBy", "createdAt", "updatedAt"].map((key) =>
       field("semester_result", key, "super_admin", "super_admin", true, false),
