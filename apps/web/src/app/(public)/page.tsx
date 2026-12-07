@@ -102,16 +102,16 @@ export default async function HomePage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-semibold">Interview Practice</h2>
           <StatusChip tone="neutral" size="sm">
-            Coming soon
+            Preview
           </StatusChip>
         </div>
         <p className="text-sm text-text-muted">
-          Free, no-login topics, coding questions, mock tests, and contests are planned for a future
-          milestone.
+          Browse the interview topic tracks and roadmaps. Free, no login needed. Lessons and
+          practice questions are on the way.
         </p>
         <div>
           <Link href="/practice" className={buttonClasses("secondary", "sm")}>
-            Practice (coming soon)
+            Browse the tracks
           </Link>
         </div>
       </section>

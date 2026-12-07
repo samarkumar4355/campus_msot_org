@@ -147,7 +147,7 @@ test.describe("Phase 5 route boundaries, public pages, headers, and zone guards"
     const homeRes = await page.goto("/");
     expect(homeRes?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1, name: "Campus MSOT" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Practice (coming soon)" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Browse the tracks" })).toHaveAttribute(
       "href",
       "/practice",
     );

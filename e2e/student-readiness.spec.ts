@@ -83,7 +83,7 @@ test("own readiness overview, detail and next-step links resolve without exposin
       page.getByText(/Rank #\d+ of \d+ in your cohort|Cohort rank updating/),
     ).toBeVisible();
     await expect(page.getByText("No snapshot yet")).toBeVisible();
-    await expect(page.getByText("No work submitted yet.")).toBeVisible();
+    await expect(page.getByText("No work added yet.")).toBeVisible();
     await expect(page.locator("details")).toHaveCount(7);
     const links = page
       .getByRole("region", { name: "Where you can gain the most" })

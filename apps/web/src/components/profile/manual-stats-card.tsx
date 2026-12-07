@@ -240,8 +240,8 @@ export function ManualStatsCard({ accounts }: ManualStatsCardProps) {
         Platform stats
       </h2>
       <p className="mt-1 text-sm text-text-muted">
-        Submit stats from linked profiles. Pending values are excluded from scoring until a campus
-        reviewer verifies them.
+        Submit stats from your linked profiles. They are self-reported and count towards your
+        readiness and the leaderboards straight away.
       </p>
       {accounts.length ? (
         <div className="mt-5 space-y-6">

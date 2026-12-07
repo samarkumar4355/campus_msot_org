@@ -160,8 +160,7 @@ export function OssLeaderboard({
     <section className={card}>
       <h2 className="mb-3 text-lg font-semibold">Leaderboard</h2>
       <p className="mb-3 text-sm text-text-muted">
-        Competition ranking. Equal scores share a rank; student ID keeps ties stable. — means no
-        successful sync.
+        Students with the same score share a rank. — means not synced yet.
       </p>
       <div className="min-w-0 max-w-full overflow-x-auto" style={{ contain: "layout paint" }}>
         <table className="w-full text-sm">

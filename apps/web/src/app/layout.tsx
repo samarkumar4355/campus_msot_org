@@ -22,7 +22,8 @@ export const metadata: Metadata = {
     default: "Campus MSOT",
     template: "%s · Campus MSOT",
   },
-  description: "The Mirai School of Technology campus portal. Under construction.",
+  description:
+    "The Mirai School of Technology campus portal for students, campus presidents and Mirai HQ.",
   applicationName: "Campus MSOT",
 };
 

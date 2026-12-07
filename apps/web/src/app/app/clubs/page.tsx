@@ -26,7 +26,6 @@ export default async function MemberClubsPage() {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <header className="space-y-1">
-        <p className="text-sm text-text-muted">Member Portal</p>
         <h1 className="text-2xl font-semibold">Campus Clubs</h1>
         <p className="text-sm text-text-muted">
           Student clubs on your campus. Join a club to participate and view the campus member list.

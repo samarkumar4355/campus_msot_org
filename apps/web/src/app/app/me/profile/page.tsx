@@ -37,7 +37,6 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <div>
-        <p className="text-sm text-text-muted">Member Portal</p>
         <h1 className="text-2xl font-semibold">Edit Profile</h1>
         <Link className="text-accent-text underline" href="/app/me/work">
           My Work
