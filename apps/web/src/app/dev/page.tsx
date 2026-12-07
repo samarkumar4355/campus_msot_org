@@ -18,6 +18,21 @@ export default function DevIndex() {
             Shells
           </Link>
         </li>
+        <li>
+          <Link href="/dev/rankings" className="text-accent-text underline">
+            Student rankings (Mirai Rank &amp; campus rankings with profile drill-down)
+          </Link>
+        </li>
+        <li>
+          <Link href="/dev/hackathons" className="text-accent-text underline">
+            Indian student hackathons (Government, Private Companies, Major Tech / Orgs)
+          </Link>
+        </li>
+        <li>
+          <Link href="/dev/student-profile" className="text-accent-text underline">
+            Student profile (dummy data preview)
+          </Link>
+        </li>
       </ul>
     </main>
   );

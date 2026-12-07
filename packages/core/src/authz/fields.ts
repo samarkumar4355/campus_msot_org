@@ -728,8 +728,6 @@ export const FIELD_REGISTRY: Readonly<Record<EntityKey, readonly FieldDefinition
       "subcategory",
       "title",
       "organiser",
-      "organiserType",
-      "editionYear",
       "descriptionMd",
       "applyUrl",
       "sourceUrl",

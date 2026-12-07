@@ -69,6 +69,11 @@ export interface MemberProfileLink {
   readonly url: string;
 }
 
+export interface ActivityHeatmapDay {
+  readonly date: string;
+  readonly count: number;
+}
+
 export interface MemberCodingCard {
   readonly platform: CodingDetailPlatform;
   readonly handle: string | null;
@@ -96,6 +101,7 @@ export interface MemberCodingCard {
     readonly rating: number | null;
     readonly solvedTotal: number | null;
   }[];
+  readonly activityHeatmap?: readonly ActivityHeatmapDay[] | null;
 }
 
 export interface MemberOpenSourceSummary {
@@ -130,6 +136,7 @@ export interface MemberOpenSourceSummary {
     readonly count: number;
   }[];
   readonly publicProfile: GithubPublicProfileResult | null;
+  readonly activityHeatmap?: readonly ActivityHeatmapDay[] | null;
 }
 
 export interface MemberProjectCard {

@@ -9,15 +9,9 @@ export const DEMO_STUDENT_DOMAIN = "students.mirai.test";
 export const DEMO_STAFF_DOMAIN = "staff.mirai.test";
 
 export const DEMO_CAMPUSES = [
-  { slug: "ghaziabad", name: "Ghaziabad", city: "Ghaziabad", state: "Uttar Pradesh" },
-  // CR-12 / OQ-02b: the campus name awaits owner confirmation.
-  {
-    slug: "bangalore",
-    name: "Rathinam · Bangalore (confirm)",
-    city: "Bangalore",
-    state: "Karnataka",
-  },
-  { slug: "jaipur", name: "Jaipur", city: "Jaipur", state: "Rajasthan" },
+  { slug: "ghaziabad", name: "Hi-Tech", city: "Ghaziabad", state: "Uttar Pradesh" },
+  { slug: "bangalore", name: "Rathinam", city: "Bangalore", state: "Karnataka" },
+  { slug: "jaipur", name: "Jagannath University", city: "Jaipur", state: "Rajasthan" },
 ] as const;
 
 export type DemoCampusSlug = (typeof DEMO_CAMPUSES)[number]["slug"];

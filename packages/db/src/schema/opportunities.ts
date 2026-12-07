@@ -36,13 +36,6 @@ export const OPPORTUNITY_SUBCATEGORIES = [
   "other",
 ] as const;
 export const OPPORTUNITY_MODES = ["remote", "hybrid", "onsite"] as const;
-export const OPPORTUNITY_ORGANISER_TYPES = [
-  "corporate",
-  "university",
-  "government",
-  "community",
-  "other",
-] as const;
 export const OPPORTUNITY_PERIODS = ["hour", "month", "year", "total", "stipend_total"] as const;
 export const OPPORTUNITY_GENDERS = ["any", "women_only", "women_and_nonbinary", "other"] as const;
 export const OPPORTUNITY_STATUSES = ["draft", "published", "archived"] as const;
@@ -62,8 +55,6 @@ export const opportunity = pgTable(
     subcategory: text("subcategory").$type<(typeof OPPORTUNITY_SUBCATEGORIES)[number]>(),
     title: text("title").notNull(),
     organiser: text("organiser").notNull(),
-    organiserType: text("organiser_type").$type<(typeof OPPORTUNITY_ORGANISER_TYPES)[number]>(),
-    editionYear: integer("edition_year"),
     descriptionMd: text("description_md").notNull(),
     applyUrl: text("apply_url").notNull(),
     sourceUrl: text("source_url"),
