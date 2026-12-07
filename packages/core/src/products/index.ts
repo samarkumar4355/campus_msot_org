@@ -8,6 +8,7 @@ import {
   eq,
   ilike,
   inArray,
+  isNotNull,
   isNull,
   or,
   sql,
@@ -132,12 +133,12 @@ const scoreSql =
     Number,
   );
 const reviewCountSql =
-  sql<number>`(select count(*) from ${schema.productReview} where ${schema.productReview.productId} = ${schema.product.id} and ${schema.productReview.hiddenAt} is null)`.mapWith(
+  sql<number>`(select count(*) from ${schema.productReview} where ${schema.productReview.productId} = ${schema.product.id} and ${schema.productReview.hiddenAt} is null and ${schema.productReview.deletedAt} is null)`.mapWith(
     Number,
   );
 const averageRatingSql = sql<
   number | null
->`(select round(avg(${schema.productReview.rating}), 1) from ${schema.productReview} where ${schema.productReview.productId} = ${schema.product.id} and ${schema.productReview.hiddenAt} is null)`.mapWith(
+>`(select round(avg(${schema.productReview.rating}), 1) from ${schema.productReview} where ${schema.productReview.productId} = ${schema.product.id} and ${schema.productReview.hiddenAt} is null and ${schema.productReview.deletedAt} is null)`.mapWith(
   (value: string | null) => (value === null ? null : Number(value)),
 );
 
@@ -424,7 +425,13 @@ async function ownerPolicy(viewer: Viewer, ctx: PolicyEvalContext): Promise<Owne
   return { studentId: scope.ownStudentId, campusId };
 }
 
-async function productOwnerRow(db: Executor, id: string) {
+/** Most actions work on live products; restore works on deleted ones. */
+type ProductState = "live" | "deleted";
+
+const inState = (state: ProductState) =>
+  state === "live" ? isNull(schema.product.deletedAt) : isNotNull(schema.product.deletedAt);
+
+async function productOwnerRow(db: Executor, id: string, state: ProductState) {
   const [row] = await db
     .select({
       id: schema.product.id,
@@ -433,7 +440,7 @@ async function productOwnerRow(db: Executor, id: string) {
     })
     .from(schema.product)
     .innerJoin(schema.student, eq(schema.student.id, schema.product.ownerStudentId))
-    .where(and(eq(schema.product.id, id), isNull(schema.product.deletedAt)))
+    .where(and(eq(schema.product.id, id), inState(state)))
     .limit(1);
   return row;
 }
@@ -442,9 +449,10 @@ async function editorPolicy(
   viewer: Viewer,
   ctx: PolicyEvalContext,
   productId: string,
+  state: ProductState = "live",
 ): Promise<EditorPolicy> {
   if (!viewer.authenticated) throw new UnauthenticatedError();
-  const row = await productOwnerRow(ctx.db, productId);
+  const row = await productOwnerRow(ctx.db, productId, state);
   if (!row) throw new NotFoundError("Product not found.");
   if (viewer.student?.id === row.ownerStudentId) {
     const decision = can(viewer, "products:mutate_own", {
@@ -467,11 +475,11 @@ async function editorPolicy(
 }
 
 /** Lock the product and re-check that the policy still applies (the owner may have moved). */
-async function lockProduct(policy: EditorPolicy, tx: Executor) {
+async function lockProduct(policy: EditorPolicy, tx: Executor, state: ProductState = "live") {
   const [row] = await tx
     .select()
     .from(schema.product)
-    .where(and(eq(schema.product.id, policy.productId), isNull(schema.product.deletedAt)))
+    .where(and(eq(schema.product.id, policy.productId), inState(state)))
     .for("update");
   if (!row) throw new NotFoundError("Product not found.");
   const [owner] = await tx
@@ -708,6 +716,48 @@ export const deleteProductAction = action<typeof productTargetSchema, EditorPoli
       .where(eq(schema.product.id, before.id))
       .returning();
     if (!row) throw new Error("Product delete returned no row.");
+    await enqueueStudentRecompute(row.ownerStudentId, tx);
+    return { id: row.id, slug: row.slug, campusId: policy.campusId, before, after: row };
+  },
+);
+
+/** Undo a delete. Refused if the same project was published again as another product. */
+export const restoreProductAction = action<
+  typeof productTargetSchema,
+  EditorPolicy,
+  MutationResult
+>(
+  {
+    key: "product.restore",
+    module: "products",
+    policy: (viewer, input, ctx) => editorPolicy(viewer, ctx, input.id, "deleted"),
+    audit: audit("product.restore"),
+  },
+  productTargetSchema,
+  async ({ policy, tx }) => {
+    const { row: before } = await lockProduct(policy, tx, "deleted");
+    if (before.sourceWorkItemId) {
+      const [other] = await tx
+        .select({ id: schema.product.id })
+        .from(schema.product)
+        .where(
+          and(
+            eq(schema.product.sourceWorkItemId, before.sourceWorkItemId),
+            isNull(schema.product.deletedAt),
+          ),
+        )
+        .limit(1);
+      if (other) {
+        const message = "This project is already published as another product.";
+        throw new ValidationError(message, [{ path: "id", message }]);
+      }
+    }
+    const [row] = await tx
+      .update(schema.product)
+      .set({ deletedAt: null })
+      .where(eq(schema.product.id, before.id))
+      .returning();
+    if (!row) throw new Error("Product restore returned no row.");
     await enqueueStudentRecompute(row.ownerStudentId, tx);
     return { id: row.id, slug: row.slug, campusId: policy.campusId, before, after: row };
   },

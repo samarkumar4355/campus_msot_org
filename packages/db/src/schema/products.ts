@@ -174,6 +174,8 @@ export const productReview = pgTable(
     repliedAt: timestamptz("replied_at"),
     hiddenAt: timestamptz("hidden_at"),
     hiddenBy: uuid("hidden_by").references(() => user.id),
+    /** Set when the author deletes it, so they can undo. Writing a new review revives the row. */
+    deletedAt: timestamptz("deleted_at"),
     ...timestamps(),
   },
   (t) => [

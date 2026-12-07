@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 
 import { getDb, schema, type Executor, type ProductReportReason } from "@campus-msot/db";
 
@@ -66,11 +66,19 @@ async function loadProduct(db: Executor, where: ReturnType<typeof eq>): Promise<
   return row;
 }
 
-async function loadReview(db: Executor, reviewId: string) {
+/** A live review, or (for restore) one its author deleted. */
+async function loadReview(db: Executor, reviewId: string, state: "live" | "deleted" = "live") {
   const [review] = await db
     .select()
     .from(schema.productReview)
-    .where(eq(schema.productReview.id, reviewId))
+    .where(
+      and(
+        eq(schema.productReview.id, reviewId),
+        state === "live"
+          ? isNull(schema.productReview.deletedAt)
+          : isNotNull(schema.productReview.deletedAt),
+      ),
+    )
     .limit(1);
   if (!review) throw new NotFoundError("Review not found.");
   return { review, product: await loadProduct(db, eq(schema.product.id, review.productId)) };
@@ -228,7 +236,10 @@ export const saveReviewAction = action<typeof productReviewSaveSchema, EngagerPo
         ),
       )
       .for("update");
-    const values = { rating: input.rating, body: input.body };
+    // A review its author deleted comes back as a fresh one: the old reply no longer fits it.
+    const values = before?.deletedAt
+      ? { rating: input.rating, body: input.body, deletedAt: null, reply: null, repliedAt: null }
+      : { rating: input.rating, body: input.body };
     const [row] = before
       ? await tx
           .update(schema.productReview)
@@ -256,6 +267,20 @@ export const saveReviewAction = action<typeof productReviewSaveSchema, EngagerPo
   },
 );
 
+/** A student acting on their own review (delete, restore). */
+async function ownReviewPolicy(
+  viewer: Viewer,
+  _input: unknown,
+  ctx: PolicyEvalContext,
+): Promise<{ readonly studentId: string }> {
+  if (!viewer.authenticated) throw new UnauthenticatedError();
+  const decision = can(viewer, "products:engage");
+  if (!decision.allowed) throw new ForbiddenError(decision.message, decision.reason);
+  const scope = await ctx.scopeFor("profile", "write");
+  if (!scope.ownStudentId) throw new ForbiddenError("Only students can do this.", "role_forbidden");
+  return { studentId: scope.ownStudentId };
+}
+
 export const deleteReviewAction = action<
   typeof productReviewTargetSchema,
   { readonly studentId: string },
@@ -264,15 +289,7 @@ export const deleteReviewAction = action<
   {
     key: "product.review_delete",
     module: "products",
-    policy: async (viewer, _input, ctx) => {
-      if (!viewer.authenticated) throw new UnauthenticatedError();
-      const decision = can(viewer, "products:engage");
-      if (!decision.allowed) throw new ForbiddenError(decision.message, decision.reason);
-      const scope = await ctx.scopeFor("profile", "write");
-      if (!scope.ownStudentId)
-        throw new ForbiddenError("Only students can do this.", "role_forbidden");
-      return { studentId: scope.ownStudentId };
-    },
+    policy: ownReviewPolicy,
     audit: audit("product.review_delete", "product_review"),
   },
   productReviewTargetSchema,
@@ -280,9 +297,40 @@ export const deleteReviewAction = action<
     const { review, product } = await loadReview(tx, input.reviewId);
     if (review.studentId !== policy.studentId)
       throw new ForbiddenError("You can only delete your own review.", "ownership_mismatch");
-    await tx.delete(schema.productReview).where(eq(schema.productReview.id, review.id));
+    const [row] = await tx
+      .update(schema.productReview)
+      .set({ deletedAt: new Date() })
+      .where(eq(schema.productReview.id, review.id))
+      .returning();
     await enqueueStudentRecompute(product.ownerStudentId, tx);
-    return result(product, review.id, review, null);
+    return result(product, review.id, review, row ?? null);
+  },
+);
+
+/** Undo a review delete (own review only). */
+export const restoreReviewAction = action<
+  typeof productReviewTargetSchema,
+  { readonly studentId: string },
+  Result
+>(
+  {
+    key: "product.review_restore",
+    module: "products",
+    policy: ownReviewPolicy,
+    audit: audit("product.review_restore", "product_review"),
+  },
+  productReviewTargetSchema,
+  async ({ input, policy, tx }) => {
+    const { review, product } = await loadReview(tx, input.reviewId, "deleted");
+    if (review.studentId !== policy.studentId)
+      throw new ForbiddenError("You can only restore your own review.", "ownership_mismatch");
+    const [row] = await tx
+      .update(schema.productReview)
+      .set({ deletedAt: null })
+      .where(eq(schema.productReview.id, review.id))
+      .returning();
+    await enqueueStudentRecompute(product.ownerStudentId, tx);
+    return result(product, review.id, review, row ?? null);
   },
 );
 
@@ -389,6 +437,7 @@ export const reportProductAction = action<typeof productReportSchema, EngagerPol
           and(
             eq(schema.productReview.id, reviewId),
             eq(schema.productReview.productId, policy.product.id),
+            isNull(schema.productReview.deletedAt),
           ),
         );
       if (!review) throw new NotFoundError("Review not found.");
@@ -543,6 +592,7 @@ export async function getProductEngagement(
       .where(
         and(
           eq(schema.productReview.productId, product.id),
+          isNull(schema.productReview.deletedAt),
           seesHidden ? undefined : isNull(schema.productReview.hiddenAt),
         ),
       )
@@ -606,29 +656,22 @@ export async function listOpenProductReports(
       reason: schema.productReport.reason,
       note: schema.productReport.note,
       createdAt: schema.productReport.createdAt,
+      reviewBody: schema.productReview.body,
     })
     .from(schema.productReport)
     .innerJoin(schema.product, eq(schema.product.id, schema.productReport.productId))
     .innerJoin(schema.student, eq(schema.student.id, schema.product.ownerStudentId))
+    .leftJoin(schema.productReview, eq(schema.productReview.id, schema.productReport.reviewId))
     .where(
       and(
         isNull(schema.productReport.resolvedAt),
         isNull(schema.product.deletedAt),
+        // A report about a review its author deleted waits until the review is restored.
+        isNull(schema.productReview.deletedAt),
         eq(schema.student.campusId, campusId),
       ),
     )
     .orderBy(asc(schema.productReport.createdAt))
     .limit(200);
-  const reviewIds = rows.map((r) => r.reviewId).filter((id): id is string => id !== null);
-  const reviews = reviewIds.length
-    ? await db
-        .select({ id: schema.productReview.id, body: schema.productReview.body })
-        .from(schema.productReview)
-        .where(inArray(schema.productReview.id, reviewIds))
-    : [];
-  const bodies = new Map(reviews.map((r) => [r.id, r.body]));
-  return rows.map((row) => ({
-    ...row,
-    reviewBody: row.reviewId ? (bodies.get(row.reviewId) ?? null) : null,
-  }));
+  return rows;
 }

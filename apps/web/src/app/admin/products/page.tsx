@@ -4,9 +4,15 @@ import { scopeFor } from "@campus-msot/core/authz";
 import { listOpenProductReports } from "@campus-msot/core/products";
 
 import { ResolveReportForm } from "@/components/products/product-engagement-forms";
+import { RestoreProductForm } from "@/components/products/product-forms";
 import { ProductFilterForm, ProductGrid } from "@/components/products/product-views";
 import { Notice } from "@/components/ui/notice";
-import { loadProductList, productFilters, type ProductSearchParams } from "@/lib/products-page";
+import {
+  loadProductList,
+  productFilters,
+  undoTarget,
+  type ProductSearchParams,
+} from "@/lib/products-page";
 import { checkAdminZoneAccess } from "@/lib/zone-guards";
 
 export const metadata = { title: "Products · Campus Admin" };
@@ -28,6 +34,7 @@ export default async function AdminProductsPage({
   if (!access.allowed) return null;
   const params = await searchParams;
   const mine = params.mine === "1";
+  const undoId = undoTarget(params.undo);
   const scope = await scopeFor(access.data.viewer, "products", "read");
   const ownCampusId = scope.campusIds === "all" ? undefined : scope.campusIds[0];
   const reports = await listOpenProductReports(scope);
@@ -44,10 +51,17 @@ export default async function AdminProductsPage({
           {access.data.campusName}.
         </p>
       </header>
-      {params.saved === "deleted" ? <Notice>Product deleted.</Notice> : null}
+      {params.saved === "deleted" ? (
+        <Notice>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>Product deleted.</span>
+            {undoId ? <RestoreProductForm id={undoId} zone="admin" /> : null}
+          </div>
+        </Notice>
+      ) : null}
       {params.saved === "report" ? <Notice>Report handled.</Notice> : null}
       <section id="reports" className="flex flex-col gap-3">
-        <h2 className="text-xl font-semibold">Open reports ({reports.length})</h2>
+        <h2 className="text-xl font-semibold tabular-nums">Open reports ({reports.length})</h2>
         {reports.length ? (
           <ul className="flex flex-col gap-3">
             {reports.map((report) => (

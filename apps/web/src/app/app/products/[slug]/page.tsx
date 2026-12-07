@@ -15,7 +15,7 @@ import { ProductReviews } from "@/components/products/product-reviews";
 import { ProductDetailView } from "@/components/products/product-views";
 import { PermissionDenied } from "@/components/ui/feedback";
 import { Notice } from "@/components/ui/notice";
-import { productDetailImageUrls } from "@/lib/products-page";
+import { productDetailImageUrls, undoTarget } from "@/lib/products-page";
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = { title: "Product", robots: { index: false, follow: false } };
@@ -23,7 +23,8 @@ export const metadata: Metadata = { title: "Product", robots: { index: false, fo
 const SAVED: Readonly<Record<string, string>> = {
   updated: "Product saved.",
   review: "Review saved.",
-  review_deleted: "Review deleted.",
+  review_restored: "Review restored.",
+  restored: "Product restored.",
   reply: "Reply saved.",
   reported: "Thanks. The campus president will look at your report.",
 };
@@ -33,7 +34,7 @@ export default async function ProductPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ saved?: string }>;
+  searchParams: Promise<{ saved?: string; undo?: string }>;
 }) {
   const { slug } = await params;
   const access = await checkMemberZoneAccess(`/app/products/${slug}`);
@@ -48,7 +49,9 @@ export default async function ProductPage({
     getProductEngagement(scope, product),
   ]);
   const { isOwner } = productAccess(access.data.viewer, scope, product);
-  const saved = SAVED[(await searchParams).saved ?? ""];
+  const query = await searchParams;
+  const saved = SAVED[query.saved ?? ""];
+  const reviewDeleted = query.saved === "review_deleted";
   return (
     <div className="flex min-w-0 flex-col gap-5">
       <div className="flex flex-wrap justify-between gap-3">
@@ -70,6 +73,7 @@ export default async function ProductPage({
       <ProductReviews
         productId={product.id}
         engagement={engagement}
+        deletedReview={reviewDeleted ? { undoId: undoTarget(query.undo) } : undefined}
         viewer={{
           studentId: scope.ownStudentId ?? null,
           canEngage: canEngage(access.data.viewer, scope, product),

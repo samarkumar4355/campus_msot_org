@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 
+import { TAP_AREA } from "@/components/products/tap-area";
 import { Input, Select, Textarea } from "@/components/ui/fields";
 import { FormStatusMessage, SubmitButton } from "@/components/ui/form";
 import { fieldError, initialFormState, submittedValue, type FormState } from "@/lib/form-state";
@@ -10,6 +11,7 @@ import {
   deleteProductFormAction,
   productVisibilityFormAction,
   removeProductImageFormAction,
+  restoreProductFormAction,
   updateProductFormAction,
   uploadProductImageFormAction,
 } from "@/lib/product-actions";
@@ -183,7 +185,7 @@ export function ImageUploadForm({
         className="text-sm"
       />
       <div>
-        <SubmitButton variant="secondary" size="sm" loadingText="Uploading…">
+        <SubmitButton variant="secondary" size="sm" className={TAP_AREA} loadingText="Uploading…">
           Upload
         </SubmitButton>
       </div>
@@ -210,7 +212,7 @@ export function RemoveImageForm({
       <input type="hidden" name="zone" value={zone} />
       {screenshotId ? <input type="hidden" name="screenshotId" value={screenshotId} /> : null}
       <div>
-        <SubmitButton variant="ghost" size="sm" loadingText="Removing…">
+        <SubmitButton variant="ghost" size="sm" className={TAP_AREA} loadingText="Removing…">
           {label}
         </SubmitButton>
       </div>
@@ -235,7 +237,7 @@ export function VisibilityForm({
       <input type="hidden" name="zone" value={zone} />
       <input type="hidden" name="hidden" value={hidden ? "false" : "true"} />
       <div>
-        <SubmitButton variant="secondary" size="sm" loadingText="Saving…">
+        <SubmitButton variant="secondary" size="sm" className={TAP_AREA} loadingText="Saving…">
           {hidden ? "Show product again" : "Hide product"}
         </SubmitButton>
       </div>
@@ -251,8 +253,25 @@ export function DeleteProductForm({ id, zone }: { readonly id: string; readonly 
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="zone" value={zone} />
       <div>
-        <SubmitButton variant="danger" size="sm" loadingText="Deleting…">
+        <SubmitButton variant="danger" size="sm" className={TAP_AREA} loadingText="Deleting…">
           Delete product
+        </SubmitButton>
+      </div>
+    </form>
+  );
+}
+
+/** The Undo button shown after a product is deleted. */
+export function RestoreProductForm({ id, zone }: { readonly id: string; readonly zone: Zone }) {
+  const [state, formAction] = useActionState(restoreProductFormAction, initialFormState);
+  return (
+    <form action={formAction} className="flex flex-col gap-1">
+      <FormStatusMessage state={state} />
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="zone" value={zone} />
+      <div>
+        <SubmitButton variant="secondary" size="sm" className={TAP_AREA} loadingText="Restoring…">
+          Undo
         </SubmitButton>
       </div>
     </form>

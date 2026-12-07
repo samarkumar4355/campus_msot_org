@@ -14,7 +14,14 @@ import { isProductCategory, isProductStage } from "@/lib/product-labels";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export type ProductSearchParams = Promise<ProductFilterValues & { saved?: string; mine?: string }>;
+export type ProductSearchParams = Promise<
+  ProductFilterValues & { saved?: string; mine?: string; undo?: string }
+>;
+
+/** The id in `?undo=` after a delete, if it looks like one (the restore action checks the rest). */
+export function undoTarget(value?: string): string | null {
+  return value && UUID.test(value) ? value : null;
+}
 
 /** Query string → safe filters (unknown values are ignored, never passed to SQL). */
 export function productFilters(values: ProductFilterValues, mine = false): ProductFilters {

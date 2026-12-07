@@ -4,10 +4,16 @@ import { scopeFor } from "@campus-msot/core/authz";
 
 import type { Metadata } from "next";
 
+import { RestoreProductForm } from "@/components/products/product-forms";
 import { ProductFilterForm, ProductGrid } from "@/components/products/product-views";
 import { PermissionDenied } from "@/components/ui/feedback";
 import { Notice } from "@/components/ui/notice";
-import { loadProductList, productFilters, type ProductSearchParams } from "@/lib/products-page";
+import {
+  loadProductList,
+  productFilters,
+  undoTarget,
+  type ProductSearchParams,
+} from "@/lib/products-page";
 import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = { title: "Products", robots: { index: false, follow: false } };
@@ -22,6 +28,7 @@ export default async function ProductsPage({
   if (!access.allowed) return <PermissionDenied whoCanSee={access.whoCanSee} />;
   const params = await searchParams;
   const mine = params.mine === "1";
+  const undoId = undoTarget(params.undo);
   const scope = await scopeFor(access.data.viewer, "products", "read", { studentContext: true });
   const { products, campuses, imageUrls } = await loadProductList(
     scope,
@@ -38,7 +45,14 @@ export default async function ProductsPage({
           Add your product
         </Link>
       </header>
-      {params.saved === "deleted" ? <Notice>Product deleted.</Notice> : null}
+      {params.saved === "deleted" ? (
+        <Notice>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>Product deleted.</span>
+            {undoId ? <RestoreProductForm id={undoId} zone="app" /> : null}
+          </div>
+        </Notice>
+      ) : null}
       <nav aria-label="Whose products" className="flex gap-3">
         <Link
           aria-current={!mine ? "page" : undefined}

@@ -508,6 +508,7 @@ const MATRIX_ROWS: readonly AuthzMatrixRow[] = [
     "product.update",
     "product.visibility",
     "product.delete",
+    "product.restore",
     "product.image_upload",
     "product.image_remove",
   ].map((key) => ({
@@ -518,15 +519,19 @@ const MATRIX_ROWS: readonly AuthzMatrixRow[] = [
     notes:
       "Probe seeds the viewer's own product (students) or one on the admin's campus; HQ is view-only.",
   })),
-  ...["product.vote", "product.review_save", "product.review_delete", "product.report"].map(
-    (key) => ({
-      key,
-      kind: "action" as const,
-      module: "products" as const,
-      outcomes: OWN_HANDLE_OUTCOMES,
-      notes: "Students (and a president with a student record) on someone else's product.",
-    }),
-  ),
+  ...[
+    "product.vote",
+    "product.review_save",
+    "product.review_delete",
+    "product.review_restore",
+    "product.report",
+  ].map((key) => ({
+    key,
+    kind: "action" as const,
+    module: "products" as const,
+    outcomes: OWN_HANDLE_OUTCOMES,
+    notes: "Students (and a president with a student record) on someone else's product.",
+  })),
   {
     key: "product.review_reply",
     kind: "action",

@@ -19,6 +19,7 @@ const SAVED: Readonly<Record<string, string>> = {
   image: "Images updated.",
   visibility: "Visibility saved.",
   review: "Review visibility saved.",
+  restored: "Product restored.",
 };
 
 export default async function AdminProductPage({
