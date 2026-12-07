@@ -81,6 +81,19 @@ export const importRowAction = pgEnum("import_row_action", [
   "reject",
 ]);
 
+export const practiceContentStatus = pgEnum("practice_content_status", [
+  "draft",
+  "in_review",
+  "published",
+]);
+
+export const practiceContentLicence = pgEnum("practice_content_licence", [
+  "original",
+  "cc-by",
+  "licensed",
+  "other",
+]);
+
 /** plan.md §9.5 `platform_sync_state.status` / §12.6 data states (`not_linked` = no account row). */
 export const syncStatus = pgEnum("sync_status", [
   "pending_first_sync",

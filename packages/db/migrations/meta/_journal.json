@@ -302,6 +302,13 @@
       "when": 1796646380936,
       "tag": "0042_campus_manager_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1796647474779,
+      "tag": "0043_sloppy_hulk",
+      "breakpoints": true
     }
   ]
 }

@@ -41,6 +41,9 @@ export type EntityKey =
   | "club"
   | "club_membership"
   | "event"
+  | "practice_category"
+  | "practice_topic"
+  | "practice_content_version"
   | WorkEntityKey;
 
 /**
@@ -114,8 +117,9 @@ function field<K extends string>(
 /**
  * Field registry (plan.md §4.5, §10.4). Every column of the existing entities (`student`,
  * `student_profile`, `external_account`, `campus`) is registered with `maxAudience`,
- * `defaultAudience`, and `sensitive`. No field's maximum includes `anonymous`, except public
- * `campus` fields.
+ * `defaultAudience`, and `sensitive`. Only explicitly public fields, such as campus, event, and
+ * practice-category fields, have `anonymous` as their maximum audience. Practice topics remain
+ * private until published-only reads are implemented.
  */
 const WORK_ENTITIES: ReadonlySet<EntityKey> = new Set([
   "work_item",
@@ -825,6 +829,34 @@ export const FIELD_REGISTRY: Readonly<Record<EntityKey, readonly FieldDefinition
     ),
     ...["speakerConsent", "createdBy", "updatedBy", "createdAt", "updatedAt"].map((key) =>
       field("event", key, "campus_admin_student", "campus_admin_student", false, false),
+    ),
+  ],
+  practice_category: [
+    ...["id", "slug", "title", "displayOrder", "parentId"].map((key) =>
+      field("practice_category", key, "anonymous", "anonymous", false),
+    ),
+    ...["createdAt", "updatedAt"].map((key) =>
+      field("practice_category", key, "super_admin", "super_admin", false, false),
+    ),
+  ],
+  practice_topic: [
+    ...["id", "slug", "categoryId", "title", "summary", "bodyMd", "difficulty", "tags"].map((key) =>
+      field("practice_topic", key, "super_admin", "super_admin", false, false),
+    ),
+    ...[
+      "status",
+      "licence",
+      "sourceNote",
+      "ownerReviewedAt",
+      "ownerReviewedBy",
+      "publishedVersionId",
+      "createdAt",
+      "updatedAt",
+    ].map((key) => field("practice_topic", key, "super_admin", "super_admin", true, false)),
+  ],
+  practice_content_version: [
+    ...["id", "entityType", "entityId", "version", "body", "authorId", "createdAt"].map((key) =>
+      field("practice_content_version", key, "super_admin", "super_admin", true, false),
     ),
   ],
 };

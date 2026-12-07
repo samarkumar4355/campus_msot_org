@@ -26,7 +26,7 @@ export const PUBLIC_NAV: readonly NavItem[] = [
     label: "Practice",
     href: "/practice",
     status: "live",
-    deliveredBy: "Phase 5 (placeholder; full module deferred, prompts.md §12)",
+    deliveredBy: "Interview Practice (public track catalogue)",
   },
   { id: "events", label: "Events", href: "/events", status: "live", deliveredBy: "Phase 19" },
   { id: "blogs", label: "Blogs", href: "/blogs", status: "live", deliveredBy: "Blog" },
