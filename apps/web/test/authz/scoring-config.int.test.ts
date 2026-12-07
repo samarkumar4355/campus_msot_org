@@ -36,7 +36,7 @@ describe("scoring configuration", () => {
       await recomputeStudent(viewer.student!.id, "2026-12-01", tx, false);
       const scope = await scopeFor(viewer, "readiness", "read", { db: tx, studentContext: true });
       const result = await getOwnStudentReadiness(viewer, scope, tx);
-      expect(result.score?.areas).toHaveLength(7);
+      expect(result.score?.areas).toHaveLength(5);
       expect(
         findForbiddenKeys(result, [
           "campusRank",

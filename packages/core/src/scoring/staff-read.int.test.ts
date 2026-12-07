@@ -47,7 +47,7 @@ describe("staff readiness scope and export", () => {
         fixture.fixtures.stuG1.studentId!,
         tx,
       );
-      expect(adminDetail.score?.areas).toHaveLength(7);
+      expect(adminDetail.score?.areas).toHaveLength(5);
       expect(adminDetail).not.toHaveProperty("msotRank");
       await expect(
         getStaffStudentReadiness(admin, fixture.fixtures.stuJ1.studentId!, tx),

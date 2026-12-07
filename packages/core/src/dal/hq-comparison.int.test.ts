@@ -45,8 +45,7 @@ describe("HQ aggregate comparison", () => {
         hackathonPoints: 9,
         liveOpportunities: 1,
         verificationBacklog: 1,
-        cgpa: 7,
-        backlogsPct: 50,
+        sgpa: 7,
       });
       expect(rows[0]?.platforms.find((row) => row.platform === "leetcode")).toEqual({
         platform: "leetcode",
@@ -72,7 +71,7 @@ describe("HQ aggregate comparison", () => {
         students: 0,
         readiness: null,
         activationPct: null,
-        cgpa: null,
+        sgpa: null,
         leetcodeMedian: null,
         hackathonPoints: 0,
         liveOpportunities: 0,
@@ -97,7 +96,7 @@ describe("HQ aggregate comparison", () => {
         students: 1,
         readiness: 80,
         leetcodeMedian: 100,
-        cgpa: 8,
+        sgpa: 8,
         prsOpen: 1,
       });
       expect((await getHqComparison(f.hq, { ...filters, year: 3 }, db))[0]?.students).toBe(0);

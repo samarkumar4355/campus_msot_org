@@ -22,7 +22,8 @@ import {
   setOpportunityBookmarkAction,
 } from "./student";
 
-const NOW = new Date("2026-12-02T10:00:00+05:30");
+// Anchored to the real clock: bookmark checks use new Date(), so a fixed date expires.
+const NOW = new Date();
 const DAY_MS = 86_400_000;
 const at = (days: number) => new Date(NOW.getTime() + days * DAY_MS);
 
