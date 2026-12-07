@@ -230,3 +230,32 @@ describe("loadPublicEnv", () => {
     expect(env).toEqual({});
   });
 });
+
+describe("loadServerEnv: Supabase settings (ADR-0009)", () => {
+  const ref = "abcdefghij0123456789";
+
+  it("accepts dev/test project refs and storage settings outside production", () => {
+    const env = loadServerEnv({
+      DB_RESET_ALLOWED_PROJECTS: `${ref},zyxwvutsrq9876543210`,
+      SUPABASE_URL: `https://${ref}.supabase.co`,
+      SUPABASE_SERVICE_ROLE_KEY: "demo-key",
+    });
+    expect(env.DB_RESET_ALLOWED_PROJECTS).toBe(`${ref},zyxwvutsrq9876543210`);
+    expect(env.SUPABASE_URL).toBe(`https://${ref}.supabase.co`);
+  });
+
+  it("rejects malformed project refs and a non-HTTPS Supabase URL", () => {
+    const error = captureError(() =>
+      loadServerEnv({ DB_RESET_ALLOWED_PROJECTS: "short", SUPABASE_URL: "http://x.supabase.co" }),
+    );
+    expect(error.message).toContain("DB_RESET_ALLOWED_PROJECTS");
+    expect(error.message).toContain("SUPABASE_URL");
+  });
+
+  it("refuses a reset allowlist in production", () => {
+    const error = captureError(() =>
+      loadServerEnv({ ...productionEnv, DB_RESET_ALLOWED_PROJECTS: ref }),
+    );
+    expect(error.message).toContain("DB_RESET_ALLOWED_PROJECTS");
+  });
+});

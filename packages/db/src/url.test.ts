@@ -1,10 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { resetLocalDatabase } from "./reset";
 import {
+  allowedSupabaseProjects,
   assertLocalDisposableDatabase,
   describeDatabaseUrl,
   parseDatabaseUrl,
+  supabaseProjectRef,
   UnsafeDatabaseError,
 } from "./url";
 
@@ -16,7 +18,6 @@ describe("assertLocalDisposableDatabase (db:reset:local guard)", () => {
   it.each([
     ["localhost", "campus_msot_dev"],
     ["127.0.0.1", "campus_msot_test"],
-    ["db", "campus_msot_dev"],
     ["LOCALHOST", "x_test"],
   ])("accepts local host %s with disposable database %s", (host, db) => {
     expect(assertLocalDisposableDatabase(url(host, db)).database).toBe(db);
@@ -29,10 +30,11 @@ describe("assertLocalDisposableDatabase (db:reset:local guard)", () => {
     "localhost.evil.example",
     "campus-db.cloud-provider.example",
     "[::1]",
+    "db",
   ])("rejects non-local host %s", (host) => {
-    expect(() => assertLocalDisposableDatabase(url(host, "campus_msot_dev"))).toThrow(
-      /is not local/,
-    );
+    expect(() =>
+      assertLocalDisposableDatabase(url(host, "campus_msot_dev"), { allowedProjects: [] }),
+    ).toThrow(/is not local/);
   });
 
   it.each([
@@ -83,6 +85,63 @@ describe("assertLocalDisposableDatabase (db:reset:local guard)", () => {
     } catch (error) {
       expect((error as Error).message).not.toContain(SECRET);
     }
+  });
+});
+
+describe("Supabase dev/test projects (DB_RESET_ALLOWED_PROJECTS)", () => {
+  const DEV = "abcdefghij0123456789";
+  const PROD = "zyxwvutsrq9876543210";
+  const pooler = (ref: string, db: string) =>
+    `postgres://campus_owner.${ref}:${SECRET}@aws-0-ap-south-1.pooler.supabase.com:5432/${db}`;
+  const direct = (ref: string, db: string) =>
+    `postgres://campus_owner:${SECRET}@db.${ref}.supabase.co:5432/${db}`;
+
+  it("reads the project ref from a pooler user or a direct host", () => {
+    expect(supabaseProjectRef(parseDatabaseUrl(pooler(DEV, "x_dev")))).toBe(DEV);
+    expect(supabaseProjectRef(parseDatabaseUrl(direct(DEV, "x_dev")))).toBe(DEV);
+    expect(supabaseProjectRef(parseDatabaseUrl(url("prod.example.com", "x_dev")))).toBeUndefined();
+    expect(
+      supabaseProjectRef(parseDatabaseUrl(url(`db.${DEV}.supabase.co.evil.example`, "x_dev"))),
+    ).toBeUndefined();
+  });
+
+  it("parses the allowlist and ignores malformed refs", () => {
+    expect(allowedSupabaseProjects(` ${DEV}, nope ,${PROD}`)).toEqual([DEV, PROD]);
+    expect(allowedSupabaseProjects(undefined)).toEqual([]);
+  });
+
+  it.each([pooler, direct])("accepts an allowed project with a disposable database", (make) => {
+    expect(
+      assertLocalDisposableDatabase(make(DEV, "campus_msot_dev"), { allowedProjects: [DEV] })
+        .database,
+    ).toBe("campus_msot_dev");
+  });
+
+  it("rejects a project that is not listed", () => {
+    expect(() =>
+      assertLocalDisposableDatabase(pooler(PROD, "campus_msot_dev"), { allowedProjects: [DEV] }),
+    ).toThrow(/DB_RESET_ALLOWED_PROJECTS/);
+  });
+
+  it("ignores DB_RESET_ALLOWED_PROJECTS when NODE_ENV is production", () => {
+    vi.stubEnv("DB_RESET_ALLOWED_PROJECTS", DEV);
+    try {
+      expect(assertLocalDisposableDatabase(pooler(DEV, "campus_msot_dev")).database).toBe(
+        "campus_msot_dev",
+      );
+      vi.stubEnv("NODE_ENV", "production");
+      expect(() => assertLocalDisposableDatabase(pooler(DEV, "campus_msot_dev"))).toThrow(
+        /DB_RESET_ALLOWED_PROJECTS/,
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("still requires a disposable database name on an allowed project", () => {
+    expect(() =>
+      assertLocalDisposableDatabase(pooler(DEV, "postgres"), { allowedProjects: [DEV] }),
+    ).toThrow(/not disposable/);
   });
 });
 

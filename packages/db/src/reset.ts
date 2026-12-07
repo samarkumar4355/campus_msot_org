@@ -4,13 +4,13 @@ import { assertLocalDisposableDatabase, DISPOSABLE_DB_NAME, UnsafeDatabaseError 
 
 /**
  * Drop and recreate the `public` schema and the migrations-journal schema of a LOCAL, DISPOSABLE
- * database (G3). It never drops the database itself, roles or other databases. Run
+ * database (G3): loopback, or a Supabase dev/test project listed in DB_RESET_ALLOWED_PROJECTS. It never drops the database itself, roles or other databases. Run
  * `runMigrations` afterwards.
  *
  * Refuses (throws {@link UnsafeDatabaseError}) unless all of these hold:
  *  1. NODE_ENV is not `production`;
- *  2. the URL host is localhost, 127.0.0.1 or the Compose service `db`, with no redirecting query
- *     parameters;
+ *  2. the URL host is localhost or 127.0.0.1, or a Supabase project listed in
+ *     DB_RESET_ALLOWED_PROJECTS, with no redirecting query parameters;
  *  3. the URL database name ends in `_dev` or `_test`;
  *  4. the server confirms `current_database()` is that same disposable name.
  */

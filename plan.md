@@ -8,6 +8,10 @@
 | **Source of requirements** | *Master Planning Prompt: Campus MSOT Super Portal* (the "master prompt"), plus the legacy code at commit `9b79ad9` |
 | **Repository** | `campus_msot_org` (this repo) |
 
+> **Update 2026-12-07 (ADR-0009, prompts.md D-8):** Docker is removed. Database and file storage
+> are Supabase only and the web app is hosted on Vercel. Where this plan mentions Docker, Compose,
+> container images or Docker-based backups, ADR-0009 applies instead.
+
 **How to read this plan**
 
 - Requirements have stable IDs such as `AUTH-03` or `RDY-07` (see §3.3). Tasks in §16 and tests in §17 cite these IDs.

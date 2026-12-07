@@ -6,6 +6,23 @@
 | **Last updated**   | 2026-12-05 (Phase 25 Prompt 25.5 final audit)                                        |
 | **How to proceed** | Resolve the listed owner inputs and launch actions before staging/production deploy. |
 
+## Post-merge change: no Docker, Supabase + Vercel (2026-12-07, ADR-0009)
+
+Docker is removed for developers and users. Deleted: both compose files, `.dockerignore`, both
+Dockerfiles, `infra/`, `docs/production-local.md`, `scripts/backup/*`, `scripts/release/*`,
+`.github/workflows/release.yml` and the worker's Docker-only `standalone.mjs`. Database and file
+storage are Supabase only: one project per environment, each with an app database owned by
+`campus_owner` (`campus_msot_dev`, `campus_msot_test`), created by
+`packages/db/setup/roles-and-database.sql`. New env: `DB_RESET_ALLOWED_PROJECTS` (dev/test project
+refs the reset guard accepts; refused in production), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+New server-only helper `@campus-msot/core/storage` (`@supabase/supabase-js`). Web hosting is Vercel;
+the worker stays a plain Node process with its host still to be chosen. Development email uses
+native Mailpit. CI keeps throwaway Postgres/Mailpit service containers and drops image builds and
+backup-script checks. `pnpm perf` runs k6 natively. Setup: `docs/setup/supabase.md`,
+`docs/setup/vercel.md`. Open items: ADR-0009.
+
+Supabase projects are not created yet, so integration tests and e2e were not run for this change.
+
 ## Post-merge change: SGPA only (2026-12-07, merge of PR #1)
 
 Campus MSOT now keeps **SGPA per semester as the only academic mark**. Removed: 10th/12th %, CGPA,
@@ -18,7 +35,7 @@ hackathons 10.
 
 Checks on 2026-12-07: format, lint, typecheck, unit + DOM tests (974 passed) and build PASS.
 **Not run** (no Docker on the merge machine): integration (`*.int.test.ts`) and Playwright e2e.
-Run `docker compose up -d && pnpm test && pnpm e2e` before deploying.
+Run `pnpm test && pnpm e2e` (Supabase dev/test projects + `mailpit`) before deploying.
 
 Planned follow-ups (not yet built): campus manager (Tech Club president) enters SGPA for own
 campus while HQ becomes view-only except managing campus manager accounts; remove the

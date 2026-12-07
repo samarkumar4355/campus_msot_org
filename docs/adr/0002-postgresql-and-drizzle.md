@@ -15,9 +15,9 @@ multi-row transactions. The legacy MongoDB data is seed-only (OQ-16), so switchi
 
 - **PostgreSQL** as the only stateful system: application data, the job queue (pg-boss, ADR-0004) and
   search (`pg_trgm`, `tsvector`). Production: managed Postgres 16+ with point-in-time recovery.
-- **Local development uses PostgreSQL 17** (`postgres:17-alpine` in `docker-compose.yml`), with a
-  disposable `campus_msot_test` database for integration tests (`campus_msot_dev` for development).
-  CI uses the same image as a service container.
+- **Development uses Supabase Postgres** (amended by ADR-0009, 2026-12-07; originally a local
+  `postgres:17-alpine` container): a `campus_msot_dev` database in the dev project and a disposable
+  `campus_msot_test` database in the test project. CI uses a throwaway PostgreSQL 17 service.
 - **Drizzle ORM + drizzle-kit**, with SQL migrations checked into `packages/db` and reviewed like code.
 - Separate connection roles: `DATABASE_URL` (least-privilege runtime role `campus_app`: DML only, no
   DDL) and `DATABASE_URL_MIGRATOR` (owner role `campus_owner`, migrations only). Migration 0000 grants
