@@ -24,6 +24,11 @@ export const opportunityFieldsSchema = z
     subcategory: z.enum(OPPORTUNITY_SUBCATEGORIES).nullable(),
     title: z.string().trim().min(1).max(200),
     organiser: z.string().trim().min(1).max(200),
+    organiserType: z
+      .enum(["corporate", "university", "government", "community", "other"])
+      .nullable()
+      .optional(),
+    editionYear: z.number().int().min(2000).max(2100).nullable().optional(),
     descriptionMd: z.string().trim().min(1).max(20_000),
     applyUrl: httpsUrl,
     sourceUrl: optionalUrl,

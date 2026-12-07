@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { CodingHistoryChart } from "./coding-history-chart";
+
 import type { MemberCodingCard, StudentMemberProfile } from "@campus-msot/core/dal";
 
 import { DataStateBadge } from "@/components/ui/data-state-badge";
@@ -45,6 +47,11 @@ function codingFields(card: MemberCodingCard): readonly (readonly [string, strin
       ["Contests", metricText(card.contestsCount)],
       ["Badge", metricText(card.rankTitle)],
       ["Streak", metricText(card.streakCurrent)],
+      ["Max streak", metricText(card.streakMax)],
+      ["Global rank", metricText(card.globalRank)],
+      ["Active days", "Not available"],
+      ["Topic coverage", "Not available"],
+      ["Recent solved", "Not available"],
     ];
   }
   if (card.platform === "codeforces") {
@@ -52,8 +59,15 @@ function codingFields(card: MemberCodingCard): readonly (readonly [string, strin
       ["Rating", metricText(card.rating)],
       ["Max rating", metricText(card.maxRating)],
       ["Rank title", metricText(card.rankTitle)],
+      ["Global rank", metricText(card.globalRank)],
       ["Solved", metricText(card.solvedTotal)],
       ["Contests", metricText(card.contestsCount)],
+      ["Latest rating change", metricText(card.lastContestDelta)],
+      ["Current streak", metricText(card.streakCurrent)],
+      ["Max streak", metricText(card.streakMax)],
+      ["Active days", "Not available"],
+      ["Topic coverage", "Not available"],
+      ["Recent solved", "Not available"],
     ];
   }
   if (card.platform === "codechef") {
@@ -61,8 +75,14 @@ function codingFields(card: MemberCodingCard): readonly (readonly [string, strin
       ["Rating", metricText(card.rating)],
       ["Highest rating", metricText(card.maxRating)],
       ["Stars", card.stars === null ? "Not available" : `${card.stars} ★`],
+      ["Global rank", metricText(card.globalRank)],
       ["Solved", metricText(card.solvedTotal)],
       ["Contests", metricText(card.contestsCount)],
+      ["Current streak", metricText(card.streakCurrent)],
+      ["Max streak", metricText(card.streakMax)],
+      ["Active days", "Not available"],
+      ["Topic coverage", "Not available"],
+      ["Recent solved", "Not available"],
     ];
   }
   return [["Solved", metricText(card.solvedTotal)]];
@@ -195,6 +215,11 @@ export function StudentProfileView({ profile, asModal = false }: StudentProfileV
                   </dd>
                 </div>
               </dl>
+              {card.platform === "leetcode" ||
+              card.platform === "codeforces" ||
+              card.platform === "codechef" ? (
+                <CodingHistoryChart platform={card.platform} history={card.history} />
+              ) : null}
               {card.profileUrl ? (
                 <p className="mt-3 text-sm">
                   <SafeExternalLink href={card.profileUrl}>Open public profile</SafeExternalLink>
@@ -224,11 +249,11 @@ export function StudentProfileView({ profile, asModal = false }: StudentProfileV
         <dl className="my-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {(
             [
-              ["Total", ossMetrics?.totalQualifying],
-              ["Open", ossMetrics?.open],
-              ["Merged", ossMetrics?.merged],
+              ["Total PRs", ossMetrics?.totalQualifying],
+              ["Opened PRs", ossMetrics?.open],
+              ["Merged PRs", ossMetrics?.merged],
               ["Closed", ossMetrics?.closedUnmerged],
-              ["Repositories", ossMetrics?.reposCount],
+              ["PR Repositories", ossMetrics?.reposCount],
               ["Organisations", ossMetrics?.orgsCount],
             ] as const
           ).map(([label, val]) => (
@@ -240,6 +265,106 @@ export function StudentProfileView({ profile, asModal = false }: StudentProfileV
             </div>
           ))}
         </dl>
+
+        {openSource.publicProfile ? (
+          <div className="mb-4 rounded-control border border-border-subtle bg-surface p-4">
+            {openSource.publicProfile.status === "ok" ? (
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    {openSource.publicProfile.avatarUrl ? (
+                      <img
+                        src={openSource.publicProfile.avatarUrl}
+                        alt={`${openSource.handle ?? "GitHub"} avatar`}
+                        className="h-12 w-12 rounded-full border border-border-subtle object-cover"
+                      />
+                    ) : null}
+                    <div>
+                      <h3 className="text-sm font-semibold">Public GitHub Profile</h3>
+                      {openSource.publicProfile.bio ? (
+                        <p className="mt-1 text-sm text-text-muted">
+                          {openSource.publicProfile.bio}
+                        </p>
+                      ) : (
+                        <p className="mt-1 text-sm text-text-muted">No public bio.</p>
+                      )}
+                    </div>
+                  </div>
+                  <dl className="flex flex-wrap gap-4 text-sm">
+                    <div>
+                      <dt className="text-text-muted">Public repos</dt>
+                      <dd className="font-semibold tabular-nums">
+                        {metricText(openSource.publicProfile.publicReposCount)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-text-muted">Followers</dt>
+                      <dd className="font-semibold tabular-nums">
+                        {metricText(openSource.publicProfile.followers)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-text-muted">Following</dt>
+                      <dd className="font-semibold tabular-nums">
+                        {metricText(openSource.publicProfile.following)}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div>
+                  <h4 className="text-sm font-semibold">Public repositories</h4>
+                  {openSource.publicProfile.repos.length > 0 ? (
+                    <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                      {openSource.publicProfile.repos.map((repo) => (
+                        <li
+                          key={repo.id}
+                          className="rounded-control border border-border-subtle bg-card-bg p-3 text-sm"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <SafeExternalLink href={repo.htmlUrl}>{repo.name}</SafeExternalLink>
+                            <span className="text-xs text-text-muted tabular-nums">
+                              ★ {repo.stars} · Forks {repo.forks}
+                            </span>
+                          </div>
+                          {repo.description ? (
+                            <p className="mt-1 line-clamp-2 text-xs text-text-muted">
+                              {repo.description}
+                            </p>
+                          ) : null}
+                          {repo.language ? (
+                            <p className="mt-1 text-xs text-text-muted">{repo.language}</p>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-1 text-sm text-text-muted">No public repositories found.</p>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <p className="text-sm text-text-muted">
+                Public GitHub profile data is currently{" "}
+                {openSource.publicProfile.status === "rate_limited"
+                  ? "rate-limited by GitHub"
+                  : openSource.publicProfile.status === "not_found"
+                    ? "not found on GitHub"
+                    : "unavailable"}
+                .
+              </p>
+            )}
+          </div>
+        ) : null}
+
+        <div className="mb-4 rounded-control border border-border-subtle bg-surface p-3 text-sm">
+          <h3 className="font-semibold">Contribution heatmap</h3>
+          <p className="mt-1 text-text-muted">
+            {openSource.activity
+              ? `${openSource.activity.contributions365d} contributions in the last 365 days. Daily heatmap cells require synced GitHub GraphQL activity (unavailable via unauthenticated REST API).`
+              : "Contribution heatmap is unavailable without synced GitHub activity data."}
+          </p>
+        </div>
 
         {(openSource.topOrganisations.length > 0 || openSource.topRepositories.length > 0) && (
           <div className="mb-4 grid gap-4 sm:grid-cols-2">

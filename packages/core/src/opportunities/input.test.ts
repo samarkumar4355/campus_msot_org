@@ -7,6 +7,8 @@ export const validOpportunityFields: OpportunityFields = {
   subcategory: null,
   title: "DEMO Internship",
   organiser: "DEMO Team",
+  organiserType: null,
+  editionYear: null,
   descriptionMd: "A synthetic listing",
   applyUrl: "https://example.test/apply",
   sourceUrl: null,
