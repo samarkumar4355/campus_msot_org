@@ -2,10 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { NotFoundError, scopeFor } from "@campus-msot/core/authz";
-import { getProductBySlug, productAccess } from "@campus-msot/core/products";
+import {
+  canEngage,
+  getProductBySlug,
+  getProductEngagement,
+  productAccess,
+} from "@campus-msot/core/products";
 
 import type { Metadata } from "next";
 
+import { ProductReviews } from "@/components/products/product-reviews";
 import { ProductDetailView } from "@/components/products/product-views";
 import { PermissionDenied } from "@/components/ui/feedback";
 import { Notice } from "@/components/ui/notice";
@@ -14,7 +20,13 @@ import { checkMemberZoneAccess } from "@/lib/zone-guards";
 
 export const metadata: Metadata = { title: "Product", robots: { index: false, follow: false } };
 
-const SAVED: Readonly<Record<string, string>> = { updated: "Product saved." };
+const SAVED: Readonly<Record<string, string>> = {
+  updated: "Product saved.",
+  review: "Review saved.",
+  review_deleted: "Review deleted.",
+  reply: "Reply saved.",
+  reported: "Thanks. The campus president will look at your report.",
+};
 
 export default async function ProductPage({
   params,
@@ -31,7 +43,10 @@ export default async function ProductPage({
     if (error instanceof NotFoundError) notFound();
     throw error;
   });
-  const imageUrls = await productDetailImageUrls(product);
+  const [imageUrls, engagement] = await Promise.all([
+    productDetailImageUrls(product),
+    getProductEngagement(scope, product),
+  ]);
   const { isOwner } = productAccess(access.data.viewer, scope, product);
   const saved = SAVED[(await searchParams).saved ?? ""];
   return (
@@ -51,6 +66,16 @@ export default async function ProductPage({
         product={product}
         imageUrls={imageUrls}
         profileHref={(profileSlug) => `/app/students/${profileSlug}`}
+      />
+      <ProductReviews
+        productId={product.id}
+        engagement={engagement}
+        viewer={{
+          studentId: scope.ownStudentId ?? null,
+          canEngage: canEngage(access.data.viewer, scope, product),
+          isOwner,
+          profileHref: (profileSlug) => `/app/students/${profileSlug}`,
+        }}
       />
     </div>
   );

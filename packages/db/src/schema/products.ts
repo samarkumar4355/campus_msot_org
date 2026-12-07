@@ -31,6 +31,8 @@ export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 export const PRODUCT_STAGES = ["idea", "building", "beta", "launched"] as const;
 export type ProductStage = (typeof PRODUCT_STAGES)[number];
 export const PRODUCT_STATUSES = ["published", "hidden"] as const;
+export const PRODUCT_REPORT_REASONS = ["spam", "offensive", "fake", "other"] as const;
+export type ProductReportReason = (typeof PRODUCT_REPORT_REASONS)[number];
 export type ProductStatus = (typeof PRODUCT_STATUSES)[number];
 
 /**
@@ -129,5 +131,91 @@ export const productMember = pgTable(
     unique("product_member_student_key").on(t.productId, t.studentId),
     index("product_member_student_idx").on(t.studentId),
     check("product_member_role_check", sql`char_length(trim(${t.role})) BETWEEN 1 AND 60`),
+  ],
+);
+
+/** One vote per student per product: +1 or -1, changeable. */
+export const productVote = pgTable(
+  "product_vote",
+  {
+    id: idColumn(),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => product.id, { onDelete: "cascade" }),
+    studentId: uuid("student_id")
+      .notNull()
+      .references(() => student.id),
+    value: smallint("value").notNull(),
+    ...timestamps(),
+  },
+  (t) => [
+    unique("product_vote_student_key").on(t.productId, t.studentId),
+    check("product_vote_value_check", sql`${t.value} IN (-1, 1)`),
+  ],
+);
+
+/**
+ * One review per student per product (1-5 stars and text), editable. The owner may reply once
+ * (editable). The president of the owner's campus can hide a review.
+ */
+export const productReview = pgTable(
+  "product_review",
+  {
+    id: idColumn(),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => product.id, { onDelete: "cascade" }),
+    studentId: uuid("student_id")
+      .notNull()
+      .references(() => student.id),
+    rating: smallint("rating").notNull(),
+    body: text("body").notNull(),
+    reply: text("reply"),
+    repliedAt: timestamptz("replied_at"),
+    hiddenAt: timestamptz("hidden_at"),
+    hiddenBy: uuid("hidden_by").references(() => user.id),
+    ...timestamps(),
+  },
+  (t) => [
+    unique("product_review_student_key").on(t.productId, t.studentId),
+    index("product_review_product_idx").on(t.productId, t.createdAt),
+    check("product_review_rating_check", sql`${t.rating} BETWEEN 1 AND 5`),
+    check("product_review_body_check", sql`char_length(trim(${t.body})) BETWEEN 1 AND 2000`),
+    check(
+      "product_review_reply_check",
+      sql`${t.reply} IS NULL OR char_length(trim(${t.reply})) BETWEEN 1 AND 2000`,
+    ),
+  ],
+);
+
+/** A student's report on a product or one of its reviews, for the owner's campus president. */
+export const productReport = pgTable(
+  "product_report",
+  {
+    id: idColumn(),
+    productId: uuid("product_id")
+      .notNull()
+      .references(() => product.id, { onDelete: "cascade" }),
+    reviewId: uuid("review_id").references(() => productReview.id, { onDelete: "cascade" }),
+    reporterStudentId: uuid("reporter_student_id")
+      .notNull()
+      .references(() => student.id),
+    reason: text("reason").$type<ProductReportReason>().notNull(),
+    note: text("note"),
+    resolvedAt: timestamptz("resolved_at"),
+    resolvedBy: uuid("resolved_by").references(() => user.id),
+    resolution: text("resolution").$type<"hidden" | "dismissed">(),
+    ...timestamps(),
+  },
+  (t) => [
+    index("product_report_open_idx")
+      .on(t.productId)
+      .where(sql`${t.resolvedAt} IS NULL`),
+    check("product_report_reason_check", sql`${t.reason} IN ('spam','offensive','fake','other')`),
+    check("product_report_note_check", sql`${t.note} IS NULL OR char_length(${t.note}) <= 500`),
+    check(
+      "product_report_resolution_check",
+      sql`(${t.resolvedAt} IS NULL) = (${t.resolution} IS NULL) AND (${t.resolution} IS NULL OR ${t.resolution} IN ('hidden','dismissed'))`,
+    ),
   ],
 );

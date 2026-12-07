@@ -7,7 +7,7 @@ import { scoringAsOfDate } from "./as-of";
 import { computeReadiness } from "./engine";
 
 import type { ScoringConfig } from "./config";
-import type { HackathonInput, ScoringInputs, SourceState } from "./types";
+import type { HackathonInput, ProjectInput, ScoringInputs, SourceState } from "./types";
 
 const ratingPlatforms = ["leetcode", "codeforces", "codechef"] as const;
 export async function loadScoringInputs(
@@ -35,7 +35,7 @@ export async function loadScoringInputs(
     .limit(1);
   if (!student) throw new NotFoundError("Active student not found.");
   const id = studentId;
-  const [semesters, accounts, metrics, activity, work, externalPrs] = await Promise.all([
+  const [semesters, accounts, metrics, activity, work, externalPrs, products] = await Promise.all([
     db
       .select({ sgpa: schema.semesterResult.sgpa })
       .from(schema.semesterResult)
@@ -116,6 +116,20 @@ export async function loadScoringInputs(
           sql`lower(${schema.ghOwner.login}) <> lower(${schema.externalAccount.handle})`,
         ),
       ),
+    // Products count as projects too (hidden ones included; only deletion removes them).
+    db
+      .select({
+        sourceWorkItemId: schema.product.sourceWorkItemId,
+        liveUrl: schema.product.liveUrl,
+        stage: schema.product.stage,
+        reviews:
+          sql<number>`(select count(*) from ${schema.productReview} where ${schema.productReview.productId} = ${schema.product.id} and ${schema.productReview.studentId} <> ${schema.product.ownerStudentId})`.mapWith(
+            Number,
+          ),
+      })
+      .from(schema.product)
+      .where(and(eq(schema.product.ownerStudentId, id), isNull(schema.product.deletedAt)))
+      .orderBy(schema.product.id),
   ]);
   const accountState = (platform: string): SourceState => {
     const account = accounts.find((row) => row.platform === platform);
@@ -173,15 +187,22 @@ export async function loadScoringInputs(
     platformRatings: ratings,
     // Projects score on what the student submits: a live link and evidence of real users. A
     // legacy mentor review, where one exists, still supplies its rating and checks.
-    projects: verifiedWork
-      .filter((row) => row.item.kind === "project" && row.project !== null)
-      .map((row) => ({
-        mentorRating: row.review?.mentorRating ?? 0,
-        liveLinkOk: row.review?.liveLinkOk ?? row.project!.liveUrl.length > 0,
-        realUsersConfirmed:
-          row.review?.realUsersConfirmed ??
-          (row.project!.hasRealUsers && Boolean(row.project!.realUsersEvidence?.trim())),
-      })),
+    projects: withProducts(
+      verifiedWork
+        .filter((row) => row.item.kind === "project" && row.project !== null)
+        .map((row) => ({
+          workItemId: row.item.id,
+          input: {
+            mentorRating: row.review?.mentorRating ?? 0,
+            liveLinkOk: row.review?.liveLinkOk ?? row.project!.liveUrl.length > 0,
+            realUsersConfirmed:
+              row.review?.realUsersConfirmed ??
+              (row.project!.hasRealUsers && Boolean(row.project!.realUsersEvidence?.trim())),
+          },
+        })),
+      products,
+      config,
+    ),
     github: {
       state: activity[0]?.contributions365d == null ? "failed" : accountState("github"),
     },
@@ -244,4 +265,43 @@ export async function previewScoringConfig(
     movements[key] = (movements[key] ?? 0) + 1;
   }
   return { sampleSize: students.length, distribution, movements };
+}
+
+/** A launched product with this many reviews from other students counts as having real users. */
+export const PRODUCT_REAL_USERS_REVIEWS = 3;
+
+/**
+ * Add products to the project pool. A product published from a project counts once: the better of
+ * the two entries replaces the project.
+ */
+function withProducts(
+  projects: readonly { readonly workItemId: string; readonly input: ProjectInput }[],
+  products: readonly {
+    readonly sourceWorkItemId: string | null;
+    readonly liveUrl: string | null;
+    readonly stage: string;
+    readonly reviews: number;
+  }[],
+  config: ScoringConfig,
+): ProjectInput[] {
+  const weights = config.projectsGithub.perProject;
+  const points = (p: ProjectInput) =>
+    weights.mentorRating * (p.mentorRating / config.projectsGithub.mentorRatingMax) +
+    weights.liveLink * Number(p.liveLinkOk) +
+    weights.realUsers * Number(p.realUsersConfirmed);
+  const pool = new Map(projects.map((p) => [p.workItemId, p.input]));
+  const extra: ProjectInput[] = [];
+  for (const product of products) {
+    const entry: ProjectInput = {
+      mentorRating: 0,
+      liveLinkOk: Boolean(product.liveUrl),
+      realUsersConfirmed:
+        product.stage === "launched" && product.reviews >= PRODUCT_REAL_USERS_REVIEWS,
+    };
+    const linked = product.sourceWorkItemId ? pool.get(product.sourceWorkItemId) : undefined;
+    if (linked && product.sourceWorkItemId) {
+      if (points(entry) > points(linked)) pool.set(product.sourceWorkItemId, entry);
+    } else extra.push(entry);
+  }
+  return [...pool.values(), ...extra];
 }

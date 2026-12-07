@@ -37,6 +37,7 @@ import {
 } from "../authz";
 import { findCampusAdminGrant } from "../authz/scope";
 import { assertValidScope } from "../dal";
+import { enqueueStudentRecompute } from "../scoring/recompute";
 import { removeFiles, signedFileUrl, uploadFile } from "../storage";
 import {
   PRODUCT_LIMITS,
@@ -51,6 +52,7 @@ import {
 } from "./input";
 
 export * from "./input";
+export * from "./engagement";
 export type { ProductCategory, ProductStage, ProductStatus } from "@campus-msot/db";
 
 // Products: what students built, shown to every signed-in member across campuses. Published on
@@ -80,6 +82,11 @@ export interface ProductCard {
   readonly campusId: string;
   readonly campusName: string;
   readonly createdAt: Date;
+  /** Upvotes minus downvotes. */
+  readonly score: number;
+  /** Visible reviews (not hidden by a president) and their average rating. */
+  readonly reviewCount: number;
+  readonly averageRating: number | null;
 }
 
 export interface ProductScreenshot {
@@ -114,7 +121,25 @@ export interface ProductFilters {
   readonly tag?: string;
   /** Only the viewer's own products. */
   readonly mine?: boolean;
+  readonly sort?: ProductSort;
 }
+
+export const PRODUCT_SORTS = ["newest", "top", "reviewed"] as const;
+export type ProductSort = (typeof PRODUCT_SORTS)[number];
+
+const scoreSql =
+  sql<number>`(select coalesce(sum(${schema.productVote.value}), 0) from ${schema.productVote} where ${schema.productVote.productId} = ${schema.product.id})`.mapWith(
+    Number,
+  );
+const reviewCountSql =
+  sql<number>`(select count(*) from ${schema.productReview} where ${schema.productReview.productId} = ${schema.product.id} and ${schema.productReview.hiddenAt} is null)`.mapWith(
+    Number,
+  );
+const averageRatingSql = sql<
+  number | null
+>`(select round(avg(${schema.productReview.rating}), 1) from ${schema.productReview} where ${schema.productReview.productId} = ${schema.product.id} and ${schema.productReview.hiddenAt} is null)`.mapWith(
+  (value: string | null) => (value === null ? null : Number(value)),
+);
 
 const cardColumns = {
   id: schema.product.id,
@@ -132,6 +157,9 @@ const cardColumns = {
   campusId: schema.student.campusId,
   campusName: schema.campus.name,
   createdAt: schema.product.createdAt,
+  score: scoreSql,
+  reviewCount: reviewCountSql,
+  averageRating: averageRatingSql,
 };
 
 function assertReadScope(scope: Scope): void {
@@ -169,7 +197,7 @@ function baseQuery(db: Executor) {
     .leftJoin(schema.studentProfile, eq(schema.studentProfile.studentId, schema.student.id));
 }
 
-/** Every campus's products, newest first. */
+/** Every campus's products: newest first, by score ("top") or by review count. */
 export async function listProducts(
   scope: Scope,
   filters: ProductFilters = {},
@@ -198,7 +226,14 @@ export async function listProducts(
           : undefined,
       ),
     )
-    .orderBy(desc(schema.product.createdAt))
+    .orderBy(
+      ...(filters.sort === "top"
+        ? [desc(scoreSql)]
+        : filters.sort === "reviewed"
+          ? [desc(reviewCountSql)]
+          : []),
+      desc(schema.product.createdAt),
+    )
     .limit(100);
 }
 
@@ -569,6 +604,7 @@ export const createProductAction = action<typeof productCreateSchema, OwnerPolic
       await tx
         .insert(schema.productMember)
         .values(members.map((m) => ({ ...m, productId: row.id })));
+    await enqueueStudentRecompute(policy.studentId, tx);
     return {
       id: row.id,
       slug: row.slug,
@@ -601,6 +637,7 @@ export const updateProductAction = action<typeof productUpdateSchema, EditorPoli
       await tx
         .insert(schema.productMember)
         .values(members.map((m) => ({ ...m, productId: row.id })));
+    await enqueueStudentRecompute(row.ownerStudentId, tx);
     return {
       id: row.id,
       slug: row.slug,
@@ -671,6 +708,7 @@ export const deleteProductAction = action<typeof productTargetSchema, EditorPoli
       .where(eq(schema.product.id, before.id))
       .returning();
     if (!row) throw new Error("Product delete returned no row.");
+    await enqueueStudentRecompute(row.ownerStudentId, tx);
     return { id: row.id, slug: row.slug, campusId: policy.campusId, before, after: row };
   },
 );

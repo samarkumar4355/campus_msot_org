@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { PRODUCT_CATEGORIES, PRODUCT_STAGES } from "@campus-msot/db";
+import { PRODUCT_CATEGORIES, PRODUCT_REPORT_REASONS, PRODUCT_STAGES } from "@campus-msot/db";
 
 import { PROFILE_SLUG_PATTERN } from "../profiles/slug";
 import { safeHttpsUrlSchema } from "../validation/url";
@@ -67,4 +67,39 @@ export const productImageSchema = z.strictObject({
 export const productImageRemoveSchema = z.strictObject({
   id: z.uuid(),
   screenshotId: z.uuid().nullish(),
+});
+
+export const productVoteSchema = z.strictObject({
+  id: z.uuid(),
+  /** 0 removes the viewer's vote. */
+  value: z.union([z.literal(-1), z.literal(0), z.literal(1)]),
+});
+export const productReviewSaveSchema = z.strictObject({
+  id: z.uuid(),
+  rating: z.coerce.number().int().min(1, "Choose 1 to 5 stars.").max(5, "Choose 1 to 5 stars."),
+  body: text(2000, "Write your review."),
+});
+export const productReviewTargetSchema = z.strictObject({ reviewId: z.uuid() });
+export const productReviewReplySchema = z.strictObject({
+  reviewId: z.uuid(),
+  reply: text(2000, "Write your reply."),
+});
+export const productReviewVisibilitySchema = z.strictObject({
+  reviewId: z.uuid(),
+  hidden: z.boolean(),
+});
+export const productReportSchema = z.strictObject({
+  id: z.uuid(),
+  reviewId: z.uuid().nullish(),
+  reason: z.enum(PRODUCT_REPORT_REASONS, "Choose a reason."),
+  note: z
+    .string()
+    .trim()
+    .max(500, "Use at most 500 characters.")
+    .nullish()
+    .transform((value) => value || null),
+});
+export const productReportResolveSchema = z.strictObject({
+  reportId: z.uuid(),
+  resolution: z.enum(["hidden", "dismissed"]),
 });
