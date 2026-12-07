@@ -41,6 +41,8 @@ jobs:
     env:
       CAMPUS_OWNER_PASSWORD: campus_owner_ci_only
       CAMPUS_APP_PASSWORD: campus_app_ci_only
+      DATABASE_URL: postgres://campus_app:campus_app_ci_only@localhost:5432/campus_msot_test
+      DATABASE_URL_MIGRATOR: postgres://campus_owner:campus_owner_ci_only@localhost:5432/campus_msot_test
       TEST_DATABASE_URL: postgres://campus_app:campus_app_ci_only@localhost:5432/campus_msot_test
       TEST_DATABASE_URL_MIGRATOR: postgres://campus_owner:campus_owner_ci_only@localhost:5432/campus_msot_test
     steps:
