@@ -6,6 +6,25 @@
 | **Last updated**   | 2026-12-05 (Phase 25 Prompt 25.5 final audit)                                        |
 | **How to proceed** | Resolve the listed owner inputs and launch actions before staging/production deploy. |
 
+## Post-merge change: SGPA only (2026-12-07, merge of PR #1)
+
+Campus MSOT now keeps **SGPA per semester as the only academic mark**. Removed: 10th/12th %, CGPA,
+active backlogs, attendance, MST/UT internals and the whole assessments module (tables, imports,
+grids, exports, routes, authz rows). Migration `0040_sgpa_only` drops `academic_profile`,
+`internal_assessment`, `assessment_type`, `assessment_score` and the `cs_fundamentals` /
+`communication_aptitude` readiness columns, and rewrites stored scoring configs. Readiness now has
+5 areas: academics 20 (average SGPA / 10), DSA 30, projects & GitHub 25, open source 15,
+hackathons 10.
+
+Checks on 2026-12-07: format, lint, typecheck, unit + DOM tests (974 passed) and build PASS.
+**Not run** (no Docker on the merge machine): integration (`*.int.test.ts`) and Playwright e2e.
+Run `docker compose up -d && pnpm test && pnpm e2e` before deploying.
+
+Planned follow-ups (not yet built): campus manager (Tech Club president) enters SGPA for own
+campus while HQ becomes view-only except managing campus manager accounts; remove the
+verification/approval steps; fees and phone private (student + HQ); president blogs; weekly
+presidents' meeting page; public SGPA / cross-campus leaderboards.
+
 ## Phase list
 
 | #   | Phase                                                      | Status   | Size |
@@ -24,7 +43,7 @@
 | 12  | GitHub integration and Open Source Tracker                 | **PASS** | L    |
 | 13  | Work items, verification queue and notifications           | **PASS** | L    |
 | 14  | Manual platform stats and programming leaderboards         | **PASS** | M    |
-| 15  | Academic records and assessment scores                     | PASS     | L    |
+| 15  | Academic records (SGPA only since 2026-12-07)              | PASS     | L    |
 | 16  | Readiness engine, configuration and ranks                  | **PASS** | L    |
 | 17  | Student dashboard and quarterly snapshots                  | **PASS** | M    |
 | 18  | Opportunities (manual)                                     | **PASS** | M    |

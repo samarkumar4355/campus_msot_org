@@ -5,6 +5,25 @@
 
 Branch `phase-15-progress`, HEAD `3bf9151c3bf4adc5bf3759652f371b02678f75d6`.
 
+## Post-merge change: SGPA only (2026-12-07, merge of PR #1)
+
+Campus MSOT now keeps **SGPA per semester as the only academic mark**. Removed: 10th/12th %, CGPA,
+active backlogs, attendance, MST/UT internals and the whole assessments module (tables, imports,
+grids, exports, routes, authz rows). Migration `0040_sgpa_only` drops `academic_profile`,
+`internal_assessment`, `assessment_type`, `assessment_score` and the `cs_fundamentals` /
+`communication_aptitude` readiness columns, and rewrites stored scoring configs. Readiness now has
+5 areas: academics 20 (average SGPA / 10), DSA 30, projects & GitHub 25, open source 15,
+hackathons 10.
+
+Checks on 2026-12-07: format, lint, typecheck, unit + DOM tests (974 passed) and build PASS.
+**Not run** (no Docker on the merge machine): integration (`*.int.test.ts`) and Playwright e2e.
+Run `docker compose up -d && pnpm test && pnpm e2e` before deploying.
+
+Planned follow-ups (not yet built): campus manager (Tech Club president) enters SGPA for own
+campus while HQ becomes view-only except managing campus manager accounts; remove the
+verification/approval steps; fees and phone private (student + HQ); president blogs; weekly
+presidents' meeting page; public SGPA / cross-campus leaderboards.
+
 ## 1. Architecture summary
 
 pnpm TypeScript (`strict`) monorepo targeting Node `>=22.13` and PostgreSQL `>=16` (local/CI PostgreSQL `17`):
