@@ -575,13 +575,15 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
     withAuthzRollback(async (tx) => {
       const world = await seedAuthzFixtures(tx);
       const studentId = world.fixtures.stuG1.studentId!;
-      await tx.insert(schema.academicProfile).values({
+      const [session] = await tx
+        .insert(schema.academicSession)
+        .values({ label: "MATRIX SGPA", startsOn: "2026-01-01", endsOn: "2026-12-31" })
+        .returning();
+      await tx.insert(schema.semesterResult).values({
         studentId,
-        cgpa: "8.25",
-        tenthPct: "73",
-        twelfthPct: "87",
-        activeBacklogs: 2,
-        attendancePct: "91",
+        sessionId: session!.id,
+        semesterNo: 1,
+        sgpa: "8.25",
         updatedBy: world.fixtures.sa.viewer.userId!,
       });
       for (const id of AUTHZ_FIXTURE_IDS) {
@@ -604,18 +606,18 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
           ACADEMIC_FORBIDDEN_KEYS[scope.audience],
           `academic record (${id})`,
         );
-        if (id === "presG") expect(result).toBeNull();
-        else expect(result).toHaveProperty("cgpa", "8.25");
+        if (id === "presG" || id === "caG") expect(result).toBeNull();
+        else expect(result).toEqual({ semesters: [expect.objectContaining({ sgpa: "8.25" })] });
       }
       for (const id of ["caG", "presG"] as const) {
-        const before = await tx.select().from(schema.academicProfile);
+        const before = await tx.select().from(schema.semesterResult);
         await expect(
           uploadStudentImportAction(
             {
               campusId: world.campuses.G.id,
               fileName: "academic.csv",
               bytes: new TextEncoder().encode(
-                `roll_no,cgpa\n${world.fixtures.stuG1.viewer.student!.rollNo},9\n`,
+                `roll_no,semester_no,sgpa\n${world.fixtures.stuG1.viewer.student!.rollNo},1,9\n`,
               ),
             },
             {
@@ -624,8 +626,8 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
               getViewer: () => Promise.resolve(world.fixtures[id].viewer),
             },
           ),
-        ).rejects.toMatchObject({ status: 403 });
-        expect(await tx.select().from(schema.academicProfile)).toEqual(before);
+        ).rejects.toMatchObject({ status: 422 });
+        expect(await tx.select().from(schema.semesterResult)).toEqual(before);
       }
     }));
   it("operational lists (21.3): real scopes, both CSV endpoints, academic redaction and audited campus tampering", () =>
@@ -2207,19 +2209,7 @@ describe("Authorization Matrix Harness (Prompt 5.5)", () => {
         .where(eq(schema.studentProfile.studentId, stuG1.studentId!));
       const slug = g1Profile!.profileSlug;
 
-      // Seed sensitive academic + review notes + verified & pending projects on stuG1.
-      await tx
-        .insert(schema.academicProfile)
-        .values({
-          studentId: stuG1.studentId!,
-          cgpa: "9.10",
-          tenthPct: "94",
-          twelfthPct: "95",
-          activeBacklogs: 0,
-          attendancePct: "96",
-          updatedBy: fixtureSet.fixtures.sa.viewer.userId!,
-        })
-        .onConflictDoNothing();
+      // Seed review notes + verified & pending projects on stuG1.
 
       const now = new Date();
       const [verifiedProj, pendingProj] = await tx

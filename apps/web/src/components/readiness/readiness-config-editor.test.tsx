@@ -36,12 +36,12 @@ describe("ReadinessConfigEditor", () => {
     activate.mockResolvedValue({ ok: false, message: "Activation stopped", reauth: false });
     render(<ReadinessConfigEditor versions={[draft]} />);
     fireEvent.change(screen.getByLabelText("academics"), { target: { value: "14" } });
-    fireEvent.change(screen.getByLabelText("dsa"), { target: { value: "21" } });
+    fireEvent.change(screen.getByLabelText("dsa"), { target: { value: "36" } });
     fireEvent.click(screen.getByRole("button", { name: "Activate" }));
     await waitFor(() => expect(activate).toHaveBeenCalledTimes(1));
     expect(save.mock.calls[0]?.[0]).toMatchObject({
       id: draft.id,
-      config: { weights: { academics: 14, dsa: 21 } },
+      config: { weights: { academics: 14, dsa: 36 } },
     });
     expect(save.mock.invocationCallOrder[0]).toBeLessThan(activate.mock.invocationCallOrder[0]!);
   });
@@ -50,7 +50,7 @@ describe("ReadinessConfigEditor", () => {
     expect(screen.getByRole("button", { name: "Save draft" })).toBeEnabled();
     const weight = screen.getByLabelText("academics");
     fireEvent.change(weight, { target: { value: "14" } });
-    expect(screen.getByTestId("weight-total")).toHaveTextContent("99");
+    expect(screen.getByTestId("weight-total")).toHaveTextContent("94");
     expect(screen.getByRole("button", { name: "Save draft" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Activate" })).toBeDisabled();
   });

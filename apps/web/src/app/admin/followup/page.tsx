@@ -1,5 +1,5 @@
-import { allowedKeysFor, ForbiddenError } from "@campus-msot/core/authz";
-import { getHqFieldAudiences, listBatches, listFollowup } from "@campus-msot/core/dal";
+import { ForbiddenError } from "@campus-msot/core/authz";
+import { listBatches, listFollowup } from "@campus-msot/core/dal";
 import { FOLLOWUP_LIST, FOLLOWUP_REASON_CODES } from "@campus-msot/core/list";
 
 import { FollowupView } from "@/components/admin/operational-views";
@@ -29,15 +29,6 @@ export default async function FollowupPage({ searchParams }: Props) {
   const query = FOLLOWUP_LIST.fromSearchParams(params);
   const data = await listFollowup(scope, query);
   const batches = await listBatches(scope);
-  const fields = allowedKeysFor("academic_profile", scope.audience, {
-    hqAudiences: await getHqFieldAudiences(),
-  });
-  const reasonCodes = FOLLOWUP_REASON_CODES.filter((code) =>
-    code === "active_backlogs"
-      ? fields.includes("activeBacklogs")
-      : code === "low_attendance"
-        ? fields.includes("attendancePct")
-        : true,
-  );
+  const reasonCodes = FOLLOWUP_REASON_CODES;
   return <FollowupView data={data} query={query} batches={batches} reasonCodes={reasonCodes} />;
 }

@@ -15,19 +15,9 @@ import { assertValidScope } from "../dal";
 import { getSetting } from "../settings";
 
 export interface AcademicRecordView {
-  readonly tenthPct?: string | null;
-  readonly twelfthPct?: string | null;
-  readonly cgpa?: string | null;
-  readonly activeBacklogs?: number | null;
-  readonly attendancePct?: string | null;
+  /** SGPA per semester: the only academic mark kept. */
   readonly semesters?: readonly Partial<
     Pick<typeof schema.semesterResult.$inferSelect, "semesterNo" | "sgpa" | "publishedOn">
-  >[];
-  readonly internals?: readonly Partial<
-    Pick<
-      typeof schema.internalAssessment.$inferSelect,
-      "semesterNo" | "kind" | "sequence" | "subject" | "score" | "maxScore" | "heldOn"
-    >
   >[];
 }
 
@@ -62,30 +52,6 @@ export async function getAcademicRecord(
     ...overrides,
     hqAudiences: overrides?.hqAudiences ?? (await getSetting(db, "privacy.fieldAudience")),
   };
-  const keys = allowedKeysFor("academic_profile", scope.audience, effectiveOverrides);
-  if (!keys.length) return null;
-  const [raw] = await db
-    .select({
-      tenthPct: schema.academicProfile.tenthPct,
-      twelfthPct: schema.academicProfile.twelfthPct,
-      cgpa: schema.academicProfile.cgpa,
-      activeBacklogs: schema.academicProfile.activeBacklogs,
-      attendancePct: schema.academicProfile.attendancePct,
-    })
-    .from(schema.academicProfile)
-    .where(eq(schema.academicProfile.studentId, studentId));
-  const summary = project(
-    raw ?? {
-      tenthPct: null,
-      twelfthPct: null,
-      cgpa: null,
-      activeBacklogs: null,
-      attendancePct: null,
-    },
-    "academic_profile",
-    scope.audience,
-    effectiveOverrides,
-  );
   const semesters = allowedKeysFor("semester_result", scope.audience, effectiveOverrides).length
     ? (
         await db
@@ -99,22 +65,6 @@ export async function getAcademicRecord(
           .orderBy(asc(schema.semesterResult.semesterNo))
       ).map((row) => project(row, "semester_result", scope.audience, effectiveOverrides))
     : undefined;
-  const internals = allowedKeysFor("internal_assessment", scope.audience, effectiveOverrides).length
-    ? (
-        await db
-          .select({
-            semesterNo: schema.internalAssessment.semesterNo,
-            kind: schema.internalAssessment.kind,
-            sequence: schema.internalAssessment.sequence,
-            subject: schema.internalAssessment.subject,
-            score: schema.internalAssessment.score,
-            maxScore: schema.internalAssessment.maxScore,
-            heldOn: schema.internalAssessment.heldOn,
-          })
-          .from(schema.internalAssessment)
-          .where(eq(schema.internalAssessment.studentId, studentId))
-          .orderBy(asc(schema.internalAssessment.semesterNo), asc(schema.internalAssessment.heldOn))
-      ).map((row) => project(row, "internal_assessment", scope.audience, effectiveOverrides))
-    : undefined;
-  return { ...summary, ...(semesters ? { semesters } : {}), ...(internals ? { internals } : {}) };
+  if (!semesters) return null;
+  return { semesters };
 }

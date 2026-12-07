@@ -316,23 +316,11 @@ function ownPayload(value: unknown): void {
   assertKeys(value.readiness, ["current", "snapshots"]);
   projectedRows(value.readiness.current, "readiness_score_current");
   projectedRows(value.readiness.snapshots, "readiness_snapshot_row");
-  assertKeys(value.academics, ["record", "assessments"]);
-  projectedRows(value.academics.assessments, "assessment_score");
+  assertKeys(value.academics, ["record"]);
   if (value.academics.record !== null) {
-    assertKeys(value.academics.record, [
-      "tenthPct",
-      "twelfthPct",
-      "cgpa",
-      "activeBacklogs",
-      "attendancePct",
-      "semesters",
-      "internals",
-    ]);
-    const record = value.academics.record;
-    for (const row of (record.semesters ?? []) as unknown[])
+    assertKeys(value.academics.record, ["semesters"]);
+    for (const row of (value.academics.record.semesters ?? []) as unknown[])
       assertKeys(row, ["semesterNo", "sgpa", "publishedOn"]);
-    for (const row of (record.internals ?? []) as unknown[])
-      assertKeys(row, ["semesterNo", "kind", "sequence", "subject", "score", "maxScore", "heldOn"]);
   }
 }
 

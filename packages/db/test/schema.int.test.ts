@@ -754,15 +754,12 @@ describe("plan.md §9.1 conventions", () => {
     );
     // Tables delivered through Phase 23.2; automated ingestion remains deferred.
     expect(rows.map((r) => r.t)).toEqual([
-      "academic_profile",
       "academic_session",
       "account",
       "achievement",
       "activation_token",
       "adapter_health",
       "allowed_email_domain",
-      "assessment_score",
-      "assessment_type",
       "audit_log",
       "batch",
       "batch_session_year",
@@ -788,7 +785,6 @@ describe("plan.md §9.1 conventions", () => {
       "handle_conflict",
       "import_job",
       "import_job_row",
-      "internal_assessment",
       "landing_card",
       "manual_stat_submission",
       "notification",

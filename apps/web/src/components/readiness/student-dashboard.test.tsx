@@ -54,13 +54,11 @@ describe("readiness visuals", () => {
           },
         })),
       },
-      assessments: [{ code: "dsa", name: "DSA", score: null, maxAtEntry: null, assessedOn: null }],
     };
     const { container } = render(<StudentDashboard readiness={readiness} detail />);
     for (const key of READINESS_AREAS)
       expect(screen.getAllByText(`No ${key} input yet`, { exact: false })).toHaveLength(2);
-    expect(screen.getAllByText("0.0 / 4.0")).toHaveLength(7);
-    expect(screen.getByText("Not attempted — 0 counted")).toBeInTheDocument();
+    expect(screen.getAllByText("0.0 / 4.0")).toHaveLength(5);
     expect(
       screen.getByText(
         "No snapshot yet. Your quarterly history will appear here after HQ takes a snapshot.",
@@ -72,10 +70,7 @@ describe("readiness visuals", () => {
     ["project", "/app/me/work/new?kind=project"],
     ["hackathon", "/app/me/work/new?kind=hackathon"],
     ["github", "/app/me/profile"],
-    ["dsa-assessment", "/app/me/readiness#test-coverage"],
-    ["dbms-assessment", "/app/me/readiness#test-coverage"],
-    ["communication", "/app/me/readiness#test-coverage"],
-    ["academics", "/app/me/readiness#test-coverage"],
+    ["academics", "/app/me/profile"],
   ])("%s links to an existing route", (key, href) => {
     expect(nextStepHref({ key, label: key, potentialGain: 1, actionability: 1, priority: 1 })).toBe(
       href,

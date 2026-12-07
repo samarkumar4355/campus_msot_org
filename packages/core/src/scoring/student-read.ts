@@ -1,4 +1,4 @@
-import { and, avg, desc, eq } from "drizzle-orm";
+import { and, avg, eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { campusCondition, getDb, schema, type Executor } from "@campus-msot/db";
@@ -12,10 +12,8 @@ export const READINESS_AREAS = [
   "academics",
   "dsa",
   "projectsGithub",
-  "csFundamentals",
   "openSource",
   "hackathons",
-  "communicationAptitude",
 ] as const satisfies readonly ReadinessArea[];
 
 const componentSchema = z.object({
@@ -67,16 +65,8 @@ export interface StudentScoreView {
   readonly areas: readonly StudentAreaView[];
   readonly nextSteps: readonly NextStep[];
 }
-export interface AssessmentCoverageView {
-  readonly code: string;
-  readonly name: string;
-  readonly score: number | null;
-  readonly maxAtEntry: number | null;
-  readonly assessedOn: string | null;
-}
 export interface StudentReadinessView {
   readonly score: StudentScoreView | null;
-  readonly assessments: readonly AssessmentCoverageView[];
 }
 
 type CurrentScore = typeof schema.readinessScoreCurrent.$inferSelect;
@@ -135,44 +125,12 @@ export async function getOwnStudentReadiness(
     .limit(1);
   if (!owner) throw new NotFoundError();
 
-  const [score, types, attempts] = await Promise.all([
-    db
-      .select()
-      .from(schema.readinessScoreCurrent)
-      .where(eq(schema.readinessScoreCurrent.studentId, studentId))
-      .limit(1),
-    db
-      .select({
-        id: schema.assessmentType.id,
-        code: schema.assessmentType.code,
-        name: schema.assessmentType.name,
-      })
-      .from(schema.assessmentType)
-      .where(eq(schema.assessmentType.active, true)),
-    db
-      .select({
-        typeId: schema.assessmentScore.assessmentTypeId,
-        score: schema.assessmentScore.score,
-        max: schema.assessmentScore.maxScoreAtEntry,
-        assessedOn: schema.assessmentScore.assessedOn,
-      })
-      .from(schema.assessmentScore)
-      .where(eq(schema.assessmentScore.studentId, studentId))
-      .orderBy(desc(schema.assessmentScore.assessedOn), desc(schema.assessmentScore.updatedAt)),
-  ]);
-  const latest = new Map<string, (typeof attempts)[number]>();
-  for (const attempt of attempts) latest.set(attempt.typeId, latest.get(attempt.typeId) ?? attempt);
-  const assessments = types.map((type) => {
-    const attempt = latest.get(type.id);
-    return {
-      code: type.code,
-      name: type.name,
-      score: attempt ? Number(attempt.score) : null,
-      maxAtEntry: attempt ? Number(attempt.max) : null,
-      assessedOn: attempt?.assessedOn ?? null,
-    };
-  });
-  if (!score[0]) return { score: null, assessments };
+  const score = await db
+    .select()
+    .from(schema.readinessScoreCurrent)
+    .where(eq(schema.readinessScoreCurrent.studentId, studentId))
+    .limit(1);
+  if (!score[0]) return { score: null };
   const config = await db
     .select({ config: schema.scoringConfigVersion.config })
     .from(schema.scoringConfigVersion)
@@ -195,10 +153,8 @@ export async function getOwnStudentReadiness(
       academics: avg(schema.readinessScoreCurrent.academics),
       dsa: avg(schema.readinessScoreCurrent.dsa),
       projectsGithub: avg(schema.readinessScoreCurrent.projectsGithub),
-      csFundamentals: avg(schema.readinessScoreCurrent.csFundamentals),
       openSource: avg(schema.readinessScoreCurrent.openSource),
       hackathons: avg(schema.readinessScoreCurrent.hackathons),
-      communicationAptitude: avg(schema.readinessScoreCurrent.communicationAptitude),
     })
     .from(schema.readinessScoreCurrent)
     .innerJoin(schema.student, eq(schema.student.id, schema.readinessScoreCurrent.studentId))
@@ -226,6 +182,5 @@ export async function getOwnStudentReadiness(
       averages?.total ? Number(averages.total) : null,
       areaAverages,
     ),
-    assessments,
   };
 }

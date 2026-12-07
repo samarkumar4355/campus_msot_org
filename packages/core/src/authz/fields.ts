@@ -22,9 +22,7 @@ export type EntityKey =
   | "enrolment"
   | "role_assignment"
   | "notification"
-  | "academic_profile"
   | "semester_result"
-  | "internal_assessment"
   | "platform_sync_state"
   | "coding_metrics_current"
   | "coding_metrics_history"
@@ -34,8 +32,6 @@ export type EntityKey =
   | "gh_pull_request"
   | "oss_metrics_current"
   | "github_activity_current"
-  | "assessment_type"
-  | "assessment_score"
   | "readiness_score_current"
   | "readiness_snapshot"
   | "readiness_snapshot_row"
@@ -133,31 +129,12 @@ const WORK_ENTITIES: ReadonlySet<EntityKey> = new Set([
 ]);
 
 export const FIELD_REGISTRY: Readonly<Record<EntityKey, readonly FieldDefinition[]>> = {
-  academic_profile: [
-    ...["cgpa", "activeBacklogs", "attendancePct"].map((key) =>
-      field("academic_profile", key, "campus_admin_staff", "campus_admin_staff", true),
-    ),
-    ...["tenthPct", "twelfthPct"].map((key) =>
-      field("academic_profile", key, "super_admin", "super_admin", true),
-    ),
-    ...["studentId", "asOf", "updatedBy", "createdAt", "updatedAt"].map((key) =>
-      field("academic_profile", key, "super_admin", "super_admin", true, false),
-    ),
-  ],
   semester_result: [
     ...["semesterNo", "sgpa", "publishedOn"].map((key) =>
       field("semester_result", key, "super_admin", "super_admin", true),
     ),
     ...["id", "studentId", "sessionId", "updatedBy", "createdAt", "updatedAt"].map((key) =>
       field("semester_result", key, "super_admin", "super_admin", true, false),
-    ),
-  ],
-  internal_assessment: [
-    ...["semesterNo", "kind", "sequence", "subject", "score", "maxScore", "heldOn"].map((key) =>
-      field("internal_assessment", key, "super_admin", "super_admin", true),
-    ),
-    ...["id", "studentId", "sessionId", "updatedBy", "createdAt", "updatedAt"].map((key) =>
-      field("internal_assessment", key, "super_admin", "super_admin", true, false),
     ),
   ],
   notification: [
@@ -651,30 +628,6 @@ export const FIELD_REGISTRY: Readonly<Record<EntityKey, readonly FieldDefinition
       field("github_activity_current", key, "members", "members", false, true),
     ),
   ],
-  assessment_type: [
-    ...["id", "code", "name", "maxScore", "scoreArea", "active"].map((key) =>
-      field("assessment_type", key, "members", "members", false, true),
-    ),
-    ...["createdAt", "updatedAt"].map((key) =>
-      field("assessment_type", key, "campus_admin_staff", "campus_admin_staff", false, false),
-    ),
-  ],
-  assessment_score: [
-    ...[
-      "id",
-      "studentId",
-      "assessmentTypeId",
-      "assessedOn",
-      "score",
-      "maxScoreAtEntry",
-      "source",
-    ].map((key) =>
-      field("assessment_score", key, "campus_admin_student", "campus_admin_student", true, true),
-    ),
-    ...["evaluatorUserId", "testAttemptId", "notes", "createdAt", "updatedAt"].map((key) =>
-      field("assessment_score", key, "campus_admin_student", "campus_admin_staff", true, false),
-    ),
-  ],
   readiness_score_current: [
     ...[
       "studentId",
@@ -683,10 +636,8 @@ export const FIELD_REGISTRY: Readonly<Record<EntityKey, readonly FieldDefinition
       "academics",
       "dsa",
       "projectsGithub",
-      "csFundamentals",
       "openSource",
       "hackathons",
-      "communicationAptitude",
       "category",
       "explanation",
       "batchRank",
@@ -736,10 +687,8 @@ export const FIELD_REGISTRY: Readonly<Record<EntityKey, readonly FieldDefinition
       "academics",
       "dsa",
       "projectsGithub",
-      "csFundamentals",
       "openSource",
       "hackathons",
-      "communicationAptitude",
       "category",
       "batchRank",
       "batchSize",

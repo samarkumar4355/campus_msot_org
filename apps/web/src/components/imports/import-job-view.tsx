@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ImportJobRowView, ImportJobView, ImportRowAction } from "@campus-msot/core/imports";
 
 import { AcademicImportConfirmForm } from "@/components/academics/academic-import-form";
-import { AssessmentImportConfirm } from "@/components/assessments/assessment-grid";
 import { ExportMenu } from "@/components/exports/export-menu";
 import { ImportConfirmForm, ImportSendActivationsForm } from "@/components/imports/import-forms";
 import { buttonClasses } from "@/components/ui/button";
@@ -45,21 +44,17 @@ function SavedNotice({
   saved,
   emails,
   academic,
-  assessment,
 }: {
   saved?: string;
   emails?: string;
   academic: boolean;
-  assessment: boolean;
 }) {
   if (saved === "applied") {
     return (
       <Notice>
-        {assessment
-          ? "Import applied. Assessment scores have been updated."
-          : academic
-            ? "Import applied. Academic records have been updated."
-            : "Import applied. The roster now has the new and updated students."}
+        {academic
+          ? "Import applied. SGPA has been updated."
+          : "Import applied. The roster now has the new and updated students."}
         {emails === "queued"
           ? " Activation emails are queued. Refresh to see delivery outcomes."
           : null}
@@ -159,13 +154,7 @@ export function ImportJobView({
           </Link>{" "}
           /{" "}
           <Link
-            href={
-              job.kind === "assessments"
-                ? `/${zone}/assessments`
-                : academic
-                  ? "/hq/academics/import"
-                  : `/${zone}/students/import`
-            }
+            href={academic ? "/hq/academics/import" : `/${zone}/students/import`}
             className="underline"
           >
             Import
@@ -179,12 +168,7 @@ export function ImportJobView({
         </p>
       </div>
 
-      <SavedNotice
-        saved={saved}
-        emails={emails}
-        academic={academic}
-        assessment={job.kind === "assessments"}
-      />
+      <SavedNotice saved={saved} emails={emails} academic={academic} />
       {job.status === "failed" || job.status === "expired" ? (
         <Notice tone="warning">{job.failureReason ?? "This import was not applied."}</Notice>
       ) : null}
@@ -220,9 +204,7 @@ export function ImportJobView({
                 {applicable} new and updated rows in one step. If anything fails, nothing is
                 changed. Rejected rows are never applied: fix them in your file and upload it again.
               </p>
-              {job.kind === "assessments" ? (
-                <AssessmentImportConfirm jobId={job.id} zone={zone} />
-              ) : academic ? (
+              {academic ? (
                 <AcademicImportConfirmForm jobId={job.id} />
               ) : (
                 <ImportConfirmForm zone={zone} jobId={job.id} createCount={s.createCount} />

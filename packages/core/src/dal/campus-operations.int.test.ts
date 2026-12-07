@@ -13,12 +13,7 @@ import { withRollback } from "@campus-msot/db/test-harness";
 import { writeAudit } from "../audit";
 import { ForbiddenError, getViewer, scopeFor } from "../authz";
 import { seedAuthzFixtures } from "../authz/testing";
-import {
-  AUDIT_EXPORT,
-  FOLLOWUP_EXPORT,
-  executeCsvExport,
-  parseExportSearchParams,
-} from "../exports";
+import { AUDIT_EXPORT, executeCsvExport, parseExportSearchParams } from "../exports";
 import { AUDIT_LIST, FOLLOWUP_LIST } from "../list";
 import { setSetting } from "../settings";
 import { listAuditCampusOptions, listAuditFeed } from "./audit-feed";
@@ -27,7 +22,6 @@ import { getOverviewActivity, getOverviewFollowup } from "./campus-overview";
 
 async function setup(db: Executor) {
   const world = await seedAuthzFixtures(db);
-  await db.update(schema.assessmentType).set({ active: false });
   const staff = await scopeFor(world.fixtures.caG.viewer, "students", "read", { db });
   const president = await scopeFor(world.fixtures.presG.viewer, "students", "read", { db });
   const hq = await scopeFor(world.fixtures.sa.viewer, "audit", "read", { db });
@@ -105,20 +99,13 @@ describe("campus operational lists", () => {
       );
       expect(result.rows.map((row) => row.id)).not.toContain(fixture.studentId);
     }));
-  it("returns all reason types on one row, identifies assessment types and platforms, and matches the overview", () =>
+  it("returns all reason types on one row, identifies platforms, and matches the overview", () =>
     withRollback(async (db) => {
       const { world, staff } = await setup(db);
       const student = await makeStudent(db, world.campuses.G.id, {
         status: "active",
         fullName: "DEMO Follow-up",
         createdAt: new Date(Date.now() - 31 * 86400000),
-      });
-      await db.insert(schema.assessmentType).values({
-        code: "demo_followup",
-        name: "DEMO mock interview",
-        maxScore: "100",
-        scoreArea: "communicationAptitude",
-        active: true,
       });
       const stale = await makeExternalAccount(db, student.id, {
         platform: "github",
@@ -129,12 +116,6 @@ describe("campus operational lists", () => {
         { externalAccountId: stale.id, status: "stale" },
         { externalAccountId: failed.id, status: "fetch_failed" },
       ]);
-      await db.insert(schema.academicProfile).values({
-        studentId: student.id,
-        activeBacklogs: 2,
-        attendancePct: "74.99",
-        updatedBy: world.fixtures.sa.userId!,
-      });
       // Inactive coding accounts do not satisfy the no-handle check.
       await db
         .update(schema.externalAccount)
@@ -150,17 +131,11 @@ describe("campus operational lists", () => {
       const page = await listFollowup(staff, FOLLOWUP_LIST.defaults(), db);
       const row = page.rows.find((entry) => entry.id === student.id);
       expect(row?.reasons.map((reason) => reason.code)).toEqual([
-        "active_backlogs",
         "inactive_30_days",
         "incomplete_profile",
-        "low_attendance",
-        "missing_assessment",
         "no_coding_handle",
         "stale_sync",
       ]);
-      expect(row?.reasons.find((reason) => reason.code === "missing_assessment")?.detail).toBe(
-        "demo_followup: DEMO mock interview",
-      );
       expect(row?.reasons.every((reason) => reason.nextStep.length > 10)).toBe(true);
       expect(page.rows.filter((entry) => entry.id === student.id)).toHaveLength(1);
       expect(page.total).toBe((await getOverviewFollowup(staff, undefined, db)).count);
@@ -176,80 +151,6 @@ describe("campus operational lists", () => {
       expect(refreshed.rows.find((entry) => entry.id === student.id)?.reasons).toContainEqual(
         expect.objectContaining({ code: "failed_sync", detail: "codeforces" }),
       );
-    }));
-
-  it("enforces staff/President/VP tiering, HQ and student narrowing, and the strict attendance boundary in lists and CSV", () =>
-    withRollback(async (db) => {
-      const { world, staff, president, hq } = await setup(db);
-      const id = world.fixtures.stuG1.studentId!;
-      await db
-        .insert(schema.academicProfile)
-        .values({
-          studentId: id,
-          activeBacklogs: 1,
-          attendancePct: "74.99",
-          updatedBy: world.fixtures.sa.userId!,
-        })
-        .onConflictDoUpdate({
-          target: schema.academicProfile.studentId,
-          set: { activeBacklogs: 1, attendancePct: "74.99" },
-        });
-      const academic = {
-        ...FOLLOWUP_LIST.defaults(),
-        filters: { reason: "low_attendance" as const },
-      };
-      expect((await listFollowup(staff, academic, db)).rows.map((row) => row.id)).toContain(id);
-      expect((await listFollowup(president, academic, db)).total).toBe(0);
-      const fixtureViewer = world.fixtures.presG.viewer;
-      if (!fixtureViewer.authenticated) throw new Error("Expected President fixture");
-      const vp = await scopeFor(
-        {
-          ...fixtureViewer,
-          grants: fixtureViewer.grants.map((grant) =>
-            grant.role === "campus_admin" ? { ...grant, title: "vice_president" as const } : grant,
-          ),
-        },
-        "students",
-        "read",
-        { db },
-      );
-      expect((await listFollowup(vp, academic, db)).total).toBe(0);
-      const csv = await executeCsvExport(
-        FOLLOWUP_EXPORT,
-        president,
-        parseExportSearchParams(FOLLOWUP_LIST, new URLSearchParams()),
-        db,
-      );
-      const content = await new Response(csv.stream).text();
-      expect(content).not.toMatch(/low_attendance|active_backlogs|74\.99/u);
-      await db.insert(schema.fieldVisibilityOverride).values({
-        studentId: id,
-        fieldKey: "academic_profile.attendancePct",
-        audience: "super_admin",
-      });
-      expect((await listFollowup(staff, academic, db)).total).toBe(0);
-      expect(
-        (
-          await listFollowup(
-            hq,
-            { ...academic, filters: { ...academic.filters, campusId: world.campuses.G.id } },
-            db,
-          )
-        ).rows.map((row) => row.id),
-      ).toContain(id);
-      await db
-        .delete(schema.fieldVisibilityOverride)
-        .where(eq(schema.fieldVisibilityOverride.studentId, id));
-      await setSetting(db, "privacy.fieldAudience", {
-        "academic_profile.attendancePct": "super_admin",
-      });
-      expect((await listFollowup(staff, academic, db)).total).toBe(0);
-      await setSetting(db, "privacy.fieldAudience", {});
-      await db
-        .update(schema.academicProfile)
-        .set({ attendancePct: "75" })
-        .where(eq(schema.academicProfile.studentId, id));
-      expect((await listFollowup(staff, academic, db)).total).toBe(0);
     }));
 
   it("filters and paginates scoped rows without counting another campus; rejects member and forged-campus reads", () =>

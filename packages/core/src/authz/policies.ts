@@ -221,15 +221,6 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
     allowedRoles: ["super_admin"],
     superAdminOnly: true,
   },
-  "assessments:read": {
-    module: "assessments",
-    allowedRoles: ["student", "campus_admin", "super_admin"],
-    requireOwnership: true,
-  },
-  "assessments:mutate": {
-    module: "assessments",
-    allowedRoles: ["campus_admin", "super_admin"],
-  },
   "readiness:read": {
     module: "readiness",
     allowedRoles: ["student", "campus_admin", "super_admin"],

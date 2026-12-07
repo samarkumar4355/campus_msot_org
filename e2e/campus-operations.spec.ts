@@ -89,12 +89,6 @@ test("follow-up reasons and CSV, read-only team, campus audit redaction, HQ filt
       isActive: true,
       reason: "admission",
     });
-    await db.insert(schema.academicProfile).values({
-      studentId: student.id,
-      activeBacklogs: 2,
-      attendancePct: "74.99",
-      updatedBy: admin.userId,
-    });
     const work = await db.transaction(async (tx) => {
       const [item] = await tx
         .insert(schema.workItem)
@@ -191,27 +185,28 @@ test("follow-up reasons and CSV, read-only team, campus audit redaction, HQ filt
       "0",
     );
     const preview = page.locator(`[data-followup-student="${student.id}"]`);
-    await expect(preview).toContainText("low_attendance");
+    await expect(preview).toContainText("no_coding_handle");
     await page.getByRole("link", { name: "View students needing follow-up" }).click();
     await expect(page).toHaveURL(/\/admin\/followup/u);
     const row = page.locator(`[data-followup-student="${student.id}"]`);
     await expect(row).toHaveCount(1);
-    await expect(row).toContainText("active_backlogs");
-    await expect(row).toContainText("low_attendance");
-    await expect(row).toContainText("Review attendance and agree an improvement plan.");
+    await expect(row).toContainText("no_coding_handle");
+    await expect(row).toContainText("Link a coding platform handle.");
+    await expect(row).not.toContainText(/active_backlogs|low_attendance/u);
     const followupCsv = await csvRequest(
       (await page.getByRole("link", { name: "Export follow-up CSV" }).getAttribute("href"))!,
     );
     expect(followupCsv.status()).toBe(200);
     const staffCsv = await followupCsv.text();
-    expect(staffCsv).toContain("low_attendance");
+    expect(staffCsv).toContain("no_coding_handle");
+    expect(staffCsv).not.toMatch(/active_backlogs|low_attendance/u);
     expect(staffCsv).not.toContain(remote.fullName);
     expect(staffCsv.split(student.fullName)).toHaveLength(2);
     await page
       .getByRole("combobox", { name: "Reason", exact: true })
-      .selectOption("low_attendance");
+      .selectOption("no_coding_handle");
     await page.getByRole("button", { name: "Apply filters" }).click();
-    await expect(page.locator("[data-followup-student]")).toHaveCount(1);
+    await expect(page.locator(`[data-followup-student="${student.id}"]`)).toHaveCount(1);
     expect(await seriousAxeViolations(page)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)).toBe(
       false,
@@ -373,9 +368,6 @@ test("follow-up reasons and CSV, read-only team, campus audit redaction, HQ filt
       await db.delete(schema.achievement).where(inArray(schema.achievement.workItemId, items));
       await db.delete(schema.workReview).where(inArray(schema.workReview.workItemId, items));
       await db.delete(schema.workItem).where(inArray(schema.workItem.studentId, studentIds));
-      await db
-        .delete(schema.academicProfile)
-        .where(inArray(schema.academicProfile.studentId, studentIds));
       await db.delete(schema.enrolment).where(inArray(schema.enrolment.studentId, studentIds));
       await db.delete(schema.student).where(inArray(schema.student.id, studentIds));
     }

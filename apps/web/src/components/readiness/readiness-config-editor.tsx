@@ -18,26 +18,13 @@ import {
 interface Props {
   versions: readonly ScoringConfigVersionRow[];
   readonlyMode?: boolean;
-  assessmentTypes?: readonly { code: string; name: string; maxScore: string }[];
 }
-const areas = [
-  "academics",
-  "dsa",
-  "projectsGithub",
-  "csFundamentals",
-  "openSource",
-  "hackathons",
-  "communicationAptitude",
-] as const;
+const areas = ["academics", "dsa", "projectsGithub", "openSource", "hackathons"] as const;
 
 const editableNumbers = [
-  ["academics.cgpaShare", "CGPA share"],
-  ["academics.mstUtShare", "MST/UT share"],
-  ["academics.cgpaMax", "CGPA maximum"],
-  ["academics.backlogPenaltyPerBacklog", "Backlog penalty"],
+  ["academics.sgpaMax", "SGPA maximum"],
   ["dsa.problemShare", "Problem share"],
   ["dsa.ratingShare", "Rating share"],
-  ["dsa.mockShare", "Mock share"],
   ["dsa.points.easy", "Easy points"],
   ["dsa.points.medium", "Medium points"],
   ["dsa.points.hard", "Hard points"],
@@ -51,8 +38,6 @@ const editableNumbers = [
   ["projectsGithub.bestN", "Best projects"],
   ["projectsGithub.mentorRatingMax", "Mentor rating maximum"],
   ["projectsGithub.contributionsForFull", "Full contribution count"],
-  ["csFundamentals.coreShare", "Core share"],
-  ["csFundamentals.systemDesignShare", "System design share"],
   ["openSource.mergedExternalPrsForFull", "Full merged PR count"],
   ["hackathons.levels.college", "College hackathon points"],
   ["hackathons.levels.state", "State hackathon points"],
@@ -62,32 +47,14 @@ const editableNumbers = [
   ["hackathons.results.finalist", "Finalist multiplier"],
   ["hackathons.results.winner", "Winner multiplier"],
   ["hackathons.pointsForFull", "Full hackathon points"],
-  ["communicationAptitude.aptitude", "Aptitude share"],
-  ["communicationAptitude.mockInterview", "Mock interview share"],
-  ["communicationAptitude.groupDiscussion", "Group discussion share"],
   ["thresholds.ready", "Ready threshold"],
   ["thresholds.almost", "Almost threshold"],
   ["staleness.apiHours", "API staleness hours"],
   ["staleness.manualDays", "Manual staleness days"],
 ] as const;
 const bandPlatforms = ["leetcode", "codeforces", "codechef"] as const;
-const assessmentCodes = [
-  "aptitude",
-  "mock_interview",
-  "group_discussion",
-  "dsa",
-  "os",
-  "dbms",
-  "cn",
-  "oop",
-  "system_design",
-] as const;
 
-export function ReadinessConfigEditor({
-  versions,
-  readonlyMode = false,
-  assessmentTypes = [],
-}: Props) {
+export function ReadinessConfigEditor({ versions, readonlyMode = false }: Props) {
   const [selected, setSelected] = useState(
     versions.find((value) => value.status === "draft") ??
       versions.find((value) => value.status === "active"),
@@ -326,32 +293,6 @@ export function ReadinessConfigEditor({
             }),
           )}
         </div>
-        <h3 className="mt-4 font-medium">Assessment maxima</h3>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {assessmentCodes.map((code) => {
-            const actual = assessmentTypes.find((type) => type.code === code);
-            return (
-              <label key={code} className="text-sm">
-                {actual?.name ?? code} (current type maximum {actual?.maxScore ?? "unavailable"})
-                <input
-                  aria-label={`${code} scoring maximum`}
-                  className="mt-1 block w-full rounded border p-2"
-                  type="number"
-                  min="0.01"
-                  step="0.01"
-                  disabled={readonlyMode || selected.status !== "draft"}
-                  value={config.assessmentMax[code]}
-                  onChange={(event) =>
-                    setNumber(`assessmentMax.${code}`, Number(event.target.value))
-                  }
-                />
-                {errors[`assessmentMax.${code}`] ? (
-                  <span role="alert">{errors[`assessmentMax.${code}`]}</span>
-                ) : null}
-              </label>
-            );
-          })}
-        </div>
         <label className="mt-4 block text-sm">
           Rating field
           <select
@@ -369,21 +310,7 @@ export function ReadinessConfigEditor({
             <option value="max">Maximum</option>
           </select>
         </label>
-        <label className="mt-4 block text-sm">
-          <input
-            type="checkbox"
-            disabled={readonlyMode || selected.status !== "draft"}
-            checked={config.academics.year1NoCgpaUsesMstUtFully}
-            onChange={(event) =>
-              setConfig({
-                ...config,
-                academics: { ...config.academics, year1NoCgpaUsesMstUtFully: event.target.checked },
-              })
-            }
-          />{" "}
-          Year 1 without CGPA uses MST/UT fully
-        </label>
-        <p className="mt-4 text-sm">MST/UT window: {config.academics.mstUtWindow}</p>
+        <p className="mt-4 text-sm">Academics use the mean SGPA across published semesters.</p>
         <p className="mt-2 text-sm">
           GitHub contribution window: {config.projectsGithub.contributionsWindowDays} days
         </p>
@@ -407,9 +334,7 @@ export function ReadinessConfigEditor({
         {Object.entries(errors)
           .filter(
             ([path]) =>
-              !path.startsWith("weights") &&
-              !editableNumbers.some(([key]) => key === path) &&
-              !path.startsWith("assessmentMax."),
+              !path.startsWith("weights") && !editableNumbers.some(([key]) => key === path),
           )
           .map(([path, error]) => (
             <p key={path} role="alert" className="text-sm text-danger">

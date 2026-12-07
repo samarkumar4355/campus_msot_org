@@ -1,4 +1,4 @@
-import { and, desc, eq, isNotNull, isNull, ne, sql } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, ne, sql } from "drizzle-orm";
 
 import { getDb, schema, type Executor } from "@campus-msot/db";
 
@@ -7,28 +7,15 @@ import { scoringAsOfDate } from "./as-of";
 import { computeReadiness } from "./engine";
 
 import type { ScoringConfig } from "./config";
-import type { AssessmentType, HackathonInput, ScoringInputs, SourceState } from "./types";
+import type { HackathonInput, ScoringInputs, SourceState } from "./types";
 
 const ratingPlatforms = ["leetcode", "codeforces", "codechef"] as const;
-const assessmentCodes = [
-  "aptitude",
-  "mock_interview",
-  "group_discussion",
-  "dsa",
-  "os",
-  "dbms",
-  "cn",
-  "oop",
-  "system_design",
-] as const;
 export async function loadScoringInputs(
   studentId: string,
   asOf: string,
   config: ScoringConfig,
   db: Executor = getDb(),
 ): Promise<ScoringInputs> {
-  if (config.academics.mstUtWindow !== "current_session")
-    throw new Error("Unsupported MST/UT scoring window.");
   const [student] = await db
     .select({ year: sql<number>`coalesce(${schema.batchSessionYear.yearOfStudy}, 0)` })
     .from(schema.student)
@@ -48,119 +35,88 @@ export async function loadScoringInputs(
     .limit(1);
   if (!student) throw new NotFoundError("Active student not found.");
   const id = studentId;
-  const [academic, internals, assessments, accounts, metrics, activity, work, externalPrs] =
-    await Promise.all([
-      db
-        .select()
-        .from(schema.academicProfile)
-        .where(eq(schema.academicProfile.studentId, id))
-        .limit(1),
-      db
-        .select({ score: schema.internalAssessment.score, max: schema.internalAssessment.maxScore })
-        .from(schema.internalAssessment)
-        .innerJoin(
-          schema.academicSession,
-          eq(schema.academicSession.id, schema.internalAssessment.sessionId),
-        )
-        .where(
-          and(
-            eq(schema.internalAssessment.studentId, id),
-            eq(schema.academicSession.isCurrent, true),
-          ),
-        )
-        .orderBy(schema.internalAssessment.heldOn, schema.internalAssessment.id),
-      db
-        .select({
-          code: schema.assessmentType.code,
-          score: schema.assessmentScore.score,
-          max: schema.assessmentScore.maxScoreAtEntry,
-        })
-        .from(schema.assessmentScore)
-        .innerJoin(
-          schema.assessmentType,
-          eq(schema.assessmentType.id, schema.assessmentScore.assessmentTypeId),
-        )
-        .where(eq(schema.assessmentScore.studentId, id))
-        .orderBy(desc(schema.assessmentScore.assessedOn), desc(schema.assessmentScore.updatedAt)),
-      db
-        .select({
-          platform: schema.externalAccount.platform,
-          state: schema.platformSyncState.status,
-          verified: schema.externalAccount.ownershipVerifiedAt,
-          accountId: schema.externalAccount.id,
-        })
-        .from(schema.externalAccount)
-        .leftJoin(
-          schema.platformSyncState,
-          eq(schema.platformSyncState.externalAccountId, schema.externalAccount.id),
-        )
-        .where(
-          and(eq(schema.externalAccount.studentId, id), eq(schema.externalAccount.active, true)),
+  const [semesters, accounts, metrics, activity, work, externalPrs] = await Promise.all([
+    db
+      .select({ sgpa: schema.semesterResult.sgpa })
+      .from(schema.semesterResult)
+      .where(eq(schema.semesterResult.studentId, id))
+      .orderBy(schema.semesterResult.semesterNo),
+    db
+      .select({
+        platform: schema.externalAccount.platform,
+        state: schema.platformSyncState.status,
+        verified: schema.externalAccount.ownershipVerifiedAt,
+        accountId: schema.externalAccount.id,
+      })
+      .from(schema.externalAccount)
+      .leftJoin(
+        schema.platformSyncState,
+        eq(schema.platformSyncState.externalAccountId, schema.externalAccount.id),
+      )
+      .where(
+        and(eq(schema.externalAccount.studentId, id), eq(schema.externalAccount.active, true)),
+      ),
+    db
+      .select()
+      .from(schema.codingMetricsCurrent)
+      .where(eq(schema.codingMetricsCurrent.studentId, id)),
+    db
+      .select()
+      .from(schema.githubActivityCurrent)
+      .where(eq(schema.githubActivityCurrent.studentId, id))
+      .limit(1),
+    db
+      .select({
+        item: schema.workItem,
+        review: schema.workReview,
+        project: schema.project,
+        hackathon: schema.hackathonEntry,
+        program: schema.ossProgram,
+      })
+      .from(schema.workItem)
+      .leftJoin(
+        schema.workReview,
+        and(
+          eq(schema.workReview.workItemId, schema.workItem.id),
+          eq(schema.workReview.itemVersion, schema.workItem.version),
+          eq(schema.workReview.decision, "verified"),
         ),
-      db
-        .select()
-        .from(schema.codingMetricsCurrent)
-        .where(eq(schema.codingMetricsCurrent.studentId, id)),
-      db
-        .select()
-        .from(schema.githubActivityCurrent)
-        .where(eq(schema.githubActivityCurrent.studentId, id))
-        .limit(1),
-      db
-        .select({
-          item: schema.workItem,
-          review: schema.workReview,
-          project: schema.project,
-          hackathon: schema.hackathonEntry,
-          program: schema.ossProgram,
-        })
-        .from(schema.workItem)
-        .leftJoin(
-          schema.workReview,
-          and(
-            eq(schema.workReview.workItemId, schema.workItem.id),
-            eq(schema.workReview.itemVersion, schema.workItem.version),
-            eq(schema.workReview.decision, "verified"),
-          ),
-        )
-        .leftJoin(schema.project, eq(schema.project.workItemId, schema.workItem.id))
-        .leftJoin(schema.hackathonEntry, eq(schema.hackathonEntry.workItemId, schema.workItem.id))
-        .leftJoin(schema.ossProgram, eq(schema.ossProgram.workItemId, schema.workItem.id))
-        .where(and(eq(schema.workItem.studentId, id), eq(schema.workItem.status, "verified")))
-        .orderBy(schema.workItem.id),
-      db
-        .select({ id: schema.ghPullRequest.id })
-        .from(schema.ghPullRequest)
-        .innerJoin(
-          schema.externalAccount,
-          and(
-            eq(schema.externalAccount.id, schema.ghPullRequest.externalAccountId),
-            eq(schema.externalAccount.studentId, id),
-            eq(schema.externalAccount.platform, "github"),
-            eq(schema.externalAccount.active, true),
-            isNotNull(schema.externalAccount.ownershipVerifiedAt),
-            eq(schema.ghPullRequest.authorGithubId, schema.externalAccount.platformUserId),
-          ),
-        )
-        .innerJoin(
-          schema.ghRepository,
-          eq(schema.ghRepository.id, schema.ghPullRequest.repositoryId),
-        )
-        .innerJoin(schema.ghOwner, eq(schema.ghOwner.id, schema.ghRepository.ownerId))
-        .where(
-          and(
-            eq(schema.ghPullRequest.studentId, id),
-            eq(schema.ghPullRequest.qualifying, true),
-            eq(schema.ghPullRequest.state, "closed"),
-            isNotNull(schema.ghPullRequest.mergedAt),
-            isNull(schema.ghPullRequest.disqualifyReason),
-            isNull(schema.ghPullRequest.disqualifiedBy),
-            isNull(schema.ghPullRequest.adminReason),
-            ne(schema.ghOwner.githubId, schema.externalAccount.platformUserId),
-            sql`lower(${schema.ghOwner.login}) <> lower(${schema.externalAccount.handle})`,
-          ),
+      )
+      .leftJoin(schema.project, eq(schema.project.workItemId, schema.workItem.id))
+      .leftJoin(schema.hackathonEntry, eq(schema.hackathonEntry.workItemId, schema.workItem.id))
+      .leftJoin(schema.ossProgram, eq(schema.ossProgram.workItemId, schema.workItem.id))
+      .where(and(eq(schema.workItem.studentId, id), eq(schema.workItem.status, "verified")))
+      .orderBy(schema.workItem.id),
+    db
+      .select({ id: schema.ghPullRequest.id })
+      .from(schema.ghPullRequest)
+      .innerJoin(
+        schema.externalAccount,
+        and(
+          eq(schema.externalAccount.id, schema.ghPullRequest.externalAccountId),
+          eq(schema.externalAccount.studentId, id),
+          eq(schema.externalAccount.platform, "github"),
+          eq(schema.externalAccount.active, true),
+          isNotNull(schema.externalAccount.ownershipVerifiedAt),
+          eq(schema.ghPullRequest.authorGithubId, schema.externalAccount.platformUserId),
         ),
-    ]);
+      )
+      .innerJoin(schema.ghRepository, eq(schema.ghRepository.id, schema.ghPullRequest.repositoryId))
+      .innerJoin(schema.ghOwner, eq(schema.ghOwner.id, schema.ghRepository.ownerId))
+      .where(
+        and(
+          eq(schema.ghPullRequest.studentId, id),
+          eq(schema.ghPullRequest.qualifying, true),
+          eq(schema.ghPullRequest.state, "closed"),
+          isNotNull(schema.ghPullRequest.mergedAt),
+          isNull(schema.ghPullRequest.disqualifyReason),
+          isNull(schema.ghPullRequest.disqualifiedBy),
+          isNull(schema.ghPullRequest.adminReason),
+          ne(schema.ghOwner.githubId, schema.externalAccount.platformUserId),
+          sql`lower(${schema.ghOwner.login}) <> lower(${schema.externalAccount.handle})`,
+        ),
+      ),
+  ]);
   const accountState = (platform: string): SourceState => {
     const account = accounts.find((row) => row.platform === platform);
     if (!account) return "unlinked";
@@ -191,28 +147,13 @@ export async function loadScoringInputs(
         state: accountState(platform),
       };
   }
-  const latest: ScoringInputs["assessments"] = {};
-  for (const row of assessments) {
-    if (!assessmentCodes.includes(row.code as AssessmentType)) continue;
-    const code = row.code as AssessmentType;
-    if (latest[code] === undefined)
-      latest[code] = { score: Number(row.score), maxAtEntry: Number(row.max) };
-  }
   const verifiedWork = work.filter(
     (row) => row.item.archivedAt === null && row.item.deletedAt === null && row.review !== null,
   );
   return {
     asOf,
     year: student.year,
-    cgpa:
-      academic[0]?.cgpa === null || academic[0]?.cgpa === undefined
-        ? null
-        : Number(academic[0].cgpa),
-    activeBacklogs: academic[0]?.activeBacklogs ?? 0,
-    mstUtRecords: internals.map((row) => ({
-      score: Number(row.score),
-      maxAtEntry: Number(row.max),
-    })),
+    sgpas: semesters.map((row) => Number(row.sgpa)),
     leetcode: {
       easy: leetcodeMetric?.solvedEasy ?? 0,
       medium: leetcodeMetric?.solvedMedium ?? 0,
@@ -229,7 +170,6 @@ export async function loadScoringInputs(
       state: gfgMetric?.solvedTotal == null ? "failed" : accountState("gfg"),
     },
     platformRatings: ratings,
-    assessments: latest,
     projects: verifiedWork
       .filter(
         (row) =>

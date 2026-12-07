@@ -53,7 +53,7 @@ export async function makeAnalyticsFixture(db: Executor) {
     .values({ version: 900001, status: "active", config: DEFAULT_SCORING_CONFIG_V1 })
     .returning();
   if (!config) throw new Error("Missing DEMO scoring configuration");
-  for (const [person, score, category, cgpa] of [
+  for (const [person, score, category, sgpa] of [
     [alice, "80", "Ready", "8"],
     [bob, "40", "Needs Work", "6"],
     [inactive, "100", "Ready", "10"],
@@ -66,17 +66,16 @@ export async function makeAnalyticsFixture(db: Executor) {
       academics: "0",
       dsa: "0",
       projectsGithub: "0",
-      csFundamentals: "0",
       openSource: "0",
       hackathons: "0",
-      communicationAptitude: "0",
       explanation: {},
       inputHash: "DEMO",
     });
-    await db.insert(schema.academicProfile).values({
+    await db.insert(schema.semesterResult).values({
       studentId: person.id,
-      cgpa,
-      activeBacklogs: person.id === alice.id ? 1 : 0,
+      sessionId: session.id,
+      semesterNo: 1,
+      sgpa,
       updatedBy: actorUserId,
     });
   }
@@ -229,10 +228,8 @@ export async function makeAnalyticsFixture(db: Executor) {
     academics: "0",
     dsa: "0",
     projectsGithub: "0",
-    csFundamentals: "0",
     openSource: "0",
     hackathons: "0",
-    communicationAptitude: "0",
   });
   await db
     .update(schema.readinessSnapshot)

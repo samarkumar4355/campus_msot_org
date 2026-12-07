@@ -4,7 +4,6 @@ import { allowedKeysFor, type EntityKey, type Scope } from "../authz";
 import { SETTINGS } from "../settings";
 
 // Owner-approved in Prompt 21.2; this does not change readiness scoring.
-export const FOLLOWUP_ATTENDANCE_CUTOFF = 75;
 
 export function overviewFieldVisible(
   scope: Scope,
@@ -63,10 +62,6 @@ export function followupReasonRows(scope: Scope, studentId: SQL): SQL {
         (SELECT max(gh_created_at) FROM gh_pull_request WHERE student_id = f.id)
       ) < now() - interval '30 days'
     UNION ALL
-    SELECT 'missing_assessment', t.code || ': ' || t.name, 'Arrange the missing ' || t.name || ' assessment.'
-      FROM assessment_type t WHERE t.active AND NOT EXISTS (
-        SELECT 1 FROM assessment_score r WHERE r.student_id = ${studentId} AND r.assessment_type_id = t.id)
-    UNION ALL
     SELECT CASE WHEN ps.status IN ('fetch_failed', 'not_found') THEN 'failed_sync' ELSE 'stale_sync' END,
       a.platform::text, CASE WHEN ps.status IN ('fetch_failed', 'not_found')
         THEN 'Check the account handle and retry its sync.' ELSE 'Refresh the platform data or submit current statistics.' END
@@ -82,14 +77,6 @@ export function followupReasonRows(scope: Scope, studentId: SQL): SQL {
             make_interval(days => coalesce((SELECT (value ->> 'manualDays')::int FROM system_setting
               WHERE key = 'sync.stalenessThresholds'), ${defaults.manualDays})))
         )
-    UNION ALL
-    SELECT 'active_backlogs', 'Active backlogs', 'Arrange academic support and a backlog clearance plan.'
-      FROM academic_profile ap WHERE ap.student_id = ${studentId}
-        AND ${overviewFieldVisible(scope, "academic_profile", "activeBacklogs", studentId)} AND ap.active_backlogs > 0
-    UNION ALL
-    SELECT 'low_attendance', 'Attendance below 75%', 'Review attendance and agree an improvement plan.'
-      FROM academic_profile ap WHERE ap.student_id = ${studentId}
-        AND ${overviewFieldVisible(scope, "academic_profile", "attendancePct", studentId)} AND ap.attendance_pct < ${FOLLOWUP_ATTENDANCE_CUTOFF}
   `;
 }
 

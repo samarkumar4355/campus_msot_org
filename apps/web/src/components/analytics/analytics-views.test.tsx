@@ -31,7 +31,7 @@ describe("aggregate analytics presentation", () => {
     for (const title of [
       "Median LeetCode points",
       "Median Codeforces rating",
-      "Average CGPA (HQ)",
+      "Average SGPA",
       "Hackathon points",
       "Verification backlog",
     ])

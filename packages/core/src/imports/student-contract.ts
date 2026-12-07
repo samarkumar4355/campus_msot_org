@@ -3,19 +3,12 @@ import { z } from "zod";
 
 import { schema } from "@campus-msot/db";
 
-import { applyAcademicChanges } from "../academics";
-import {
-  canonicalAcademicValue,
-  validateAcademicValues,
-  type AcademicValues,
-} from "../academics/input";
 import {
   extractEmailDomain,
   matchesAllowedEmailDomain,
   normalizeEmail,
   normalizeRollNo,
 } from "../auth";
-import { ForbiddenError } from "../authz";
 import { correctStudentHandle } from "../dal/external-accounts";
 import { RuleViolationError } from "../dal/rules";
 import { createStudent, updateStudent } from "../dal/student-management";
@@ -28,12 +21,6 @@ import {
   type NormalizedHandle,
   type ProfileHandlePlatform,
 } from "../profiles";
-import {
-  SUMMARY_COLUMN_MAP,
-  academicCsvValues,
-  academicDiff,
-  type AcademicImportPlan,
-} from "./academic-contract";
 import {
   CLEAR_TOKEN,
   ImportFileRejectionError,
@@ -75,14 +62,16 @@ export const STUDENT_ROSTER_ALLOWED_COLUMNS = [
   "track",
 ] as const;
 
-export const ACADEMIC_IMPORT_COLUMNS = [
+/** SGPA columns belong to the dedicated SGPA import, never the roster import. */
+export const ACADEMIC_IMPORT_COLUMNS = ["semester_no", "sgpa"] as const;
+
+/** Marks Campus MSOT no longer keeps (SGPA is the only mark); a file with these is refused. */
+export const REMOVED_MARK_COLUMNS = [
   "tenth_pct",
   "twelfth_pct",
   "cgpa",
   "active_backlogs",
   "attendance_pct",
-  "semester_no",
-  "sgpa",
   "kind",
   "sequence",
   "subject",
@@ -105,11 +94,11 @@ export const HANDLE_IMPORT_COLUMNS = [
 export const STUDENT_IMPORT_ALLOWED_COLUMNS = [
   ...STUDENT_ROSTER_ALLOWED_COLUMNS,
   ...HANDLE_IMPORT_COLUMNS,
-  ...Object.keys(SUMMARY_COLUMN_MAP),
 ] as const;
 
 const ALLOWED_COLUMN_SET = new Set<string>(STUDENT_IMPORT_ALLOWED_COLUMNS);
 const ACADEMIC_SET = new Set<string>(ACADEMIC_IMPORT_COLUMNS);
+const REMOVED_MARK_SET = new Set<string>(REMOVED_MARK_COLUMNS);
 
 const INTEGER_STRING_RE = /^\d+$/;
 const EMAIL_CHECK = z.email("Enter a valid email address.");
@@ -145,11 +134,18 @@ export const studentImportHeaderSchema = z.array(z.string()).superRefine((header
     });
   }
 
-  const academicFound = headers.filter((h) => ACADEMIC_SET.has(h) && !(h in SUMMARY_COLUMN_MAP));
+  const academicFound = headers.filter((h) => ACADEMIC_SET.has(h));
   if (academicFound.length > 0) {
     ctx.addIssue({
       code: "custom",
-      message: `These academic columns require the dedicated academic import, Super Admin only (${academicFound.join(", ")}).`,
+      message: `SGPA is uploaded through the dedicated SGPA import, not the roster import (${academicFound.join(", ")}).`,
+    });
+  }
+  const removedFound = headers.filter((h) => REMOVED_MARK_SET.has(h));
+  if (removedFound.length > 0) {
+    ctx.addIssue({
+      code: "custom",
+      message: `Campus MSOT keeps only SGPA. Remove these columns and upload again (${removedFound.join(", ")}).`,
     });
   }
 
@@ -163,7 +159,8 @@ export const studentImportHeaderSchema = z.array(z.string()).superRefine((header
   }
 
   const unknown = headers.filter(
-    (h) => h !== "" && !ALLOWED_COLUMN_SET.has(h) && !ACADEMIC_SET.has(h),
+    (h) =>
+      h !== "" && !ALLOWED_COLUMN_SET.has(h) && !ACADEMIC_SET.has(h) && !REMOVED_MARK_SET.has(h),
   );
   if (unknown.length > 0) {
     ctx.addIssue({
@@ -184,10 +181,6 @@ function canUsePhone(scope: Scope): boolean {
  * silently ignored.
  */
 export function assertStudentImportColumnsAllowed(scope: Scope, headers: readonly string[]): void {
-  if (scope.audience !== "super_admin" && headers.some((h) => ACADEMIC_SET.has(h)))
-    throw new ForbiddenError(
-      "Academic columns are Super Admin only. Remove academic columns and upload again.",
-    );
   if (headers.includes("phone") && !canUsePhone(scope)) {
     throw new ImportFileRejectionError(
       "column_not_permitted",
@@ -214,7 +207,6 @@ function parseCellState(
 }
 
 export interface StudentImportParsedRow {
-  readonly academicCells: Readonly<Record<string, string>>;
   readonly rollNo: string;
   readonly name: ImportFieldCell<string>;
   readonly email: ImportFieldCell<string>;
@@ -391,24 +383,7 @@ export const studentImportRowSchema: z.ZodType<StudentImportParsedRow> = z
       }
     }
 
-    const academicCells = Object.fromEntries(
-      Object.keys(SUMMARY_COLUMN_MAP)
-        .filter((key) => raw[key] !== undefined)
-        .map((key) => [key, raw[key]!]),
-    );
-    const academicValues = academicCsvValues("summary", academicCells, {
-      tenthPct: "",
-      twelfthPct: "",
-      cgpa: "",
-      attendancePct: "",
-      activeBacklogs: "0",
-    });
-    for (const [field, message] of Object.entries(
-      validateAcademicValues("summary", academicValues),
-    ))
-      ctx.addIssue({ code: "custom", path: [field], message });
     return {
-      academicCells,
       rollNo,
       name,
       email,
@@ -487,7 +462,6 @@ const handleKey = (platform: string, handleNormalized: string) =>
   `${platform}:${handleNormalized.toLowerCase()}`;
 
 export interface StudentCreatePayload extends Record<string, unknown> {
-  readonly academic?: AcademicImportPlan;
   readonly kind: "create";
   readonly rollNo: string;
   readonly fullName: string;
@@ -503,7 +477,6 @@ export interface StudentCreatePayload extends Record<string, unknown> {
 }
 
 export interface StudentUpdatePayload extends Record<string, unknown> {
-  readonly academic?: AcademicImportPlan;
   readonly kind: "update";
   readonly studentId: string;
   readonly rollNo: string;
@@ -1599,21 +1572,6 @@ export async function applyStudentImportRows(
     } else {
       continue;
     }
-    if ((payload.kind === "create" || payload.kind === "update") && payload.academic) {
-      const studentId =
-        payload.kind === "create" ? createdByRowNo.get(row.rowNo) : payload.studentId;
-      if (!studentId) throw new Error("Missing imported student.");
-      await applyAcademicChanges(
-        ctx.scope,
-        {
-          context: payload.academic.context,
-          rows: [{ studentId, before: payload.academic.before, values: payload.academic.values }],
-        },
-        ctx.actorUserId,
-        "import",
-        ctx.db,
-      );
-    }
     appliedRows++;
     await hooks.afterRow?.(row.rowNo);
   }
@@ -1648,98 +1606,6 @@ export const STUDENT_IMPORT_CONTRACT: ImportContract<
   assertColumnsAllowed: assertStudentImportColumnsAllowed,
   resolveRefs: resolveStudentImportRefs,
   matchExisting: (ctx, rows) => matchExistingStudentsForImport(ctx, rows),
-  diff: diffStudentImportRowsWithAcademics,
+  diff: diffStudentImportRows,
   apply: applyStudentImportRows,
 };
-
-async function diffStudentImportRowsWithAcademics(
-  ctx: ImportPipelineContext,
-  rows: readonly ValidatedCsvRow<StudentImportParsedRow>[],
-  refs: StudentImportRefs,
-  existing: StudentImportExistingMatches,
-): Promise<readonly PlannedImportRow<StudentImportPlannedPayload>[]> {
-  const base = diffStudentImportRows(ctx, rows, refs, existing);
-  if (
-    !rows.some((row) => row.parsed && Object.values(row.parsed.academicCells).some((v) => v !== ""))
-  )
-    return base;
-  const parsedByNo = new Map(rows.map((r) => [r.rowNo, r.parsed]));
-  const ids = base.flatMap((r) => (r.targetStudentId ? [r.targetStudentId] : []));
-  const records = ids.length
-    ? await ctx.db
-        .select()
-        .from(schema.academicProfile)
-        .where(inArray(schema.academicProfile.studentId, ids))
-    : [];
-  const academicById = new Map(records.map((r) => [r.studentId, r]));
-  return base.map((row) => {
-    const parsed = parsedByNo.get(row.rowNo);
-    if (
-      !parsed ||
-      row.action === "reject" ||
-      !Object.values(parsed.academicCells).some((v) => v !== "")
-    )
-      return row;
-    if (ctx.scope.audience !== "super_admin")
-      throw new ForbiddenError("Academic columns are Super Admin only.");
-    const record = row.targetStudentId ? academicById.get(row.targetStudentId) : undefined;
-    const before: AcademicValues = {
-      tenthPct: record?.tenthPct ?? "",
-      twelfthPct: record?.twelfthPct ?? "",
-      cgpa: record?.cgpa ?? "",
-      attendancePct: record?.attendancePct ?? "",
-      activeBacklogs: String(record?.activeBacklogs ?? 0),
-    };
-    const normalized = Object.fromEntries(
-      Object.entries(before).map(([key, value]) => [key, canonicalAcademicValue(key, value)]),
-    );
-    const values = academicCsvValues("summary", parsed.academicCells, normalized);
-    const diff = academicDiff("summary", normalized, values);
-    if (!diff.length) return row;
-    const matched = existing.sameCampusByRollNo.get(parsed.rollNo);
-    const batchId =
-      row.parsed.kind === "create" || row.parsed.kind === "update"
-        ? (row.parsed.batchId ?? matched?.batchId)
-        : matched?.batchId;
-    if (!batchId)
-      return {
-        ...row,
-        action: "reject",
-        errors: [
-          { code: "missing_batch", message: "Academic import requires an active student batch." },
-        ],
-        diff: [],
-      };
-    const academic: AcademicImportPlan = {
-      rollNo: parsed.rollNo,
-      context: {
-        campusId: ctx.campusId,
-        batchId,
-        sessionId: refs.currentSession.id,
-        view: "summary",
-        semesterNo: 1,
-        kind: "MST",
-        sequence: 1,
-        subject: "",
-      },
-      before: normalized,
-      values,
-    };
-    const payload: StudentImportPlannedPayload =
-      row.parsed.kind === "unchanged"
-        ? {
-            kind: "update",
-            studentId: row.targetStudentId!,
-            rollNo: parsed.rollNo,
-            rosterChanged: false,
-            academic,
-          }
-        : { ...row.parsed, academic };
-    return {
-      ...row,
-      action: row.action === "create" ? "create" : "update",
-      parsed: payload,
-      diff: [...row.diff, ...diff],
-    };
-  });
-}

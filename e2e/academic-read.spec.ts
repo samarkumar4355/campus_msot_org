@@ -7,9 +7,7 @@ import { schema } from "@campus-msot/db";
 
 import { openOwnerDb, provisionUser, removeUser, signIn, signInSuperAdmin } from "./support/hq";
 
-test("academic records: staff summary, President denial, HQ detail and own record", async ({
-  page,
-}) => {
+test("academic records: HQ SGPA detail and own SGPA record", async ({ page }) => {
   test.setTimeout(120_000);
   page.setDefaultTimeout(15_000);
   const { db, pool, env } = openOwnerDb();
@@ -63,54 +61,30 @@ test("academic records: staff summary, President denial, HQ detail and own recor
     profileUrl: `https://leetcode.com/u/academic-${suffix}/`,
     active: true,
   });
-  await db.insert(schema.academicProfile).values({
+  const [sgpaSession] = await db.select().from(schema.academicSession).limit(1);
+  if (!sgpaSession) throw new Error("Missing DEMO academic session");
+  await db.insert(schema.semesterResult).values({
+    sessionId: sgpaSession.id,
     studentId: student.id,
-    cgpa: "8.23",
-    tenthPct: "73.19",
-    twelfthPct: "87.31",
-    activeBacklogs: 2,
-    attendancePct: "91.27",
+    semesterNo: 1,
+    sgpa: "8.23",
     updatedBy: hq.userId,
   });
   try {
     await page.goto(`/hq/students/${student.id}?tab=academics`);
-    const summary = page.getByRole("region", { name: "Academic summary", exact: true });
-    await expect(summary).toContainText("73.19%");
-    await expect(summary.getByRole("link", { name: "Open academic marks grid" })).toBeVisible();
-
-    await page.context().clearCookies();
-    await signIn(page, admin);
-    await expect(page).toHaveURL(/\/admin/);
-    const staffResponse = await page.goto(`/admin/students/${student.id}?tab=academics`);
-    await expect(summary).toContainText("8.23 / 10");
-    await expect(summary).toContainText("91.27%");
-    await expect(summary.getByRole("button")).toHaveCount(0);
-    await expect(summary.getByRole("link")).toHaveCount(0);
-    await expect(summary.getByText("10th percentage")).toHaveCount(0);
-    expect(await staffResponse!.text()).not.toContain("73.19");
-
-    await db
-      .update(schema.roleAssignment)
-      .set({ title: "president" })
-      .where(eq(schema.roleAssignment.userId, admin.userId));
-    const officerResponse = await page.reload();
-    await expect(page.getByRole("tab", { name: "Academic summary", exact: true })).toHaveCount(0);
-    await expect(summary).toHaveCount(0);
-    expect(await officerResponse!.text()).not.toContain("8.23");
+    const record = page.getByRole("region", { name: "SGPA", exact: true });
+    await expect(record).toContainText("Semester 1: SGPA 8.23");
+    await expect(record.getByRole("link", { name: "Open the SGPA grid" })).toBeVisible();
 
     await page.context().clearCookies();
     await signIn(page, studentUser);
     await expect(page).toHaveURL(/\/app/);
     await page.goto("/app/me/profile");
-    const own = page.getByRole("region", {
-      name: "Academic record (managed by Mirai HQ)",
-      exact: true,
-    });
-    await expect(own).toContainText("8.23 / 10");
-    await expect(own).toContainText("73.19%");
+    const own = page.getByRole("region", { name: "Your SGPA", exact: true });
+    await expect(own).toContainText("Semester 1: SGPA 8.23");
     await expect(own.getByRole("button")).toHaveCount(0);
   } finally {
-    await db.delete(schema.academicProfile).where(eq(schema.academicProfile.studentId, student.id));
+    await db.delete(schema.semesterResult).where(eq(schema.semesterResult.studentId, student.id));
     await db.delete(schema.externalAccount).where(eq(schema.externalAccount.studentId, student.id));
     await db.delete(schema.studentProfile).where(eq(schema.studentProfile.studentId, student.id));
     await db.delete(schema.enrolment).where(eq(schema.enrolment.studentId, student.id));

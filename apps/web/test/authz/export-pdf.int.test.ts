@@ -244,9 +244,9 @@ describe("PDF export pipeline (23.2)", () => {
       expect((await renderPdfExport(job.id, db)).outcome).toBe("skipped");
     }));
 
-  it("PDF context resolves student batch and assessment type filters to readable labels", () =>
+  it("PDF context resolves student batch filters to readable labels", () =>
     withRollback(async (db) => {
-      const { viewer, campus, deps } = await world(db);
+      const { campus, deps } = await world(db);
       const [batch] = await db
         .insert(schema.batch)
         .values({
@@ -271,45 +271,6 @@ describe("PDF export pipeline (23.2)", () => {
         .where(eq(schema.exportJob.id, job.id));
       expect.soft(stored?.document?.filterLabel).toContain("Batch: DEMO readable batch");
       expect.soft(stored?.document?.filterLabel).not.toContain(batch.id);
-      const [type] = await db
-        .insert(schema.assessmentType)
-        .values({
-          code: `demo_${batch.id}`,
-          name: "DEMO readable aptitude",
-          maxScore: "50",
-          scoreArea: "communication_aptitude",
-        })
-        .returning();
-      if (!type) throw new Error("Missing DEMO assessment type");
-      const hq: AuthenticatedViewer = {
-        ...viewer,
-        twoFactorEnabled: true,
-        grants: [{ id: "hq-grant", role: "super_admin", campusId: null, title: null }],
-      };
-      const assessment = await handlePostExportPdf(
-        request(
-          `/api/v1/exports/assessments/pdf?campusId=${campus.id}&batchId=${batch.id}&assessmentTypeId=${type.id}&assessedOn=2026-12-04`,
-          {},
-        ),
-        {
-          ...deps,
-          getViewer: () => Promise.resolve(hq),
-        },
-      );
-      expect(assessment.status).toBe(202);
-      const assessmentJob = resultSchema(await assessment.json());
-      await renderPdfExport(assessmentJob.id, db);
-      const file = await handleGetExportDownload(
-        request(`/api/v1/exports/download/${assessmentJob.id}`),
-        {
-          ...deps,
-          getViewer: () => Promise.resolve(hq),
-        },
-      );
-      expect(file.status).toBe(200);
-      const text = (await parsePdf(new Uint8Array(await file.arrayBuffer()))).pages.join(" ");
-      expect.soft(text).toContain("Assessment Type: DEMO readable aptitude");
-      expect.soft(text).not.toContain(type.id);
     }));
 
   it("PDF filter context does not disclose foreign campus batch, section or student names", () =>

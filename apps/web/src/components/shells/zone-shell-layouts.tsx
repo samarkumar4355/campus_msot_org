@@ -80,18 +80,16 @@ export function MemberShellLayout({
 export function AdminShellLayout({
   viewerEmail,
   campusName,
-  assessmentEntry = true,
   children,
 }: {
   viewerEmail: string;
   campusName: string;
-  assessmentEntry?: boolean;
   children: ReactNode;
 }) {
   const pathname = usePathname();
   return (
     <AdminShell
-      nav={ADMIN_NAV.filter((item) => assessmentEntry || item.id !== "assessments")}
+      nav={ADMIN_NAV}
       pathname={pathname}
       campusName={campusName}
       account={<AccountControls email={viewerEmail} />}

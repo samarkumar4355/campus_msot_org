@@ -65,10 +65,17 @@ describe("Export completion privacy and fresh authentication", () => {
         .update(schema.studentProfile)
         .set({ bio: '=HYPERLINK("https://example.test")' })
         .where(eq(schema.studentProfile.studentId, subjectId));
-      await db
-        .insert(schema.academicProfile)
-        .values({ studentId: subjectId, cgpa: "8.75", updatedBy: world.fixtures.sa.userId! })
-        .onConflictDoUpdate({ target: schema.academicProfile.studentId, set: { cgpa: "8.75" } });
+      const [sgpaSession] = await db
+        .insert(schema.academicSession)
+        .values({ label: "DEMO own-data SGPA", startsOn: "2026-01-01", endsOn: "2026-12-31" })
+        .returning();
+      await db.insert(schema.semesterResult).values({
+        studentId: subjectId,
+        sessionId: sgpaSession!.id,
+        semesterNo: 1,
+        sgpa: "8.75",
+        updatedBy: world.fixtures.sa.userId!,
+      });
       const content: WorkContent = {
         kind: "project",
         title: "DEMO OWN PROJECT",
@@ -115,7 +122,7 @@ describe("Export completion privacy and fresh authentication", () => {
       const body: unknown = await json.json();
       expect(body).toHaveProperty("profile.id", subjectId);
       expect(body).toHaveProperty("profile.fullName", "DEMO SUBJECT ONLY");
-      expect(body).toHaveProperty("academics.record.cgpa", "8.75");
+      expect(body).toHaveProperty("academics.record.semesters.0.sgpa", "8.75");
       expect(body).toHaveProperty("work.reviews.0.mentorRating", 4);
       const serialized = JSON.stringify(body);
       expect(serialized).toContain("DEMO OWN PROJECT");
@@ -336,23 +343,23 @@ describe("Export completion privacy and fresh authentication", () => {
         .returning();
       expect(session).toBeDefined();
       const student = world.fixtures.stuG1;
-      await db
-        .insert(schema.academicProfile)
-        .values({
-          studentId: student.studentId!,
-          cgpa: "8.75",
-          updatedBy: world.fixtures.sa.userId!,
-        })
-        .onConflictDoUpdate({ target: schema.academicProfile.studentId, set: { cgpa: "8.75" } });
+      await db.insert(schema.semesterResult).values({
+        studentId: student.studentId!,
+        sessionId: session!.id,
+        semesterNo: 1,
+        sgpa: "8.75",
+        updatedBy: world.fixtures.sa.userId!,
+      });
       const query = new URLSearchParams({
         campusId: student.campusId!,
         batchId: student.batchId!,
         sessionId: session!.id,
+        semesterNo: "1",
         page: "2",
         pageSize: "25",
       });
       const response = await handleGetExportCsv(
-        request(`/api/v1/exports/academics.summary.csv?${query}`),
+        request(`/api/v1/exports/academics.semester.csv?${query}`),
         runtime,
       );
       expect(response.status).toBe(200);
@@ -365,12 +372,12 @@ describe("Export completion privacy and fresh authentication", () => {
       );
       expect(text.trim().split("\n")).toHaveLength(matching.size + 1);
       expect(text).not.toContain(world.fixtures.stuJ1.studentId!);
-      const list = getExportList("academics.summary")!;
+      const list = getExportList("academics.semester")!;
       expect(list.formats).toEqual(["csv", "pdf"]);
       expect(
         (
           await handleGetExportCsv(
-            request(`/api/v1/exports/academics.summary.csv?${query}`),
+            request(`/api/v1/exports/academics.semester.csv?${query}`),
             deps(db, world.fixtures.caG.viewer),
           )
         ).status,

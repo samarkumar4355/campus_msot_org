@@ -186,8 +186,8 @@ const ME_API_AUTHENTICATED_FORBIDDEN_KEYS: readonly string[] = [
   "privateNote",
 ];
 
-const ACADEMIC_DETAIL_KEYS = ["tenthPct", "twelfthPct", "semesters", "internals", "sgpa"];
-const ALL_ACADEMIC_KEYS = ["cgpa", "activeBacklogs", "attendancePct", ...ACADEMIC_DETAIL_KEYS];
+const ACADEMIC_DETAIL_KEYS = ["semesters", "sgpa"];
+const ALL_ACADEMIC_KEYS = ACADEMIC_DETAIL_KEYS;
 export const ACADEMIC_FORBIDDEN_KEYS: Readonly<Record<Audience, readonly string[]>> = {
   anonymous: ALL_ACADEMIC_KEYS,
   members: ALL_ACADEMIC_KEYS,
@@ -385,38 +385,6 @@ export const AUTHZ_MATRIX: readonly AuthzMatrixRow[] = [
     module: "readiness",
     outcomes: HQ_ACTION_OUTCOMES,
   },
-  {
-    key: "route.hq.assessments",
-    kind: "route",
-    module: "assessments",
-    outcomes: HQ_ROUTE_OUTCOMES,
-  },
-  {
-    key: "route.admin.assessments",
-    kind: "route",
-    module: "assessments",
-    outcomes: ADMIN_ROUTE_OUTCOMES,
-  },
-  {
-    key: "assessment.configure",
-    kind: "action",
-    module: "assessments",
-    outcomes: HQ_ACTION_OUTCOMES,
-  },
-  ...["assessment.grid.save", "import.assessment.preview", "import.assessment.apply"].map(
-    (key) => ({
-      key,
-      kind: "action" as const,
-      module: "assessments" as const,
-      outcomes: {
-        ...outcomesForAll("deny"),
-        caG: "allow" as const,
-        presG: "allow" as const,
-        caJ: "404" as const,
-        sa: "allow" as const,
-      },
-    }),
-  ),
   {
     key: "route.hq.academics.import",
     kind: "route",

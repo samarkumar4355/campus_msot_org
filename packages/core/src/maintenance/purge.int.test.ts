@@ -192,10 +192,6 @@ describe("maintenance.purge retention", () => {
   it("clears due contacts and disabled login mirrors, preserves IDs/history, and is idempotent", () =>
     withRollback(async (db) => {
       const f = await subject(db);
-      const [academic] = await db
-        .insert(schema.academicProfile)
-        .values({ studentId: f.student.id, cgpa: "8.20", updatedBy: f.user.id })
-        .returning();
       const [metrics] = await db
         .insert(schema.codingMetricsCurrent)
         .values({
@@ -219,7 +215,6 @@ describe("maintenance.purge retention", () => {
       const result = await runMaintenancePurge(db, NOW);
       expect(result.studentContacts).toBe(1);
       expect(result.sessions).toBe(1);
-      expect(await db.select().from(schema.academicProfile)).toEqual([academic]);
       expect(await db.select().from(schema.codingMetricsCurrent)).toEqual([metrics]);
       expect(
         await db.select().from(schema.auditLog).where(eq(schema.auditLog.action, "DEMO.history")),

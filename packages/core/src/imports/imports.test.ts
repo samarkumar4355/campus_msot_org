@@ -29,7 +29,6 @@ describe("Import CSV parser & encoding checks (Prompt 9.2)", () => {
     ]);
     expect(parsed.rows).toHaveLength(2);
     expect(parsed.rows[0]!.parsed).toEqual({
-      academicCells: {},
       rollNo: "26MSOT001",
       name: { kind: "set", value: "Asha Rao" },
       email: { kind: "set", value: "asha@students.mirai.test" },
@@ -84,12 +83,19 @@ describe("Import CSV parser & encoding checks (Prompt 9.2)", () => {
 });
 
 describe("Student import header & row contract (Prompt 9.2)", () => {
-  it("parses HQ academic summary headers for the uploader policy to authorize", () => {
-    const parsed = parseCsvWithContract(
-      "roll_no,cgpa,attendance_pct\nDEMO-001,8.5,92\n",
-      STUDENT_IMPORT_CONTRACT,
-    );
-    expect(parsed.rows[0]?.parsed?.academicCells).toEqual({ cgpa: "8.5", attendance_pct: "92" });
+  it("refuses removed mark columns: SGPA is the only mark kept", () => {
+    expect(() =>
+      parseCsvWithContract(
+        "roll_no,cgpa,attendance_pct\nDEMO-001,8.5,92\n",
+        STUDENT_IMPORT_CONTRACT,
+      ),
+    ).toThrowError(/keeps only SGPA/i);
+  });
+
+  it("sends SGPA columns to the dedicated SGPA import", () => {
+    expect(() =>
+      parseCsvWithContract("roll_no,semester_no,sgpa\nDEMO-001,1,8.5\n", STUDENT_IMPORT_CONTRACT),
+    ).toThrowError(/dedicated SGPA import/i);
   });
 
   it("parses handle columns with the profile normalisers (Prompt 10.2, IMP-01)", () => {
@@ -187,7 +193,6 @@ describe("Student import header & row contract (Prompt 9.2)", () => {
 
     // Row 4: all optional cells empty -> empty cells parse cleanly as { kind: "empty" }
     expect(parsed.rows[3]!.parsed).toEqual({
-      academicCells: {},
       rollNo: "DEMO-004",
       name: { kind: "empty" },
       email: { kind: "empty" },

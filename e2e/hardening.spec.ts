@@ -291,8 +291,8 @@ for (const role of ["member", "staff", "hq"] as const) {
             "/app/opportunities",
           ]
         : role === "staff"
-          ? ["/admin", "/admin/verification", "/admin/students", "/admin/assessments"]
-          : ["/hq", "/hq/academics", "/hq/assessments", "/hq/rankings/codeforces"];
+          ? ["/admin", "/admin/verification", "/admin/students"]
+          : ["/hq", "/hq/academics", "/hq/rankings/codeforces"];
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       for (const path of paths) {
@@ -300,26 +300,11 @@ for (const role of ["member", "staff", "hq"] as const) {
         expect(response?.status()).toBe(200);
         await page.waitForLoadState("networkidle");
         if (path === "/hq/academics" && width === 390) {
-          const grid = page.getByRole("region", { name: "Scrollable marks table" });
+          const grid = page.getByRole("region", { name: "Scrollable SGPA table" });
           expect(
             await grid.evaluate((element) => element.scrollWidth - element.clientWidth),
           ).toBeLessThanOrEqual(1);
           await scan(page, "route.hq.academics", "hq-mobile-cards");
-          await page.emulateMedia({ colorScheme: "light" });
-          await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
-        }
-        if (path.endsWith("/assessments") && width === 390) {
-          const grid = page.getByRole("table", {
-            name: "Assessment scores for the selected batch",
-          });
-          expect(
-            await grid.evaluate((element) => element.scrollWidth - element.clientWidth),
-          ).toBeLessThanOrEqual(1);
-          await scan(
-            page,
-            `route.${role === "hq" ? "hq" : "admin"}.assessments`,
-            `${role}-mobile-cards`,
-          );
           await page.emulateMedia({ colorScheme: "light" });
           await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
         }

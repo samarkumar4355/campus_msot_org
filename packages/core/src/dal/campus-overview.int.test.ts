@@ -71,7 +71,6 @@ function viewer(
 }
 
 async function fixture(db: Executor) {
-  await db.update(schema.assessmentType).set({ active: false });
   const campus = await makeCampus(db);
   const remoteCampus = await makeCampus(db);
   const emptyCampus = await makeCampus(db);
@@ -170,10 +169,8 @@ async function fixture(db: Executor) {
       academics: "0",
       dsa: "0",
       projectsGithub: "0",
-      csFundamentals: "0",
       openSource: "0",
       hackathons: "0",
-      communicationAptitude: "0",
       explanation: {},
       inputHash: "demo-overview",
     });
@@ -580,10 +577,9 @@ describe("campus overview aggregate correctness and authorization", () => {
       ).toHaveLength(6);
     }));
 
-  it("counts one follow-up per student and matches its roster filter, with title tiers, HQ privacy and the approved attendance boundary", () =>
+  it("counts one follow-up per student and matches its roster filter for staff and President titles", () =>
     withRollback(async (db) => {
       const f = await fixture(db);
-      await db.update(schema.assessmentType).set({ active: false });
       const president = await scopeFor(
         viewer(f.user.id, f.campus.id, "president"),
         "students",
@@ -602,38 +598,7 @@ describe("campus overview aggregate correctness and authorization", () => {
         ).total;
       expect(await countFor(f.scope)).toBe(2);
       expect(await rosterCount(f.scope)).toBe(2);
-      await db.insert(schema.academicProfile).values({
-        studentId: f.alice.id,
-        activeBacklogs: 0,
-        attendancePct: "75.00",
-        updatedBy: f.user.id,
-        asOf: new Date(),
-      });
-      expect(await countFor(f.scope)).toBe(2);
-      await db
-        .update(schema.academicProfile)
-        .set({ attendancePct: "74.99" })
-        .where(eq(schema.academicProfile.studentId, f.alice.id));
-      expect(await countFor(f.scope)).toBe(3);
-      expect(await rosterCount(f.scope)).toBe(3);
       expect(await countFor(president)).toBe(2);
-      await setSetting(db, "privacy.fieldAudience", {
-        "academic_profile.attendancePct": "super_admin",
-      });
-      expect(await countFor(f.scope)).toBe(2);
-      await setSetting(db, "privacy.fieldAudience", {});
-      await db
-        .update(schema.academicProfile)
-        .set({ attendancePct: "75.00", activeBacklogs: 1 })
-        .where(eq(schema.academicProfile.studentId, f.alice.id));
-      expect(await countFor(f.scope)).toBe(3);
-      expect(await countFor(president)).toBe(2);
-      await db.insert(schema.fieldVisibilityOverride).values({
-        studentId: f.alice.id,
-        fieldKey: "academic_profile.activeBacklogs",
-        audience: "super_admin",
-      });
-      expect(await countFor(f.scope)).toBe(2);
       await db.insert(schema.platformSyncState).values({
         externalAccountId: (
           await db
@@ -647,30 +612,9 @@ describe("campus overview aggregate correctness and authorization", () => {
       expect(await rosterCount(f.scope)).toBe(3);
     }));
 
-  it("detects missing assessment types, 30-day inactivity and time-derived stale syncs without counting unrelated campus students", () =>
+  it("detects 30-day inactivity and time-derived stale syncs without counting unrelated campus students", () =>
     withRollback(async (db) => {
       const f = await fixture(db);
-      await db.update(schema.assessmentType).set({ active: false });
-      const [type] = await db
-        .insert(schema.assessmentType)
-        .values({
-          code: "DEMO_OVERVIEW_MOCK",
-          name: "DEMO mock",
-          scoreArea: "dsa",
-          maxScore: "100",
-        })
-        .returning();
-      if (!type) throw new Error("Missing DEMO assessment type");
-      expect((await getOverviewFollowup(f.scope, undefined, db)).count).toBe(4);
-      for (const person of [f.alice, f.cara])
-        await db.insert(schema.assessmentScore).values({
-          studentId: person.id,
-          assessmentTypeId: type.id,
-          assessedOn: "2026-12-03",
-          score: "50",
-          maxScoreAtEntry: "100",
-          evaluatorUserId: f.user.id,
-        });
       expect((await getOverviewFollowup(f.scope, undefined, db)).count).toBe(2);
       await db
         .update(schema.student)

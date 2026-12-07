@@ -276,7 +276,7 @@ test("HQ freezes and compares quarters; student sees own cohort timeline", async
       await db.delete(schema.project).where(eq(schema.project.workItemId, projectId));
       await db.delete(schema.workItem).where(eq(schema.workItem.id, projectId));
     }
-    await db.delete(schema.academicProfile).where(eq(schema.academicProfile.studentId, student.id));
+    await db.delete(schema.semesterResult).where(eq(schema.semesterResult.studentId, student.id));
     await db.delete(schema.enrolment).where(eq(schema.enrolment.studentId, student.id));
     await db.transaction(async (tx) => {
       const accounts = await tx

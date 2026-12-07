@@ -2,8 +2,6 @@ import type { ScoringConfig } from "./config";
 import type {
   AreaExplanation,
   AreaScore,
-  AssessmentInput,
-  AssessmentType,
   ExplanationComponent,
   NextStep,
   ReadinessArea,
@@ -16,10 +14,8 @@ const AREAS: readonly ReadinessArea[] = [
   "academics",
   "dsa",
   "projectsGithub",
-  "csFundamentals",
   "openSource",
   "hackathons",
-  "communicationAptitude",
 ];
 
 function clamp01(value: number): number {
@@ -37,12 +33,6 @@ function display(tenths: number): number {
 function trusted(state: SourceState): boolean {
   return state === "api_ok" || state === "api_stale" || state === "manual_verified";
 }
-function normalise(record: AssessmentInput | undefined): number {
-  return record === undefined
-    ? 0
-    : clamp01(nonNegative(record.score) / nonNegative(record.maxAtEntry));
-}
-
 function component(
   key: string,
   raw: number | string | null,
@@ -77,25 +67,6 @@ function area(
   };
 }
 
-function assessment(
-  config: ScoringConfig,
-  inputs: ScoringInputs,
-  type: AssessmentType,
-  maxMarks: number,
-  missingLabel: string,
-): ExplanationComponent {
-  const record = inputs.assessments[type];
-  const ratio = normalise(record);
-  return component(
-    type,
-    record === undefined ? null : record.score,
-    ratio,
-    ratio * maxMarks,
-    maxMarks,
-    record === undefined ? missingLabel : undefined,
-  );
-}
-
 function nextSteps(
   config: ScoringConfig,
   scores: Record<ReadinessArea, AreaScore>,
@@ -124,27 +95,6 @@ function nextSteps(
     gain: number;
   }[] = [
     {
-      key: "dsa-assessment",
-      area: "dsa",
-      label: "Take the DSA assessment",
-      actionability: 1,
-      gain:
-        config.weights.dsa *
-        config.dsa.mockShare *
-        (1 - normalise(inputs.assessments[config.dsa.mockAssessment])),
-    },
-    {
-      key: "dbms-assessment",
-      area: "csFundamentals",
-      label: "Take the DBMS assessment",
-      actionability: 0.95,
-      gain:
-        (config.weights.csFundamentals *
-          config.csFundamentals.coreShare *
-          (1 - normalise(inputs.assessments.dbms))) /
-        config.csFundamentals.core.length,
-    },
-    {
       key: "project",
       area: "projectsGithub",
       label: "Submit a deployed project for review",
@@ -163,16 +113,6 @@ function nextSteps(
       gain: config.weights.openSource - scores.openSource.display,
     },
     {
-      key: "communication",
-      area: "communicationAptitude",
-      label: "Take the aptitude assessment",
-      actionability: 0.8,
-      gain:
-        config.weights.communicationAptitude *
-        config.communicationAptitude.aptitude *
-        (1 - normalise(inputs.assessments.aptitude)),
-    },
-    {
       key: "hackathon",
       area: "hackathons",
       label: "Verify an international hackathon win",
@@ -186,7 +126,7 @@ function nextSteps(
     {
       key: "academics",
       area: "academics",
-      label: "Update CGPA and MST/UT records and clear backlogs",
+      label: "Raise your SGPA next semester",
       actionability: 0.65,
       gain: config.weights.academics - scores.academics.display,
     },
@@ -212,44 +152,19 @@ function nextSteps(
 
 export function computeReadiness(inputs: ScoringInputs, config: ScoringConfig): ScoreResult {
   const academicsWeight = config.weights.academics;
-  const cgpaRatio =
-    inputs.cgpa === null ? 0 : clamp01(nonNegative(inputs.cgpa) / config.academics.cgpaMax);
-  const mstRatio =
-    inputs.mstUtRecords.length === 0
-      ? 0
-      : inputs.mstUtRecords.reduce((total, record) => total + normalise(record), 0) /
-        inputs.mstUtRecords.length;
-  const useMstFully =
-    inputs.year === 1 && inputs.cgpa === null && config.academics.year1NoCgpaUsesMstUtFully;
-  const academicRaw =
-    academicsWeight *
-      (useMstFully
-        ? mstRatio
-        : config.academics.cgpaShare * cgpaRatio + config.academics.mstUtShare * mstRatio) -
-    config.academics.backlogPenaltyPerBacklog * nonNegative(inputs.activeBacklogs);
-  const academics = area(academicRaw, academicsWeight, [
+  const sgpas = inputs.sgpas.filter((value) => Number.isFinite(value));
+  const meanSgpa =
+    sgpas.length === 0 ? null : sgpas.reduce((total, value) => total + value, 0) / sgpas.length;
+  const sgpaRatio =
+    meanSgpa === null ? 0 : clamp01(nonNegative(meanSgpa) / config.academics.sgpaMax);
+  const academics = area(academicsWeight * sgpaRatio, academicsWeight, [
     component(
-      "cgpa",
-      inputs.cgpa,
-      cgpaRatio,
-      academicsWeight * config.academics.cgpaShare * cgpaRatio,
-      academicsWeight * config.academics.cgpaShare,
-      inputs.cgpa === null && !useMstFully ? "CGPA not entered" : undefined,
-    ),
-    component(
-      "mst_ut",
-      inputs.mstUtRecords.length === 0 ? null : "mean",
-      mstRatio,
-      academicsWeight * (useMstFully ? 1 : config.academics.mstUtShare) * mstRatio,
-      academicsWeight * (useMstFully ? 1 : config.academics.mstUtShare),
-      inputs.mstUtRecords.length === 0 ? "No MST/UT records" : undefined,
-    ),
-    component(
-      "active_backlogs",
-      inputs.activeBacklogs,
-      0,
-      -config.academics.backlogPenaltyPerBacklog * nonNegative(inputs.activeBacklogs),
-      0,
+      "sgpa",
+      meanSgpa,
+      sgpaRatio,
+      academicsWeight * sgpaRatio,
+      academicsWeight,
+      meanSgpa === null ? "No SGPA entered yet" : undefined,
     ),
   ]);
 
@@ -273,18 +188,9 @@ export function computeReadiness(inputs: ScoringInputs, config: ScoringConfig): 
     return [clamp01((nonNegative(rating[config.dsa.ratingField]) - low) / (high - low))];
   });
   const ratingRatio = ratingRatios.length === 0 ? 0 : Math.max(...ratingRatios);
-  const mock = assessment(
-    config,
-    inputs,
-    config.dsa.mockAssessment,
-    config.weights.dsa * config.dsa.mockShare,
-    "Take the DSA assessment",
-  );
   const dsa = area(
     config.weights.dsa *
-      (config.dsa.problemShare * problemRatio +
-        config.dsa.ratingShare * ratingRatio +
-        config.dsa.mockShare * mock.normalised),
+      (config.dsa.problemShare * problemRatio + config.dsa.ratingShare * ratingRatio),
     config.weights.dsa,
     [
       component(
@@ -303,7 +209,6 @@ export function computeReadiness(inputs: ScoringInputs, config: ScoringConfig): 
         config.weights.dsa * config.dsa.ratingShare,
         ratingRatios.length === 0 ? "No verified platform rating" : undefined,
       ),
-      mock,
     ],
   );
 
@@ -351,33 +256,6 @@ export function computeReadiness(inputs: ScoringInputs, config: ScoringConfig): 
     ],
   );
 
-  const coreComponents = config.csFundamentals.core.map((type) =>
-    assessment(
-      config,
-      inputs,
-      type,
-      (config.weights.csFundamentals * config.csFundamentals.coreShare) /
-        config.csFundamentals.core.length,
-      `No ${type.toUpperCase()} test yet`,
-    ),
-  );
-  const coreRatio =
-    coreComponents.reduce((total, value) => total + value.normalised, 0) / coreComponents.length;
-  const systemDesign = assessment(
-    config,
-    inputs,
-    config.csFundamentals.systemDesign,
-    config.weights.csFundamentals * config.csFundamentals.systemDesignShare,
-    "No System Design test yet",
-  );
-  const csFundamentals = area(
-    config.weights.csFundamentals *
-      (config.csFundamentals.coreShare * coreRatio +
-        config.csFundamentals.systemDesignShare * systemDesign.normalised),
-    config.weights.csFundamentals,
-    [...coreComponents, systemDesign],
-  );
-
   const hasProgram = inputs.verifiedOssPrograms.some((program) =>
     config.openSource.programFullMarks.includes(program),
   );
@@ -421,44 +299,12 @@ export function computeReadiness(inputs: ScoringInputs, config: ScoringConfig): 
     ),
   ]);
 
-  const aptitude = assessment(
-    config,
-    inputs,
-    "aptitude",
-    config.weights.communicationAptitude * config.communicationAptitude.aptitude,
-    "No Aptitude test yet",
-  );
-  const mockInterview = assessment(
-    config,
-    inputs,
-    "mock_interview",
-    config.weights.communicationAptitude * config.communicationAptitude.mockInterview,
-    "No Mock Interview test yet",
-  );
-  const groupDiscussion = assessment(
-    config,
-    inputs,
-    "group_discussion",
-    config.weights.communicationAptitude * config.communicationAptitude.groupDiscussion,
-    "No Group Discussion test yet",
-  );
-  const communicationAptitude = area(
-    config.weights.communicationAptitude *
-      (config.communicationAptitude.aptitude * aptitude.normalised +
-        config.communicationAptitude.mockInterview * mockInterview.normalised +
-        config.communicationAptitude.groupDiscussion * groupDiscussion.normalised),
-    config.weights.communicationAptitude,
-    [aptitude, mockInterview, groupDiscussion],
-  );
-
   const areas = {
     academics,
     dsa,
     projectsGithub,
-    csFundamentals,
     openSource,
     hackathons,
-    communicationAptitude,
   };
   const totalTenths = AREAS.reduce((total, key) => total + areas[key].tenths, 0);
   const total = display(totalTenths);

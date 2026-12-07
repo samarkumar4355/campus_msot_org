@@ -268,8 +268,7 @@ export async function scopeFor(
   }
   if (
     intent === "write" &&
-    (module === "assessments" ||
-      module === "opportunities" ||
+    (module === "opportunities" ||
       module === "events_clubs" ||
       module === "academics" ||
       module === "readiness")
@@ -364,7 +363,6 @@ export async function scopeFor(
     "handles",
     "manual_stats",
     "academics",
-    "assessments",
     "readiness",
     "exports",
   ]);

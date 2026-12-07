@@ -374,22 +374,6 @@ const BASE_ROUTE_MANIFEST: readonly RouteManifestEntry[] = [
     appFile: "admin/readiness/config/page.tsx",
   },
   {
-    key: "route.hq.assessments",
-    pattern: "/hq/assessments",
-    samplePath: "/hq/assessments",
-    zone: "hq",
-    module: "assessments",
-    appFile: "hq/assessments/page.tsx",
-  },
-  {
-    key: "route.admin.assessments",
-    pattern: "/admin/assessments",
-    samplePath: "/admin/assessments",
-    zone: "admin",
-    module: "assessments",
-    appFile: "admin/assessments/page.tsx",
-  },
-  {
     key: "route.hq.academics.import",
     pattern: "/hq/academics/import",
     samplePath: "/hq/academics/import",

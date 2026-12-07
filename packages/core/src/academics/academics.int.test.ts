@@ -14,7 +14,7 @@ import {
   type AcademicContext,
 } from "./index";
 
-const blank = { tenthPct: "", twelfthPct: "", cgpa: "", activeBacklogs: "0", attendancePct: "" };
+const blank = { sgpa: "" };
 const deps = (db: Executor, viewer: Viewer) => ({ db, getViewer: () => Promise.resolve(viewer) });
 async function setup(db: Executor) {
   const world = await seedAuthzFixtures(db);
@@ -27,33 +27,29 @@ async function setup(db: Executor) {
     campusId: world.campuses.G.id,
     batchId: world.batches.G1.id,
     sessionId: session.id,
-    view: "summary",
     semesterNo: 1,
-    kind: "MST",
-    sequence: 1,
-    subject: "",
   };
   return { ...world, context };
 }
-describe("HQ academic transactional grid", () => {
-  it("saves all views, audits every change, preserves zero, rejects stale saves and deduplicates null subjects", () =>
+describe("SGPA transactional grid", () => {
+  it("saves SGPA, audits every change, preserves zero and rejects stale saves", () =>
     withRollback(async (db) => {
       const { fixtures, context } = await setup(db);
       const sa = deps(db, fixtures.sa.viewer);
       const studentId = fixtures.stuG1.studentId!;
       const result = await saveAcademicGridAction(
-        {
-          context,
-          rows: [{ studentId, before: blank, values: { ...blank, cgpa: "8.50", tenthPct: "0" } }],
-        },
+        { context, rows: [{ studentId, before: blank, values: { sgpa: "0" } }] },
         sa,
       );
-      expect(result.changedCells).toBe(2);
+      expect(result.changedCells).toBe(1);
       expect(await queuedStudentRecomputes(db, studentId)).toBe(1);
+      await saveAcademicGridAction(
+        { context, rows: [{ studentId, before: { sgpa: "0" }, values: { sgpa: "9.25" } }] },
+        sa,
+      );
       const history = await academicHistoryAction({ studentId }, sa);
-      expect(history).toHaveLength(2);
       expect(history.map((r) => r.after)).toEqual(
-        expect.arrayContaining([{ value: "0" }, { value: "8.5" }]),
+        expect.arrayContaining([{ value: "0" }, { value: "9.25" }]),
       );
       expect(
         history.every(
@@ -66,56 +62,34 @@ describe("HQ academic transactional grid", () => {
       ).toBe(true);
       await expect(
         saveAcademicGridAction(
-          { context, rows: [{ studentId, before: blank, values: { ...blank, cgpa: "9" } }] },
+          { context, rows: [{ studentId, before: blank, values: { sgpa: "9" } }] },
           sa,
         ),
       ).rejects.toMatchObject({ status: 422 });
-      await saveAcademicGridAction(
-        {
-          context: { ...context, view: "semester" },
-          rows: [{ studentId, before: { sgpa: "" }, values: { sgpa: "9.25" } }],
-        },
-        sa,
-      );
-      const internal = { ...context, view: "internal" as const };
-      const values = { score: "0", maxScore: "40", heldOn: "2026-11-30" };
-      await saveAcademicGridAction(
-        {
-          context: internal,
-          rows: [{ studentId, before: { score: "", maxScore: "", heldOn: "" }, values }],
-        },
-        sa,
-      );
-      await saveAcademicGridAction(
-        {
-          context: internal,
-          rows: [{ studentId, before: values, values: { ...values, score: "32" } }],
-        },
-        sa,
-      );
-      expect(await db.select().from(schema.internalAssessment)).toHaveLength(1);
       const scope = await scopeFor(fixtures.sa.viewer, "academics", "read", { db });
       expect(
-        (await getAcademicGrid(scope, internal, db)).find((r) => r.studentId === studentId)?.values
-          .score,
-      ).toBe("32");
+        (await getAcademicGrid(scope, context, db)).find((r) => r.studentId === studentId)?.values
+          .sgpa,
+      ).toBe("9.25");
+      expect(
+        await db
+          .select()
+          .from(schema.semesterResult)
+          .where(eq(schema.semesterResult.studentId, studentId)),
+      ).toHaveLength(1);
     }));
   it("rolls back earlier rows and audits when a later student is outside the batch; invalid cell writes nothing", () =>
     withRollback(async (db) => {
       const { fixtures, context } = await setup(db);
       const sa = deps(db, fixtures.sa.viewer);
-      const row = {
-        studentId: fixtures.stuG1.studentId!,
-        before: blank,
-        values: { ...blank, cgpa: "8" },
-      };
+      const row = { studentId: fixtures.stuG1.studentId!, before: blank, values: { sgpa: "8" } };
       await expect(
         saveAcademicGridAction(
           { context, rows: [row, { ...row, studentId: fixtures.stuJ1.studentId! }] },
           sa,
         ),
       ).rejects.toMatchObject({ status: 404 });
-      expect(await db.select().from(schema.academicProfile)).toHaveLength(0);
+      expect(await db.select().from(schema.semesterResult)).toHaveLength(0);
       expect(
         await db
           .select()
@@ -126,17 +100,14 @@ describe("HQ academic transactional grid", () => {
         saveAcademicGridAction(
           {
             context,
-            rows: [
-              row,
-              { ...row, studentId: fixtures.stuG2.studentId!, values: { ...blank, cgpa: "11" } },
-            ],
+            rows: [row, { ...row, studentId: fixtures.stuG2.studentId!, values: { sgpa: "11" } }],
           },
           sa,
         ),
       ).rejects.toMatchObject({ status: 422 });
-      expect(await db.select().from(schema.academicProfile)).toHaveLength(0);
+      expect(await db.select().from(schema.semesterResult)).toHaveLength(0);
     }));
-  it("denies every non-HQ actor, denies stale authentication, and leaves academic rows unchanged", () =>
+  it("denies every non-HQ actor, denies stale authentication, and leaves SGPA rows unchanged", () =>
     withRollback(async (db) => {
       const { fixtures, context } = await setup(db);
       const studentId = fixtures.stuG1.studentId!;
@@ -144,7 +115,7 @@ describe("HQ academic transactional grid", () => {
         const status = id === "anon" ? 401 : 403;
         await expect(
           saveAcademicGridAction(
-            { context, rows: [{ studentId, before: blank, values: { ...blank, cgpa: "8" } }] },
+            { context, rows: [{ studentId, before: blank, values: { sgpa: "8" } }] },
             deps(db, fixtures[id].viewer),
           ),
         ).rejects.toMatchObject({ status });
@@ -156,67 +127,49 @@ describe("HQ academic transactional grid", () => {
       if (!viewer.authenticated) throw new Error("Missing HQ viewer");
       await expect(
         saveAcademicGridAction(
-          { context, rows: [{ studentId, before: blank, values: { ...blank, cgpa: "8" } }] },
+          { context, rows: [{ studentId, before: blank, values: { sgpa: "8" } }] },
           deps(db, {
             ...viewer,
             session: { ...viewer.session, createdAt: new Date(0), reauthAt: null },
           }),
         ),
       ).rejects.toMatchObject({ name: "FreshAuthRequiredError" });
-      expect(await db.select().from(schema.academicProfile)).toHaveLength(0);
+      expect(await db.select().from(schema.semesterResult)).toHaveLength(0);
     }));
   it("enforces database constraints independently of Zod", () =>
     withRollback(async (db) => {
       const { fixtures, context } = await setup(db);
-      const common = { studentId: fixtures.stuG1.studentId!, updatedBy: fixtures.sa.userId! };
+      const common = {
+        studentId: fixtures.stuG1.studentId!,
+        updatedBy: fixtures.sa.userId!,
+        sessionId: context.sessionId,
+      };
       for (const values of [
-        { cgpa: "11" },
-        { tenthPct: "101" },
-        { twelfthPct: "-1" },
-        { attendancePct: "101" },
-        { activeBacklogs: -1 },
+        { semesterNo: 13, sgpa: "8" },
+        { semesterNo: 1, sgpa: "10.5" },
+        { semesterNo: 1, sgpa: "-1" },
       ])
         await expectPgError(
           db,
-          (tx) => tx.insert(schema.academicProfile).values({ ...common, ...values }),
-          { code: "23514" },
+          (tx) => tx.insert(schema.semesterResult).values({ ...common, ...values }),
+          {
+            code: "23514",
+          },
         );
+      await db.insert(schema.semesterResult).values({ ...common, semesterNo: 1, sgpa: "8" });
       await expectPgError(
         db,
-        (tx) =>
-          tx
-            .insert(schema.semesterResult)
-            .values({ ...common, sessionId: context.sessionId, semesterNo: 13, sgpa: "8" }),
-        { code: "23514" },
+        (tx) => tx.insert(schema.semesterResult).values({ ...common, semesterNo: 1, sgpa: "9" }),
+        { code: "23505" },
       );
-      const internal = {
-        ...common,
-        sessionId: context.sessionId,
-        semesterNo: 1,
-        kind: "MST",
-        sequence: 1,
-        subject: null,
-        score: "10",
-        maxScore: "40",
-        heldOn: "2026-11-30",
-      };
-      await expectPgError(
-        db,
-        (tx) => tx.insert(schema.internalAssessment).values({ ...internal, score: "41" }),
-        { code: "23514" },
-      );
-      await db.insert(schema.internalAssessment).values(internal);
-      await expectPgError(db, (tx) => tx.insert(schema.internalAssessment).values(internal), {
-        code: "23505",
-      });
       expect(
         await db
           .select()
-          .from(schema.internalAssessment)
+          .from(schema.semesterResult)
           .where(
             and(
-              eq(schema.internalAssessment.studentId, common.studentId),
-              eq(schema.internalAssessment.score, "10"),
+              eq(schema.semesterResult.studentId, common.studentId),
+              eq(schema.semesterResult.sgpa, "8.00"),
             ),
           ),
       ).toHaveLength(1);

@@ -60,43 +60,6 @@ async function reportFixture(db: Executor) {
       asOf: new Date(`2026-11-${String(day).padStart(2, "0")}T06:00:00Z`),
       capturedAt: new Date(`2026-11-${String(day).padStart(2, "0")}T06:00:00Z`),
     });
-  const [type] = await db
-    .insert(schema.assessmentType)
-    .values({
-      code: `demo-${f.campus.id}`,
-      name: "DEMO subject",
-      maxScore: "100",
-      scoreArea: "dsa",
-      active: true,
-    })
-    .returning();
-  if (!type) throw new Error("Missing DEMO assessment type");
-  await db.insert(schema.assessmentScore).values([
-    {
-      studentId: f.alice.id,
-      assessmentTypeId: type.id,
-      assessedOn: "2026-11-01",
-      score: "10",
-      maxScoreAtEntry: "100",
-      evaluatorUserId: actorId,
-    },
-    {
-      studentId: f.alice.id,
-      assessmentTypeId: type.id,
-      assessedOn: "2026-11-20",
-      score: "30",
-      maxScoreAtEntry: "50",
-      evaluatorUserId: actorId,
-    },
-    {
-      studentId: f.bob.id,
-      assessmentTypeId: type.id,
-      assessedOn: "2026-11-20",
-      score: "80",
-      maxScoreAtEntry: "100",
-      evaluatorUserId: actorId,
-    },
-  ]);
   const [listing] = await db
     .select()
     .from(schema.opportunity)
@@ -105,7 +68,7 @@ async function reportFixture(db: Executor) {
   await db
     .insert(schema.opportunityBookmark)
     .values({ studentId: f.alice.id, opportunityId: listing.id });
-  return { ...f, type, listing };
+  return { ...f, listing };
 }
 
 const metric = (rows: readonly ReportRow[], name: string, group?: string): ReportRow | undefined =>
@@ -247,17 +210,12 @@ describe("nine scoped reports", () => {
         "Source mix",
       ])
         expect(metric(opportunities, name)?.value, name).toBe(1);
-      const assessments = (await read("assessments")).filter((row) =>
-        row.group.startsWith(f.type.code),
-      );
-      expect(metric(assessments, "Students assessed")?.value).toBe(2);
-      expect(metric(assessments, "Coverage")?.value).toBe(66.7);
-      expect(metric(assessments, "Average score")?.value).toBe(55);
-      expect(metric(assessments, "Average normalized score")?.value).toBe(70);
+      const sgpa = (await read("sgpa")).filter((row) => row.campusId === f.campus.id);
+      expect(metric(sgpa, "Students with SGPA", "Semester 1")?.value).toBe(2);
+      expect(metric(sgpa, "Average SGPA", "Semester 1")?.value).toBe(7);
       const followup = await read("action-required");
-      expect(followup).toHaveLength(3);
-      expect(followup.find((row) => row.student === f.alice.fullName)?.reasons).toContain(
-        "active_backlogs",
+      expect(JSON.stringify(followup)).not.toMatch(
+        /active_backlogs|low_attendance|missing_assessment/u,
       );
       expect(followup.every((row) => row.nextStep && row.reasons)).toBe(true);
     }));
@@ -334,16 +292,6 @@ describe("nine scoped reports", () => {
       const f = await reportFixture(db);
       const staff = await scopeFor(f.auth.fixtures.caG.viewer, "reports", "read", { db });
       const president = await scopeFor(f.auth.fixtures.presG.viewer, "reports", "read", { db });
-      const studentId = f.auth.fixtures.stuG1.studentId;
-      const actorId = f.auth.fixtures.sa.userId;
-      if (!studentId || !actorId) throw new Error("Missing DEMO privacy actors");
-      await db.insert(schema.academicProfile).values({
-        studentId,
-        cgpa: "3",
-        activeBacklogs: 2,
-        attendancePct: "60",
-        updatedBy: actorId,
-      });
       for (const key of REPORT_KEYS) {
         const local = await getReport(staff, key, { ...REPORT_LIST.defaults(), pageSize: 100 }, db);
         expect(local.rows.every((row) => row.campusId === f.auth.campuses.G.id)).toBe(true);
@@ -379,16 +327,8 @@ describe("nine scoped reports", () => {
         { ...REPORT_LIST.defaults(), pageSize: 100 },
         db,
       );
-      expect(JSON.stringify(staffAction)).toContain("active_backlogs");
-      expect(JSON.stringify(staffAction)).toContain("low_attendance");
-      const payload = JSON.stringify(action);
-      for (const field of [
-        "active_backlogs",
-        "low_attendance",
-        "cgpa",
-        "attendancePct",
-        "academic_profile",
-      ])
-        expect(payload).not.toContain(field);
+      for (const payload of [JSON.stringify(action), JSON.stringify(staffAction)])
+        for (const field of ["active_backlogs", "low_attendance", "cgpa", "attendancePct"])
+          expect(payload).not.toContain(field);
     }));
 });

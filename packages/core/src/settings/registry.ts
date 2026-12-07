@@ -48,12 +48,6 @@ export const SETTINGS = {
       "Years after deactivation before clearing contact fields; pending OQ-24 legal approval (§10.6).",
     consumer: "Phase 24 (daily retention purge)",
   }),
-  "assessments.campusAdminEntry": define({
-    schema: z.boolean(),
-    default: true,
-    description: "Campus admins may manage assessment scores for their own campus (OQ-21).",
-    consumer: "Phase 15 assessments",
-  }),
   "review.mentorRubric": define({
     schema: z.string().trim().min(1).max(4000),
     default:

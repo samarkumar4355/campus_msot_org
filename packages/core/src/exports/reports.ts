@@ -39,7 +39,7 @@ export const REPORT_EXPORTS = REPORT_KEYS.map((key) =>
         key: "value",
         header: "Value",
         audience: "campus_admin_student",
-        sensitive: key === "assessments" || key === "campus-comparison",
+        sensitive: key === "campus-comparison",
         value: (row) => row.value,
       },
       {

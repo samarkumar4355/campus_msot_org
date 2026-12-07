@@ -17,7 +17,7 @@ export interface OwnDataExport {
   work: Record<string, OwnRecord[]>;
   metrics: Record<string, OwnRecord[]>;
   readiness: { current: OwnRecord[]; snapshots: OwnRecord[] };
-  academics: { record: AcademicRecordView | null; assessments: OwnRecord[] };
+  academics: { record: AcademicRecordView | null };
 }
 export interface OwnDataCsvRow {
   section: string;
@@ -147,10 +147,6 @@ export async function getOwnDataExport(
     .select()
     .from(schema.readinessSnapshotRow)
     .where(eq(schema.readinessSnapshotRow.studentId, id));
-  const assessments = await db
-    .select()
-    .from(schema.assessmentScore)
-    .where(eq(schema.assessmentScore.studentId, id));
   return {
     version: 1,
     generatedAt: formatIstIso(now),
@@ -167,7 +163,6 @@ export async function getOwnDataExport(
     },
     academics: {
       record: await getAcademicRecord(scope, id, db),
-      assessments: assessments.map((row) => ({ ...project(row, "assessment_score", "self") })),
     },
   };
 }

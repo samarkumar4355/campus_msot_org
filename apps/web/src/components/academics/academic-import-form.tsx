@@ -13,12 +13,6 @@ interface Props {
 export function AcademicImportForm({ options }: Props) {
   const [state, action] = useActionState(uploadAcademicImportForm, initialFormState);
   const [campusId, setCampusId] = useState(options.campuses[0]?.id ?? "");
-  const [variant, setVariant] = useState("summary");
-  const columns: Readonly<Record<string, string>> = {
-    summary: "roll_no, tenth_pct, twelfth_pct, cgpa, active_backlogs, attendance_pct",
-    semester: "roll_no, semester_no, sgpa",
-    internal: "roll_no, semester_no, kind, sequence, subject (optional), score, max_score, held_on",
-  };
   return (
     <form action={action} className="space-y-4">
       <FormStatusMessage state={state} />
@@ -61,24 +55,11 @@ export function AcademicImportForm({ options }: Props) {
             ))}
           </select>
         </label>
-        <label>
-          Variant
-          <select
-            name="variant"
-            value={variant}
-            onChange={(e) => setVariant(e.target.value)}
-            className="block rounded border p-2"
-          >
-            <option value="summary">Summary</option>
-            <option value="semester">Semester</option>
-            <option value="internal">MST/UT</option>
-          </select>
-        </label>
       </div>
-      <p className="break-words">Columns: {columns[variant]}</p>
+      <p className="break-words">Columns: roll_no, semester_no, sgpa (0 to 10, up to 2 decimals)</p>
       <p>
-        UTF-8 CSV, maximum 2 MB and 5,000 rows. Dates: YYYY-MM-DD. Every row must be valid before
-        this academic import can be applied.
+        UTF-8 CSV, maximum 2 MB and 5,000 rows. SGPA is the only mark Campus MSOT keeps. Every row
+        must be valid before this import can be applied.
       </p>
       <label className="block">
         CSV file
@@ -100,7 +81,7 @@ export function AcademicImportConfirmForm({ jobId }: { readonly jobId: string })
     <form action={action}>
       <input type="hidden" name="jobId" value={jobId} />
       <FormStatusMessage state={state} />
-      <SubmitButton loadingText="Applying import…">Confirm academic import</SubmitButton>
+      <SubmitButton loadingText="Applying import…">Confirm SGPA import</SubmitButton>
     </form>
   );
 }

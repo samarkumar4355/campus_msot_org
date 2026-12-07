@@ -12,13 +12,11 @@ import type {
 } from "@campus-msot/core/scoring";
 
 const AREA_LABELS: Readonly<Record<ReadinessArea, string>> = {
-  academics: "Academics",
+  academics: "Academics (SGPA)",
   dsa: "DSA",
   projectsGithub: "Projects & GitHub",
-  csFundamentals: "CS fundamentals",
   openSource: "Open source",
   hackathons: "Hackathons",
-  communicationAptitude: "Communication & aptitude",
 };
 
 export function nextStepHref(step: NextStep): string {
@@ -29,8 +27,10 @@ export function nextStepHref(step: NextStep): string {
       return "/app/me/work/new?kind=hackathon";
     case "github":
       return "/app/me/profile";
+    case "academics":
+      return "/app/me/profile";
     default:
-      return "/app/me/readiness#test-coverage";
+      return "/app/me/readiness";
   }
 }
 
@@ -192,9 +192,9 @@ export function StudentDashboard({ readiness, snapshots, detail = false }: Stude
                         {step.label}
                       </Link>
                       <p className="mt-2 text-sm">Up to +{step.potentialGain.toFixed(1)}</p>
-                      {["dsa-assessment", "dbms-assessment", "communication"].includes(step.key) ? (
+                      {step.key === "academics" ? (
                         <p className="text-xs text-text-muted">
-                          Assessment scores are entered by an administrator.
+                          SGPA is entered by your campus manager after results are published.
                         </p>
                       ) : null}
                     </li>
@@ -215,23 +215,6 @@ export function StudentDashboard({ readiness, snapshots, detail = false }: Stude
           </p>
         </section>
       )}
-      <section id="test-coverage" aria-labelledby="coverage-heading" className="space-y-3">
-        <h2 id="coverage-heading" className="text-xl font-semibold">
-          Test coverage
-        </h2>
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {readiness.assessments.map((item) => (
-            <li key={item.code} className="rounded-card border border-border-subtle bg-card-bg p-3">
-              <h3 className="font-medium">{item.name}</h3>
-              <p className="text-sm">
-                {item.score === null
-                  ? "Not attempted — 0 counted"
-                  : `${item.score} / ${item.maxAtEntry} · ${item.assessedOn}`}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
       {detail ? (
         <section
           aria-labelledby="snapshot-heading"

@@ -36,8 +36,6 @@
     "./verification": "./src/verification/index.ts",
     "./academics": "./src/academics/index.ts",
     "./academics/input": "./src/academics/input.ts",
-    "./assessments": "./src/assessments/index.ts",
-    "./assessments/input": "./src/assessments/input.ts",
     "./scoring": "./src/scoring/index.ts",
     "./scoring/config": "./src/scoring/config.ts",
     "./opportunities": "./src/opportunities/index.ts",

@@ -49,11 +49,6 @@ async function filterLabel(
           .select({ label: schema.academicSession.label })
           .from(schema.academicSession)
           .where(eq(schema.academicSession.id, id));
-      case "assessmentTypeId":
-        return db
-          .select({ label: schema.assessmentType.name })
-          .from(schema.assessmentType)
-          .where(eq(schema.assessmentType.id, id));
       case "snapshotId":
         return db
           .select({ label: schema.readinessSnapshot.label })

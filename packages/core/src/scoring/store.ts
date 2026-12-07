@@ -44,15 +44,6 @@ export async function listScoringConfigVersions(
       .orderBy(desc(schema.scoringConfigVersion.version))
   ).map(project);
 }
-export async function listScoringAssessmentTypes(db: Executor = getDb()) {
-  return db
-    .select({
-      code: schema.assessmentType.code,
-      name: schema.assessmentType.name,
-      maxScore: schema.assessmentType.maxScore,
-    })
-    .from(schema.assessmentType);
-}
 export async function getActiveScoringConfig(
   db: Executor = getDb(),
 ): Promise<ScoringConfigVersionRow> {

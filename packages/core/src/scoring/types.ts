@@ -1,14 +1,7 @@
-import type { ScoringConfig } from "./config";
-
-export type AssessmentType = keyof ScoringConfig["assessmentMax"];
 export type RatingPlatform = "leetcode" | "codeforces" | "codechef";
 export type SourceState =
   "api_ok" | "api_stale" | "manual_verified" | "manual_pending" | "unlinked" | "failed";
 
-export interface AssessmentInput {
-  score: number;
-  maxAtEntry: number;
-}
 export interface ProjectInput {
   mentorRating: number;
   liveLinkOk: boolean;
@@ -22,15 +15,13 @@ export interface HackathonInput {
 export interface ScoringInputs {
   asOf: string;
   year: number;
-  cgpa: number | null;
-  mstUtRecords: readonly AssessmentInput[];
-  activeBacklogs: number;
+  /** SGPA of each published semester (0–10). Academics use their mean; SGPA is the only mark kept. */
+  sgpas: readonly number[];
   leetcode: { easy: number; medium: number; hard: number; state: SourceState };
   gfg: { solved: number; state: SourceState };
   platformRatings: Partial<
     Record<RatingPlatform, { current: number; max: number; state: SourceState }>
   >;
-  assessments: Partial<Record<AssessmentType, AssessmentInput>>;
   projects: readonly ProjectInput[];
   github: { state: SourceState };
   contributions365d: number;
@@ -39,14 +30,7 @@ export interface ScoringInputs {
   verifiedHackathons: readonly HackathonInput[];
 }
 
-export type ReadinessArea =
-  | "academics"
-  | "dsa"
-  | "projectsGithub"
-  | "csFundamentals"
-  | "openSource"
-  | "hackathons"
-  | "communicationAptitude";
+export type ReadinessArea = "academics" | "dsa" | "projectsGithub" | "openSource" | "hackathons";
 export type ReadinessCategory = "Ready" | "Almost" | "Needs Work";
 
 export interface ExplanationComponent {

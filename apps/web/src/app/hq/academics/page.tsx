@@ -29,11 +29,7 @@ export default async function AcademicPage({ searchParams }: AcademicPageProps) 
     campusId,
     batchId,
     sessionId: read("sessionId", options.sessions[0]?.id ?? ""),
-    view: read("view", "summary"),
     semesterNo: Number(read("semesterNo", "1")),
-    kind: read("kind", "MST"),
-    sequence: Number(read("sequence", "1")),
-    subject: read("subject", ""),
   });
   const context = parsed.success ? parsed.data : null;
   const loaded = context
@@ -50,7 +46,7 @@ export default async function AcademicPage({ searchParams }: AcademicPageProps) 
     await writeAudit({
       actor: { kind: "user", userId: access.data.viewer.userId },
       action: "academic.drilldown",
-      entityType: "academic_profile",
+      entityType: "semester_result",
       campusId: context.campusId,
       meta: {
         source: "hq.comparison",
@@ -63,17 +59,18 @@ export default async function AcademicPage({ searchParams }: AcademicPageProps) 
   return (
     <div className="space-y-6 min-w-0">
       <div>
-        <h1 className="text-2xl font-semibold">Academic records</h1>
+        <h1 className="text-2xl font-semibold">SGPA</h1>
         <Link href="/hq/academics/import" className="underline">
-          Import academic CSV
+          Import SGPA CSV
         </Link>
         <p className="text-text-muted">
-          HQ-managed marks. Review changes before saving; every changed value is audited.
+          SGPA per semester is the only mark Campus MSOT keeps. Review changes before saving; every
+          changed value is audited.
         </p>
       </div>
       {context ? (
         <ExportMenu
-          csvHref={`/api/v1/exports/academics.${context.view}.csv?${new URLSearchParams(Object.entries(context).map(([key, value]) => [key, String(value)]))}`}
+          csvHref={`/api/v1/exports/academics.semester.csv?${new URLSearchParams(Object.entries(context).map(([key, value]) => [key, String(value)]))}`}
         />
       ) : (
         <p>Select a valid academic grid to export.</p>
@@ -118,14 +115,6 @@ export default async function AcademicPage({ searchParams }: AcademicPageProps) 
           </select>
         </label>
         <label>
-          View
-          <select className="block rounded border p-2" name="view" defaultValue={context?.view}>
-            <option value="summary">Summary</option>
-            <option value="semester">Semester</option>
-            <option value="internal">MST/UT</option>
-          </select>
-        </label>
-        <label>
           Semester
           <input
             className="block w-24 rounded border p-2"
@@ -136,33 +125,6 @@ export default async function AcademicPage({ searchParams }: AcademicPageProps) 
             defaultValue={context?.semesterNo ?? 1}
           />
         </label>
-        <label>
-          Kind
-          <select className="block rounded border p-2" name="kind" defaultValue={context?.kind}>
-            <option>MST</option>
-            <option>UT</option>
-          </select>
-        </label>
-        <label>
-          Sequence
-          <input
-            className="block w-24 rounded border p-2"
-            name="sequence"
-            type="number"
-            min="1"
-            max="32767"
-            defaultValue={context?.sequence ?? 1}
-          />
-        </label>
-        <label>
-          Subject (optional)
-          <input
-            className="block w-40 rounded border p-2"
-            name="subject"
-            maxLength={120}
-            defaultValue={context?.subject}
-          />
-        </label>
         <button className="rounded bg-primary-solid px-4 py-2 text-on-primary" type="submit">
           Load grid
         </button>
@@ -170,7 +132,7 @@ export default async function AcademicPage({ searchParams }: AcademicPageProps) 
       {loaded.error ? (
         <p role="alert">{loaded.error}</p>
       ) : !context ? (
-        <p role="alert">Select a valid campus, batch, session and view.</p>
+        <p role="alert">Select a valid campus, batch, session and semester.</p>
       ) : (
         <AcademicGrid key={JSON.stringify(context)} context={context} rows={rows} />
       )}

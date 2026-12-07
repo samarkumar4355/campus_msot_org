@@ -235,16 +235,6 @@ describe("member profile view DAL (Prompt 20.4)", () => {
         asOf: now,
       });
 
-      await db.insert(schema.academicProfile).values({
-        studentId: target.id,
-        cgpa: "9.40",
-        tenthPct: "95",
-        twelfthPct: "96",
-        activeBacklogs: 0,
-        attendancePct: "98",
-        updatedBy: userPeer.id,
-      });
-
       const [verifiedProject, pendingProject, verifiedCert] = await db
         .insert(schema.workItem)
         .values([

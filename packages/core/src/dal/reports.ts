@@ -192,17 +192,14 @@ function opportunityReport(scope: Scope, f: AnalyticsFilters): SQL {
     UNION ALL SELECT l.campus_id, ${campusLabel()}, 'Manual', 'Current', 'Source mix', count(*)::numeric FROM listings l JOIN campus c ON c.id = l.campus_id GROUP BY l.campus_id, c.name, c.display_label`;
 }
 
-function assessmentReport(f: AnalyticsFilters): SQL {
-  return sql`WITH latest AS (
-    SELECT DISTINCT ON (a.student_id, a.assessment_type_id) a.* FROM assessment_score a JOIN cohort s ON s.id = a.student_id
-    WHERE ${analyticsWindow(sql`a.assessed_on::timestamp AT TIME ZONE 'Asia/Kolkata'`, f)} ORDER BY a.student_id, a.assessment_type_id, a.assessed_on DESC, a.updated_at DESC, a.id DESC
-  ), coverage AS (
-    SELECT s.campus_id, t.code, t.name, count(*)::numeric AS students, count(a.student_id)::numeric AS covered,
-      round(avg(a.score), 2) AS average, round(avg(100.0 * a.score / a.max_score_at_entry), 1) AS normalized
-    FROM cohort s CROSS JOIN assessment_type t LEFT JOIN latest a ON a.student_id = s.id AND a.assessment_type_id = t.id WHERE t.active GROUP BY s.campus_id, t.code, t.name
-  ) SELECT g.campus_id AS "campusId", ${campusLabel()} AS campus, g.code || ': ' || g.name AS "group", 'Latest in selected window'::text AS period,
-      v.metric, v.value, g.students AS denominator, v.unit FROM coverage g JOIN campus c ON c.id = g.campus_id CROSS JOIN LATERAL (VALUES
-        ('Students assessed', g.covered, 'count'), ('Coverage', round(100.0 * g.covered / nullif(g.students, 0), 1), '%'), ('Average score', g.average, 'score'), ('Average normalized score', g.normalized, '%')) v(metric, value, unit)`;
+/** SGPA is the only academic mark kept: average SGPA and coverage per campus and semester. */
+function sgpaReport(): SQL {
+  return sql`WITH semesters AS (
+    SELECT s.campus_id, r.semester_no, count(*)::numeric AS students, round(avg(r.sgpa), 2) AS average
+    FROM cohort s JOIN semester_result r ON r.student_id = s.id GROUP BY s.campus_id, r.semester_no
+  ) SELECT g.campus_id AS "campusId", ${campusLabel()} AS campus, 'Semester ' || g.semester_no AS "group", 'All published'::text AS period,
+      v.metric, v.value, g.students AS denominator, v.unit FROM semesters g JOIN campus c ON c.id = g.campus_id CROSS JOIN LATERAL (VALUES
+        ('Students with SGPA', g.students, 'count'), ('Average SGPA', g.average, 'sgpa')) v(metric, value, unit)`;
 }
 
 function actionReport(scope: Scope, f: AnalyticsFilters): SQL {
@@ -234,8 +231,8 @@ function reportSql(scope: Scope, key: ReportKey, f: AnalyticsFilters): SQL {
       return verificationReport(f);
     case "opportunities":
       return opportunityReport(scope, f);
-    case "assessments":
-      return assessmentReport(f);
+    case "sgpa":
+      return sgpaReport();
     case "action-required":
       return actionReport(scope, f);
   }

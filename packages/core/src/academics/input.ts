@@ -1,37 +1,21 @@
 import { z } from "zod";
 
+/**
+ * SGPA is the only academic mark Campus MSOT keeps: one value (0–10, up to 2 decimals) per student
+ * per semester. 10th/12th %, CGPA, backlogs, attendance and MST/UT marks are not stored.
+ */
 export const academicContextSchema = z.strictObject({
   campusId: z.uuid(),
   batchId: z.uuid(),
-  view: z.enum(["summary", "semester", "internal"]),
   semesterNo: z.number().int().min(1).max(12),
   sessionId: z.uuid(),
-  kind: z.enum(["MST", "UT"]),
-  sequence: z.number().int().min(1).max(32767),
-  subject: z.string().trim().max(120),
 });
 export type AcademicContext = z.infer<typeof academicContextSchema>;
 export interface AcademicColumn {
   readonly key: string;
   readonly label: string;
 }
-export const ACADEMIC_COLUMNS: Readonly<
-  Record<AcademicContext["view"], readonly AcademicColumn[]>
-> = {
-  summary: [
-    { key: "tenthPct", label: "10th %" },
-    { key: "twelfthPct", label: "12th %" },
-    { key: "cgpa", label: "CGPA" },
-    { key: "activeBacklogs", label: "Active backlogs" },
-    { key: "attendancePct", label: "Attendance %" },
-  ],
-  semester: [{ key: "sgpa", label: "SGPA" }],
-  internal: [
-    { key: "score", label: "Score" },
-    { key: "maxScore", label: "Maximum score" },
-    { key: "heldOn", label: "Held on" },
-  ],
-};
+export const ACADEMIC_COLUMNS: readonly AcademicColumn[] = [{ key: "sgpa", label: "SGPA" }];
 export type AcademicValues = Readonly<Record<string, string>>;
 export interface AcademicGridRow {
   readonly studentId: string;
@@ -55,12 +39,12 @@ export const saveAcademicSchema = z
   })
   .superRefine((input, ctx) => {
     const ids = new Set<string>();
+    const keys = ACADEMIC_COLUMNS.map((c) => c.key);
     input.rows.forEach((row, index) => {
       if (ids.has(row.studentId))
         ctx.addIssue({ code: "custom", path: ["rows", index], message: "Duplicate student." });
       ids.add(row.studentId);
       for (const values of [row.before, row.values]) {
-        const keys = ACADEMIC_COLUMNS[input.context.view].map((c) => c.key);
         if (Object.keys(values).length !== keys.length || keys.some((k) => !(k in values)))
           ctx.addIssue({
             code: "custom",
@@ -68,51 +52,20 @@ export const saveAcademicSchema = z
             message: "Unexpected or missing academic columns.",
           });
       }
-      for (const [field, message] of Object.entries(
-        validateAcademicValues(input.context.view, row.values),
-      ))
+      for (const [field, message] of Object.entries(validateAcademicValues(row.values)))
         ctx.addIssue({ code: "custom", path: ["rows", index, "values", field], message });
     });
   });
 export type SaveAcademicInput = z.infer<typeof saveAcademicSchema>;
-export function validateAcademicValues(
-  view: AcademicContext["view"],
-  values: AcademicValues,
-): Record<string, string> {
+export function validateAcademicValues(values: AcademicValues): Record<string, string> {
   const errors: Record<string, string> = {};
-  for (const { key, label } of ACADEMIC_COLUMNS[view]) {
+  for (const { key, label } of ACADEMIC_COLUMNS) {
     const value = values[key] ?? "";
-    if (view === "summary" && key !== "activeBacklogs" && value === "") continue;
-    if (key === "heldOn") {
-      if (!z.iso.date().safeParse(value).success) errors[key] = "Use a valid YYYY-MM-DD date.";
-      continue;
-    }
-    const maximum =
-      key === "activeBacklogs"
-        ? 32767
-        : ["cgpa", "sgpa"].includes(key)
-          ? 10
-          : ["score", "maxScore"].includes(key)
-            ? 99999999.99
-            : 100;
-    if (
-      !/^\d+(\.\d{1,2})?$/.test(value) ||
-      Number(value) > maximum ||
-      (key === "activeBacklogs" && !/^\d+$/.test(value)) ||
-      (key === "maxScore" && Number(value) <= 0)
-    )
-      errors[key] =
-        `${label}: enter ${key === "maxScore" ? "more than 0" : "0"} to ${maximum}${key === "activeBacklogs" ? " (whole number)" : " (up to 2 decimals)"}.`;
+    if (!/^\d+(\.\d{1,2})?$/.test(value) || Number(value) > 10)
+      errors[key] = `${label}: enter 0 to 10 (up to 2 decimals).`;
   }
-  if (
-    view === "internal" &&
-    !errors.score &&
-    !errors.maxScore &&
-    Number(values.score) > Number(values.maxScore)
-  )
-    errors.score = "Score must not exceed maximum score.";
   return errors;
 }
-export function canonicalAcademicValue(key: string, value: string): string {
-  return value === "" || key === "heldOn" ? value : String(Number(value));
+export function canonicalAcademicValue(value: string): string {
+  return value === "" ? value : String(Number(value));
 }

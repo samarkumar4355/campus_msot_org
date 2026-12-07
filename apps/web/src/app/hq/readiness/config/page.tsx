@@ -1,4 +1,4 @@
-import { listScoringConfigVersions, listScoringAssessmentTypes } from "@campus-msot/core/scoring";
+import { listScoringConfigVersions } from "@campus-msot/core/scoring";
 
 import { ReadinessConfigEditor } from "@/components/readiness/readiness-config-editor";
 import { checkHqZoneAccess } from "@/lib/zone-guards";
@@ -7,7 +7,6 @@ export default async function HqReadinessConfigPage() {
   const access = await checkHqZoneAccess();
   if (!access.allowed) return null;
   const versions = await listScoringConfigVersions();
-  const assessmentTypes = await listScoringAssessmentTypes();
   return (
     <div className="space-y-6">
       <div>
@@ -18,7 +17,7 @@ export default async function HqReadinessConfigPage() {
           audited.
         </p>
       </div>
-      <ReadinessConfigEditor versions={versions} assessmentTypes={assessmentTypes} />
+      <ReadinessConfigEditor versions={versions} />
     </div>
   );
 }

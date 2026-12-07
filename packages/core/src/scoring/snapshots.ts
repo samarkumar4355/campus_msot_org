@@ -158,13 +158,13 @@ export async function freezeSnapshot(
       const copied = await tx.execute<{ student_id: string }>(sql`
       INSERT INTO readiness_snapshot_row (
         snapshot_id, student_id, campus_id, batch_id, section_id, config_version_id,
-        total, academics, dsa, projects_github, cs_fundamentals, open_source,
-        hackathons, communication_aptitude, category, batch_rank, batch_size,
+        total, academics, dsa, projects_github, open_source,
+        hackathons, category, batch_rank, batch_size,
         campus_rank, campus_size, msot_rank, msot_size, msot_year_rank
       )
       SELECT ${snapshotId}, s.id, s.campus_id, e.batch_id, e.section_id, r.config_version_id,
-        r.total, r.academics, r.dsa, r.projects_github, r.cs_fundamentals, r.open_source,
-        r.hackathons, r.communication_aptitude, r.category, r.batch_rank, r.batch_size,
+        r.total, r.academics, r.dsa, r.projects_github, r.open_source,
+        r.hackathons, r.category, r.batch_rank, r.batch_size,
         r.campus_rank, r.campus_size, r.msot_rank, r.msot_size, r.msot_year_rank
       FROM student s JOIN enrolment e ON e.student_id = s.id AND e.is_active
       JOIN readiness_score_current r ON r.student_id = s.id

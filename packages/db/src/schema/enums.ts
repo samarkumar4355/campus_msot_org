@@ -62,6 +62,7 @@ export const externalPlatform = pgEnum("external_platform", [
   "hackerrank",
 ]);
 
+// "assessments" stays in the Postgres enum only so old import_job rows still read; no new jobs use it.
 export const importJobKind = pgEnum("import_job_kind", ["students", "academics", "assessments"]);
 
 export const importJobStatus = pgEnum("import_job_status", [

@@ -1,7 +1,5 @@
 import Link from "next/link";
 
-import { getSetting } from "@campus-msot/core/settings";
-
 import type { ReactNode } from "react";
 
 import { ExportNotifications } from "@/components/exports/pdf-export";
@@ -32,11 +30,7 @@ export default async function AdminZoneLayout({ children }: Readonly<{ children:
   }
 
   return (
-    <AdminShellLayout
-      assessmentEntry={await getSetting(undefined, "assessments.campusAdminEntry")}
-      viewerEmail={access.data.viewer.email}
-      campusName={access.data.campusName}
-    >
+    <AdminShellLayout viewerEmail={access.data.viewer.email} campusName={access.data.campusName}>
       <ExportNotifications />
       {children}
     </AdminShellLayout>

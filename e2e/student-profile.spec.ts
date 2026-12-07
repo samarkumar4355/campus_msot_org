@@ -271,11 +271,13 @@ test("AC-PROF-04/05 student profile: directory modal, leaderboard modals, direct
     });
 
     // Academic & verified + pending work + review privateNote on peer.
-    await db.insert(schema.academicProfile).values({
+    const [sgpaSession] = await db.select().from(schema.academicSession).limit(1);
+    if (!sgpaSession) throw new Error("Missing DEMO academic session");
+    await db.insert(schema.semesterResult).values({
+      sessionId: sgpaSession.id,
       studentId: peerRow.id,
-      cgpa: "9.88",
-      activeBacklogs: 0,
-      attendancePct: "99",
+      semesterNo: 1,
+      sgpa: "9.88",
       updatedBy: viewer.userId,
     });
 
@@ -599,8 +601,8 @@ test("AC-PROF-04/05 student profile: directory modal, leaderboard modals, direct
         await db.delete(schema.workItem).where(inArray(schema.workItem.id, itemIds));
       }
       await db
-        .delete(schema.academicProfile)
-        .where(inArray(schema.academicProfile.studentId, studentIds));
+        .delete(schema.semesterResult)
+        .where(inArray(schema.semesterResult.studentId, studentIds));
     }
     for (const id of studentIds) {
       await clearStudentPlatformData(db, id);

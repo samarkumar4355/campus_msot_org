@@ -1,41 +1,18 @@
 import { describe, expect, it } from "vitest";
 
-import { validateAcademicValues } from "./input";
+import { ACADEMIC_COLUMNS, validateAcademicValues } from "./input";
 
-describe("academic cell validation", () => {
-  it("allows boundaries and optional blanks", () => {
-    expect(
-      validateAcademicValues("summary", {
-        tenthPct: "100",
-        twelfthPct: "0",
-        cgpa: "10",
-        activeBacklogs: "0",
-        attendancePct: "",
-      }),
-    ).toEqual({});
-    expect(validateAcademicValues("semester", { sgpa: "0" })).toEqual({});
-    expect(
-      validateAcademicValues("internal", { score: "40", maxScore: "40", heldOn: "2026-02-28" }),
-    ).toEqual({});
+describe("academic cell validation (SGPA only)", () => {
+  it("keeps SGPA as the only academic column", () => {
+    expect(ACADEMIC_COLUMNS.map((column) => column.key)).toEqual(["sgpa"]);
   });
-  it("rejects precision, negative, nonfinite, fractional backlogs and invalid dates", () => {
-    expect(
-      Object.keys(
-        validateAcademicValues("summary", {
-          tenthPct: "100.01",
-          twelfthPct: "-1",
-          cgpa: "8.123",
-          activeBacklogs: "1.5",
-          attendancePct: "NaN",
-        }),
-      ),
-    ).toHaveLength(5);
-    expect(
-      validateAcademicValues("internal", { score: "41", maxScore: "40", heldOn: "2026-02-30" }),
-    ).toHaveProperty("score");
-    expect(
-      validateAcademicValues("internal", { score: "0", maxScore: "0", heldOn: "2026-02-30" }),
-    ).toHaveProperty("heldOn");
-    expect(validateAcademicValues("semester", { sgpa: "" })).toHaveProperty("sgpa");
+  it("allows the 0 and 10 boundaries with up to 2 decimals", () => {
+    expect(validateAcademicValues({ sgpa: "0" })).toEqual({});
+    expect(validateAcademicValues({ sgpa: "10" })).toEqual({});
+    expect(validateAcademicValues({ sgpa: "8.75" })).toEqual({});
+  });
+  it("rejects blanks, precision, out of range, negative and nonfinite values", () => {
+    for (const sgpa of ["", "8.123", "10.01", "-1", "NaN"])
+      expect(validateAcademicValues({ sgpa })).toHaveProperty("sgpa");
   });
 });

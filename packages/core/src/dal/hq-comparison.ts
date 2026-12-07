@@ -39,8 +39,8 @@ const comparisonSchema = z.object({
   hackathonPoints: nullable,
   liveOpportunities: count,
   verificationBacklog: count,
-  cgpa: nullable,
-  backlogsPct: nullable,
+  /** Mean of each student's average SGPA (SGPA is the only academic mark kept). */
+  sgpa: nullable,
 });
 export type CampusComparisonRow = z.infer<typeof comparisonSchema>;
 const trendSchema = z.object({
@@ -77,9 +77,9 @@ export async function getHqComparison(
         count(*) FILTER (WHERE s.category = 'Almost') AS almost,
         count(*) FILTER (WHERE s.category = 'Needs Work') AS needs_work,
         count(*) FILTER (WHERE s.category IS NULL) AS unscored,
-        round(avg(ap.cgpa), 2) AS cgpa,
-        round(100.0 * count(*) FILTER (WHERE ap.active_backlogs > 0) / nullif(count(ap.student_id), 0), 1) AS backlogs
-      FROM cohort s LEFT JOIN academic_profile ap ON ap.student_id = s.id GROUP BY s.campus_id
+        round(avg(sg.mean), 2) AS sgpa
+      FROM cohort s LEFT JOIN (SELECT student_id, avg(sgpa) AS mean FROM semester_result GROUP BY student_id) sg
+        ON sg.student_id = s.id GROUP BY s.campus_id
     ), metrics AS (
       SELECT s.campus_id,
         percentile_cont(0.5) WITHIN GROUP (ORDER BY m.problem_points) FILTER (WHERE m.platform = 'leetcode') AS lc,
@@ -122,7 +122,7 @@ export async function getHqComparison(
       'contributorsPct', round(100.0 * coalesce(p.contributors, 0) / nullif(s.students, 0), 1),
       'verifiedProjects', coalesce(w.projects, 0), 'hackathonPoints', CASE WHEN EXISTS (SELECT 1 FROM scoring_config_version WHERE status = 'active') THEN coalesce(w.hackathons, 0) END,
       'verificationBacklog', coalesce(w.pending, 0) + (SELECT count(*) FROM manual_stat_submission m JOIN cohort x ON x.id = m.student_id
-        WHERE x.campus_id = c.id AND m.status = 'pending' AND ${analyticsWindow(sql`m.created_at`, f)}), 'cgpa', s.cgpa, 'backlogsPct', s.backlogs,
+        WHERE x.campus_id = c.id AND m.status = 'pending' AND ${analyticsWindow(sql`m.created_at`, f)}), 'sgpa', s.sgpa,
       'liveOpportunities', (SELECT count(*) FROM opportunity o WHERE o.publish_status = 'published'
         AND (o.opens_at IS NULL OR o.opens_at <= now()) AND (o.deadline_at IS NULL OR o.deadline_at >= now())
         AND ${analyticsWindow(sql`o.created_at`, f)}

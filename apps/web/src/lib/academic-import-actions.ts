@@ -37,7 +37,6 @@ export async function uploadAcademicImportForm(
         options: {
           batchId: form.get("batchId"),
           sessionId: form.get("sessionId"),
-          variant: form.get("variant"),
         },
         fileName: file.name,
         bytes: new Uint8Array(await file.arrayBuffer()),

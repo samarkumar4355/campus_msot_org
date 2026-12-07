@@ -6,7 +6,7 @@ const reports = [
   "open-source",
   "verification",
   "opportunities",
-  "assessments",
+  "sgpa",
   "action-required",
 ].map((key) => `reports.${key}`);
 const rankings = ["rankings.leetcode", "rankings.codeforces", "rankings.codechef"];
@@ -29,9 +29,7 @@ export const ROUTE_EXPORT_LISTS: Readonly<Record<string, readonly string[]>> = {
   "route.admin.readiness": ["readiness"],
   "route.hq.readiness": ["readiness"],
   "route.hq.readiness_snapshots": ["snapshots", "snapshot"],
-  "route.hq.assessments": ["assessments", "assessment.types"],
-  "route.admin.assessments": ["assessments"],
-  "route.hq.academics": ["academics.summary", "academics.semester", "academics.internal"],
+  "route.hq.academics": ["academics.semester"],
   "route.admin.rankings": rankings,
   "route.hq.rankings": rankings,
   "route.admin.oss": ["oss.leaderboard", "oss.prs"],

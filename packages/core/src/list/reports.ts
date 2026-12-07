@@ -11,7 +11,7 @@ export const REPORT_KEYS = [
   "open-source",
   "verification",
   "opportunities",
-  "assessments",
+  "sgpa",
   "action-required",
 ] as const;
 export const reportKeySchema = z.enum(REPORT_KEYS);
@@ -24,7 +24,7 @@ export const REPORT_TITLES: Readonly<Record<ReportKey, string>> = {
   "open-source": "Open-source activity",
   verification: "Verification status and age",
   opportunities: "Opportunities and bookmarks",
-  assessments: "Assessment coverage and averages",
+  sgpa: "SGPA by semester",
   "action-required": "Students requiring action",
 };
 export const REPORT_LIST = defineList({

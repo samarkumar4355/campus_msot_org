@@ -20,11 +20,9 @@ async function uploadInput(ctx: Parameters<Probe>[0]) {
   if (!viewer.student) throw new Error("Missing student");
   return {
     campusId: ctx.fixtures.campuses.G.id,
-    options: { batchId: ctx.fixtures.batches.G1.id, sessionId: session.id, variant: "summary" },
-    fileName: "marks.csv",
-    bytes: new TextEncoder().encode(
-      `roll_no,tenth_pct,twelfth_pct,cgpa,active_backlogs,attendance_pct\n${viewer.student.rollNo},,,8,,\n`,
-    ),
+    options: { batchId: ctx.fixtures.batches.G1.id, sessionId: session.id },
+    fileName: "sgpa.csv",
+    bytes: new TextEncoder().encode(`roll_no,semester_no,sgpa\n${viewer.student.rollNo},1,8\n`),
   };
 }
 export const ACADEMIC_ACTION_PROBES: Readonly<Record<string, Probe>> = {
@@ -47,30 +45,20 @@ export const ACADEMIC_ACTION_PROBES: Readonly<Record<string, Probe>> = {
       })
       .returning();
     if (!session) throw new Error("Session missing");
-    const before = {
-      tenthPct: "",
-      twelfthPct: "",
-      cgpa: "",
-      activeBacklogs: "0",
-      attendancePct: "",
-    };
+    const before = { sgpa: "" };
     return saveAcademicGridAction(
       {
         context: {
           campusId: ctx.fixtures.campuses.G.id,
           batchId: ctx.fixtures.batches.G1.id,
           sessionId: session.id,
-          view: "summary",
           semesterNo: 1,
-          kind: "MST",
-          sequence: 1,
-          subject: "",
         },
         rows: [
           {
             studentId: ctx.fixtures.fixtures.stuG1.studentId,
             before,
-            values: { ...before, cgpa: "8" },
+            values: { sgpa: "8" },
           },
         ],
       },

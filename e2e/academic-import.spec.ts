@@ -14,7 +14,7 @@ import {
   seriousAxeViolations,
 } from "./support/hq";
 
-test("academic import: all variants, HQ roster columns, persisted audits and campus header denial", async ({
+test("academic import: SGPA upload, persisted audits and removed-mark column refusal", async ({
   page,
 }, testInfo) => {
   test.setTimeout(150_000);
@@ -62,74 +62,41 @@ test("academic import: all variants, HQ roster columns, persisted audits and cam
     title: "campus_manager",
   });
   try {
-    for (const [variant, csv] of [
-      [
-        "summary",
-        `roll_no,tenth_pct,twelfth_pct,cgpa,active_backlogs,attendance_pct\n${roll},75,80,8.5,0,90\n`,
-      ],
-      ["semester", `roll_no,semester_no,sgpa\n${roll},1,9.25\n`],
-      [
-        "internal",
-        `roll_no,semester_no,kind,sequence,score,max_score,held_on\n${roll},1,MST,1,32,40,2026-11-30\n`,
-      ],
-    ] as const) {
-      await page.goto("/hq/academics/import");
-      await page
-        .getByRole("combobox", { name: "Campus", exact: true })
-        .selectOption(batch.campusId);
-      await page.getByRole("combobox", { name: "Batch", exact: true }).selectOption(batch.id);
-      await page.getByRole("combobox", { name: "Session", exact: true }).selectOption(session.id);
-      await page.getByRole("combobox", { name: "Variant", exact: true }).selectOption(variant);
-      await page
-        .getByLabel("CSV file", { exact: true })
-        .setInputFiles({ name: `${variant}.csv`, mimeType: "text/csv", buffer: Buffer.from(csv) });
-      await page.getByRole("button", { name: "Upload and preview" }).click();
-      await expect(page).toHaveURL(/\/hq\/imports\//);
-      await expect(
-        page.getByText("Preview ready: not applied yet", { exact: false }),
-      ).toBeVisible();
-      if (variant === "summary") {
-        expect(
-          await db
-            .select()
-            .from(schema.academicProfile)
-            .where(eq(schema.academicProfile.studentId, student.id)),
-        ).toHaveLength(0);
-        await expect(page.getByText("CGPA:", { exact: false })).toBeVisible();
-        expect(await seriousAxeViolations(page)).toEqual([]);
-      }
-      await page.getByRole("button", { name: "Confirm academic import" }).click();
-      await expect(
-        page.getByText("Import applied. Academic records have been updated.", { exact: false }),
-      ).toBeVisible();
-    }
-    const [profile] = await db
-      .select()
-      .from(schema.academicProfile)
-      .where(eq(schema.academicProfile.studentId, student.id));
-    expect(profile?.cgpa).toBe("8.50");
-    await page.goto("/hq/students/import");
-    await page.getByLabel("Campus to import into").selectOption(batch.campusId);
-    await page.getByLabel(/CSV file/).setInputFiles({
-      name: "roster.csv",
+    await page.goto("/hq/academics/import");
+    await page.getByRole("combobox", { name: "Campus", exact: true }).selectOption(batch.campusId);
+    await page.getByRole("combobox", { name: "Batch", exact: true }).selectOption(batch.id);
+    await page.getByRole("combobox", { name: "Session", exact: true }).selectOption(session.id);
+    await page.getByLabel("CSV file", { exact: true }).setInputFiles({
+      name: "sgpa.csv",
       mimeType: "text/csv",
-      buffer: Buffer.from(`roll_no,cgpa\n${roll},9\n`),
+      buffer: Buffer.from(`roll_no,semester_no,sgpa\n${roll},1,9.25\n`),
     });
     await page.getByRole("button", { name: "Upload and preview" }).click();
     await expect(page).toHaveURL(/\/hq\/imports\//);
     const privateJobUrl = page.url();
-    await page.getByRole("button", { name: "Confirm import", exact: true }).click();
-    await expect(page).toHaveURL(/saved=applied/);
-    const [updated] = await db
+    await expect(page.getByText("Preview ready: not applied yet", { exact: false })).toBeVisible();
+    expect(
+      await db
+        .select()
+        .from(schema.semesterResult)
+        .where(eq(schema.semesterResult.studentId, student.id)),
+    ).toHaveLength(0);
+    await expect(page.getByText("SGPA:", { exact: false })).toBeVisible();
+    expect(await seriousAxeViolations(page)).toEqual([]);
+    await page.getByRole("button", { name: "Confirm SGPA import" }).click();
+    await expect(
+      page.getByText("Import applied. SGPA has been updated.", { exact: false }),
+    ).toBeVisible();
+    const [result] = await db
       .select()
-      .from(schema.academicProfile)
-      .where(eq(schema.academicProfile.studentId, student.id));
-    expect(updated?.cgpa).toBe("9.00");
+      .from(schema.semesterResult)
+      .where(eq(schema.semesterResult.studentId, student.id));
+    expect(result?.sgpa).toBe("9.25");
     const audits = await db
       .select()
       .from(schema.auditLog)
       .where(eq(schema.auditLog.entityId, student.id));
-    expect(audits.filter((a) => a.entityType === "academic_cell")).toHaveLength(9);
+    expect(audits.filter((a) => a.entityType === "academic_cell")).toHaveLength(1);
     await page.context().clearCookies();
     await signIn(page, admin);
     await expect(page).toHaveURL(/\/admin$/);
@@ -140,7 +107,7 @@ test("academic import: all variants, HQ roster columns, persisted audits and cam
       buffer: Buffer.from(`roll_no,cgpa\n${roll},\n`),
     });
     await page.getByRole("button", { name: "Upload and preview" }).click();
-    await expect(page.getByText(/Academic columns are Super Admin only/)).toBeVisible();
+    await expect(page.getByText(/keeps only SGPA/)).toBeVisible();
     const id = privateJobUrl.split("/").pop()!;
     await page.goto(`/admin/imports/${id}`);
     await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
@@ -165,11 +132,7 @@ test("academic import: all variants, HQ roster columns, persisted audits and cam
         ),
       );
     }
-    await db
-      .delete(schema.internalAssessment)
-      .where(eq(schema.internalAssessment.studentId, student.id));
     await db.delete(schema.semesterResult).where(eq(schema.semesterResult.studentId, student.id));
-    await db.delete(schema.academicProfile).where(eq(schema.academicProfile.studentId, student.id));
     await db.delete(schema.enrolment).where(eq(schema.enrolment.studentId, student.id));
     await db.delete(schema.student).where(eq(schema.student.id, student.id));
     await removeUser(db, hq.userId);

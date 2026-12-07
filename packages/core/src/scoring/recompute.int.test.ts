@@ -50,7 +50,7 @@ async function setup(db: Executor) {
 }
 
 describe("loadScoringInputs verified-only rules", () => {
-  it("accepts official current-session MST/UT and latest assessment with frozen maximum", () =>
+  it("loads every semester SGPA in semester order and no other marks", () =>
     withRollback(async (db) => {
       const { student, user } = await setup(db);
       const oldSession = await makeSession(db);
@@ -65,63 +65,29 @@ describe("loadScoringInputs verified-only rules", () => {
         sessionId: currentSession.id,
         yearOfStudy: 2,
       });
-      await db
-        .insert(schema.academicProfile)
-        .values({ studentId: student.id, cgpa: "8.20", activeBacklogs: 1, updatedBy: user.id });
-      const internal = {
-        studentId: student.id,
-        semesterNo: 1,
-        kind: "MST",
-        sequence: 1,
-        subject: "DBMS",
-        score: "8",
-        maxScore: "10",
-        heldOn: "2026-11-01",
-        updatedBy: user.id,
-      };
-      await db.insert(schema.internalAssessment).values([
-        { ...internal, sessionId: oldSession.id },
-        { ...internal, sessionId: currentSession.id, score: "7" },
-      ]);
-      const [type] = await db
-        .insert(schema.assessmentType)
-        .values({ code: "dbms", name: "DBMS", maxScore: "100", scoreArea: "cs_fundamentals" })
-        .onConflictDoNothing({ target: schema.assessmentType.code })
-        .returning();
-      const typeId =
-        type?.id ??
-        (
-          await db
-            .select({ id: schema.assessmentType.id })
-            .from(schema.assessmentType)
-            .where(eq(schema.assessmentType.code, "dbms"))
-        )[0]!.id;
-      await db.insert(schema.assessmentScore).values([
+      await db.insert(schema.semesterResult).values([
         {
           studentId: student.id,
-          assessmentTypeId: typeId,
-          assessedOn: "2026-10-01",
-          score: "30",
-          maxScoreAtEntry: "40",
-          evaluatorUserId: user.id,
+          semesterNo: 2,
+          sessionId: currentSession.id,
+          sgpa: "7.60",
+          updatedBy: user.id,
         },
         {
           studentId: student.id,
-          assessmentTypeId: typeId,
-          assessedOn: "2026-11-01",
-          score: "20",
-          maxScoreAtEntry: "40",
-          evaluatorUserId: user.id,
+          semesterNo: 1,
+          sessionId: oldSession.id,
+          sgpa: "8.20",
+          updatedBy: user.id,
         },
       ]);
       const inputs = await loadScoringInputs(student.id, asOf, DEFAULT_SCORING_CONFIG_V1, db);
       expect(inputs).toMatchObject({
         year: 2,
-        cgpa: 8.2,
-        activeBacklogs: 1,
-        mstUtRecords: [{ score: 7, maxAtEntry: 10 }],
-        assessments: { dbms: { score: 20, maxAtEntry: 40 } },
+        sgpas: [8.2, 7.6],
       });
+      expect(inputs).not.toHaveProperty("cgpa");
+      expect(inputs).not.toHaveProperty("assessments");
     }));
 
   it("requires matching provenance and sync state for platform stats", () =>
@@ -440,10 +406,8 @@ describe("recomputation and ranks", () => {
         academics: "0",
         dsa: "0",
         projectsGithub: "0",
-        csFundamentals: "0",
         openSource: "0",
         hackathons: "0",
-        communicationAptitude: "0",
         category: "Almost",
         explanation: {},
         inputHash: randomUUID(),
@@ -472,9 +436,13 @@ describe("recomputation and ranks", () => {
         .from(schema.readinessScoreCurrent)
         .where(eq(schema.readinessScoreCurrent.studentId, student.id));
       expect(same?.computedAt).toEqual(row?.computedAt);
-      await db
-        .insert(schema.academicProfile)
-        .values({ studentId: student.id, cgpa: "8", updatedBy: user.id });
+      await db.insert(schema.semesterResult).values({
+        studentId: student.id,
+        semesterNo: 1,
+        sessionId: (await makeSession(db)).id,
+        sgpa: "8",
+        updatedBy: user.id,
+      });
       const third = await recomputeStudent(student.id, asOf, db, false);
       expect(third.changed).toBe(true);
       expect(third.inputHash).not.toBe(first.inputHash);
@@ -557,10 +525,8 @@ describe("recomputation and ranks", () => {
           academics: "0",
           dsa: "0",
           projectsGithub: "0",
-          csFundamentals: "0",
           openSource: "0",
           hackathons: "0",
-          communicationAptitude: "0",
           category: "Ready",
           explanation: {},
           inputHash: randomUUID(),

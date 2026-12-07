@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 import { ACADEMIC_COLUMNS, academicContextSchema, getAcademicGrid } from "../academics";
-import { assessmentContextSchema, getAssessmentGrid, getAssessmentOptions } from "../assessments";
 import { ValidationError, type FieldAudienceCeiling, type Module, type Scope } from "../authz";
 import { listAdminClubs } from "../clubs";
 import { getHqComparison, listCampusTeam } from "../dal";
@@ -305,25 +304,15 @@ const ACADEMIC_FILTERS = {
   batchId: z.uuid(),
   sessionId: z.uuid(),
   semesterNo: z.coerce.number().int().min(1).max(12),
-  kind: z.enum(["MST", "UT"]),
-  sequence: z.coerce.number().int().min(1),
-  subject: z.string().max(120),
 };
-export const ACADEMIC_EXPORTS = (["summary", "semester", "internal"] as const).map((view) => {
-  const filters = { ...ACADEMIC_FILTERS, view: z.literal(view) };
-  return flat<Record<string, string>, typeof filters>(
-    `academics.${view}`,
+/** SGPA grid export: SGPA is the only academic mark kept. */
+export const ACADEMIC_EXPORTS = [
+  flat<Record<string, string>, typeof ACADEMIC_FILTERS>(
+    "academics.semester",
     "academics",
-    filters,
+    ACADEMIC_FILTERS,
     async (scope, f, db) => {
-      const parsed = academicContextSchema.safeParse({
-        ...f,
-        view,
-        semesterNo: f.semesterNo ?? 1,
-        sequence: f.sequence ?? 1,
-        kind: f.kind ?? "MST",
-        subject: f.subject ?? "",
-      });
+      const parsed = academicContextSchema.safeParse({ ...f, semesterNo: f.semesterNo ?? 1 });
       if (!parsed.success) throw new ValidationError("Select a valid academic grid context.");
       return (await getAcademicGrid(scope, parsed.data, db)).map((row) => ({
         rollNo: row.rollNo,
@@ -334,27 +323,10 @@ export const ACADEMIC_EXPORTS = (["summary", "semester", "internal"] as const).m
     [
       ["rollNo", "Roll number", true],
       ["name", "Student"],
-      ...ACADEMIC_COLUMNS[view].map((column) => [column.key, column.label, true] as const),
+      ...ACADEMIC_COLUMNS.map((column) => [column.key, column.label, true] as const),
     ],
-  );
-});
-export const ASSESSMENTS_EXPORT = flat(
-  "assessments",
-  "assessments",
-  { ...CAMPUS, batchId: z.uuid(), assessmentTypeId: z.uuid(), assessedOn: z.iso.date() },
-  async (scope, f, db) => {
-    const parsed = assessmentContextSchema.safeParse(f);
-    if (!parsed.success) throw new ValidationError("Select a valid assessment context.");
-    return getAssessmentGrid(scope, parsed.data, db);
-  },
-  [
-    ["rollNo", "Roll number", true],
-    ["name", "Student"],
-    ["score", "Score", true],
-    ["maximum", "Maximum", true],
-  ],
-  "campus_admin_student",
-);
+  ),
+];
 
 export const COMPARISON_EXPORT = registerExportList({
   key: "campus.comparison",
@@ -387,14 +359,13 @@ export const COMPARISON_EXPORT = registerExportList({
         "hackathonPoints",
         "liveOpportunities",
         "verificationBacklog",
-        "cgpa",
-        "backlogsPct",
+        "sgpa",
       ] as const
     ).map((key) => ({
       key,
       header: key.replace(/([a-z])([A-Z])/g, "$1 $2"),
       audience: "super_admin" as const,
-      sensitive: key === "cgpa" || key === "backlogsPct",
+      sensitive: key === "sgpa",
       value: (row: Awaited<ReturnType<typeof getHqComparison>>[number]) => row[key],
     })),
     {
@@ -477,16 +448,5 @@ export const JOB_ADAPTERS_EXPORT = flat(
     ["lastCanaryAt", "Last canary"],
     ["lastCanaryOkAt", "Last successful canary"],
     ["failureReason", "Failure code"],
-  ],
-);
-export const ASSESSMENT_TYPES_EXPORT = flat(
-  "assessment.types",
-  "assessments",
-  {},
-  async (scope, _f, db) => (await getAssessmentOptions(scope, db)).types,
-  [
-    ["name", "Assessment type"],
-    ["maxScore", "Maximum"],
-    ["active", "Active"],
   ],
 );

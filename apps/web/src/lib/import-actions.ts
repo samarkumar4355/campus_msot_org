@@ -7,7 +7,6 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import { requireFreshAuth } from "@campus-msot/core/auth";
 import {
   can,
   ForbiddenError,
@@ -21,7 +20,6 @@ import {
 import { RuleViolationError } from "@campus-msot/core/dal";
 import {
   getImportJob,
-  SUMMARY_COLUMN_MAP,
   confirmImportJob,
   ImportFileRejectionError,
   MAX_IMPORT_BYTES,
@@ -190,11 +188,7 @@ export const confirmStudentImportAction = webAction(
     module: "imports",
     policy: async (viewer: Viewer, input: z.output<typeof jobSchema>, ctx: PolicyEvalContext) => {
       const policy = await importPolicy(viewer, ctx);
-      const job = await getImportJob(policy.scope, input.jobId, ctx.db);
-      if (job.summary.headers.some((h) => h in SUMMARY_COLUMN_MAP)) {
-        if (!viewer.authenticated) throw new UnauthenticatedError();
-        requireFreshAuth(viewer.session, 15);
-      }
+      await getImportJob(policy.scope, input.jobId, ctx.db);
       return policy;
     },
     audit: {

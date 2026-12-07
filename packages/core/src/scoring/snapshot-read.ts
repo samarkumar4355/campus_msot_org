@@ -80,10 +80,8 @@ export async function getSnapshotRows(
       academics: schema.readinessSnapshotRow.academics,
       dsa: schema.readinessSnapshotRow.dsa,
       projectsGithub: schema.readinessSnapshotRow.projectsGithub,
-      csFundamentals: schema.readinessSnapshotRow.csFundamentals,
       openSource: schema.readinessSnapshotRow.openSource,
       hackathons: schema.readinessSnapshotRow.hackathons,
-      communicationAptitude: schema.readinessSnapshotRow.communicationAptitude,
       category: schema.readinessSnapshotRow.category,
       batchRank: schema.readinessSnapshotRow.batchRank,
       batchSize: schema.readinessSnapshotRow.batchSize,
@@ -231,16 +229,7 @@ export interface StudentSnapshotPoint {
   readonly batchRank: number | null;
   readonly batchSize: number | null;
   readonly areaScores: Readonly<
-    Record<
-      | "academics"
-      | "dsa"
-      | "projectsGithub"
-      | "csFundamentals"
-      | "openSource"
-      | "hackathons"
-      | "communicationAptitude",
-      number
-    >
+    Record<"academics" | "dsa" | "projectsGithub" | "openSource" | "hackathons", number>
   >;
   readonly deltaFromPrevious: number | null;
   readonly scoringRulesChanged: boolean;
@@ -272,10 +261,8 @@ export async function getOwnStudentSnapshotHistory(
       academics: schema.readinessSnapshotRow.academics,
       dsa: schema.readinessSnapshotRow.dsa,
       projectsGithub: schema.readinessSnapshotRow.projectsGithub,
-      csFundamentals: schema.readinessSnapshotRow.csFundamentals,
       openSource: schema.readinessSnapshotRow.openSource,
       hackathons: schema.readinessSnapshotRow.hackathons,
-      communicationAptitude: schema.readinessSnapshotRow.communicationAptitude,
     })
     .from(schema.readinessSnapshotRow)
     .innerJoin(
@@ -309,10 +296,8 @@ export async function getOwnStudentSnapshotHistory(
         academics: Number(row.academics),
         dsa: Number(row.dsa),
         projectsGithub: Number(row.projectsGithub),
-        csFundamentals: Number(row.csFundamentals),
         openSource: Number(row.openSource),
         hackathons: Number(row.hackathons),
-        communicationAptitude: Number(row.communicationAptitude),
       },
       deltaFromPrevious: previous ? Number(row.total) - Number(previous.total) : null,
       scoringRulesChanged: previous ? row.configVersionId !== previous.configVersionId : false,

@@ -38,10 +38,10 @@ export function AcademicGrid({ context, rows }: AcademicGridProps) {
   const inputs = useRef(new Map<string, HTMLInputElement>());
   const reviewTrigger = useRef<HTMLButtonElement>(null);
   const gridRegion = useRef<HTMLDivElement>(null);
-  const columns = ACADEMIC_COLUMNS[context.view];
+  const columns = ACADEMIC_COLUMNS;
   const changed = base.flatMap((row, i) =>
     columns.flatMap(({ key, label }) =>
-      canonicalAcademicValue(key, values[i]?.[key] ?? "") !== row.values[key]
+      canonicalAcademicValue(values[i]?.[key] ?? "") !== row.values[key]
         ? [
             {
               row: i,
@@ -57,9 +57,7 @@ export function AcademicGrid({ context, rows }: AcademicGridProps) {
     ),
   );
   const changedRows = new Set(changed.map((c) => c.row));
-  const errors = values.map((v, i) =>
-    changedRows.has(i) ? validateAcademicValues(context.view, v) : {},
-  );
+  const errors = values.map((v, i) => (changedRows.has(i) ? validateAcademicValues(v) : {}));
   const invalid = errors.some((e) => Object.keys(e).length > 0);
   function update(row: number, key: string, value: string) {
     setReview(false);
@@ -129,7 +127,7 @@ export function AcademicGrid({ context, rows }: AcademicGridProps) {
         const next = base.map((r, i) => ({
           ...r,
           values: Object.fromEntries(
-            columns.map(({ key }) => [key, canonicalAcademicValue(key, values[i]?.[key] ?? "")]),
+            columns.map(({ key }) => [key, canonicalAcademicValue(values[i]?.[key] ?? "")]),
           ),
         }));
         setBase(next);
@@ -153,10 +151,10 @@ export function AcademicGrid({ context, rows }: AcademicGridProps) {
     });
   }
   return (
-    <section className="space-y-4 min-w-0" aria-label="Academic marks grid">
+    <section className="space-y-4 min-w-0" aria-label="SGPA grid">
       <p>
-        Arrow keys, Enter and Tab move between cells. Paste tab-separated spreadsheet cells. Blank
-        summary cells clear optional values. Dates use YYYY-MM-DD.
+        Arrow keys, Enter and Tab move between cells. Paste a column of SGPA values from a
+        spreadsheet. SGPA is 0 to 10 with up to 2 decimals.
       </p>
       <p role="status" aria-live="polite">
         {message}
@@ -176,10 +174,10 @@ export function AcademicGrid({ context, rows }: AcademicGridProps) {
         className="max-w-full sm:overflow-auto sm:rounded sm:border sm:border-border-subtle"
         tabIndex={0}
         role="region"
-        aria-label="Scrollable marks table"
+        aria-label="Scrollable SGPA table"
       >
         <table className="block w-full border-collapse text-sm sm:table">
-          <caption className="sr-only">Academic marks for the selected batch</caption>
+          <caption className="sr-only">SGPA for the selected batch and semester</caption>
           <thead className="sr-only sm:not-sr-only">
             <tr>
               <th className="sticky left-0 z-10 bg-surface-raised p-3 text-left">Roll / Name</th>
@@ -207,7 +205,7 @@ export function AcademicGrid({ context, rows }: AcademicGridProps) {
                 {columns.map((c, j) => {
                   const error = errors[i]?.[c.key];
                   const dirty =
-                    canonicalAcademicValue(c.key, values[i]?.[c.key] ?? "") !== row.values[c.key];
+                    canonicalAcademicValue(values[i]?.[c.key] ?? "") !== row.values[c.key];
                   return (
                     <td key={c.key} className="min-w-0 border-t p-2">
                       <span className="mb-1 block font-medium sm:hidden">{c.label}</span>
@@ -274,7 +272,7 @@ export function AcademicGrid({ context, rows }: AcademicGridProps) {
             reviewTrigger.current.focus();
           else gridRegion.current?.focus();
         }}
-        title="Review academic changes"
+        title="Review SGPA changes"
         description="Save all changes in one transaction."
         footer={
           <button

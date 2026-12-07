@@ -6,7 +6,7 @@ import { settingDefaults } from "./registry";
 import type { Executor } from "@campus-msot/db";
 
 /**
- * Production bootstrap: insert missing registry defaults and assessment types; never
+ * Production bootstrap: insert missing registry defaults and scoring config v1; never
  * users, students, campuses or domains. Existing values are kept.
  */
 export function bootstrapSettings(db: Executor) {

@@ -11,35 +11,15 @@ export function AcademicRecord({
   readonly own?: boolean;
   readonly hq?: boolean;
 }) {
-  const values = [
-    ["cgpa", "CGPA", " / 10"],
-    ["activeBacklogs", "Active backlogs", ""],
-    ["attendancePct", "Attendance", "%"],
-    ["tenthPct", "10th percentage", "%"],
-    ["twelfthPct", "12th percentage", "%"],
-  ] as const;
   return (
-    <section
-      aria-label={own ? "Academic record (managed by Mirai HQ)" : "Academic summary"}
-      className="space-y-4 rounded border p-4"
-    >
-      <h2 className="text-xl font-semibold">
-        {own ? "Academic record (managed by Mirai HQ)" : "Academic summary"}
-      </h2>
-      <p className="text-text-muted">Read-only. Contact Mirai HQ to correct an academic record.</p>
-      <dl className="grid gap-3 sm:grid-cols-3">
-        {values
-          .filter(([key]) => key in record)
-          .map(([key, label, suffix]) => (
-            <div key={key}>
-              <dt className="text-text-muted">{label}</dt>
-              <dd>{record[key] == null ? "Not recorded" : `${record[key]}${suffix}`}</dd>
-            </div>
-          ))}
-      </dl>
+    <section aria-label={own ? "Your SGPA" : "SGPA"} className="space-y-4 rounded border p-4">
+      <h2 className="text-xl font-semibold">{own ? "Your SGPA" : "SGPA"}</h2>
+      <p className="text-text-muted">
+        Read-only. SGPA is the only mark Campus MSOT keeps. Ask your campus manager to correct it.
+      </p>
       {record.semesters && (
         <div>
-          <h3 className="font-semibold">Semester results</h3>
+          <h3 className="font-semibold">SGPA by semester</h3>
           {record.semesters.length ? (
             <ul>
               {record.semesters.map((row, index) => (
@@ -54,27 +34,9 @@ export function AcademicRecord({
           )}
         </div>
       )}
-      {record.internals && (
-        <div>
-          <h3 className="font-semibold">MST / UT results</h3>
-          {record.internals.length ? (
-            <ul>
-              {record.internals.map((row, index) => (
-                <li key={index}>
-                  Semester {row.semesterNo} · {row.kind} {row.sequence}
-                  {row.subject ? ` · ${row.subject}` : ""}: {row.score ?? "Not recorded"} /{" "}
-                  {row.maxScore ?? "Not recorded"} · {row.heldOn}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>No MST / UT results recorded.</p>
-          )}
-        </div>
-      )}
       {hq && (
         <Link className="underline" href="/hq/academics">
-          Open academic marks grid
+          Open the SGPA grid
         </Link>
       )}
     </section>

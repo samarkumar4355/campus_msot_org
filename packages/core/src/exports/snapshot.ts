@@ -28,24 +28,15 @@ export const SNAPSHOT_EXPORT = registerExportList({
     },
     { key: "batchLabel", header: "Batch", audience: "super_admin", value: (row) => row.batchLabel },
     { key: "category", header: "Category", audience: "super_admin", value: (row) => row.category },
-    ...(
-      [
-        "total",
-        "academics",
-        "dsa",
-        "projectsGithub",
-        "csFundamentals",
-        "openSource",
-        "hackathons",
-        "communicationAptitude",
-      ] as const
-    ).map((key) => ({
-      key,
-      header: key,
-      audience: "super_admin" as const,
-      sensitive: key === "academics",
-      value: (row: Awaited<ReturnType<typeof getSnapshotRows>>[number]) => row[key],
-    })),
+    ...(["total", "academics", "dsa", "projectsGithub", "openSource", "hackathons"] as const).map(
+      (key) => ({
+        key,
+        header: key,
+        audience: "super_admin" as const,
+        sensitive: key === "academics",
+        value: (row: Awaited<ReturnType<typeof getSnapshotRows>>[number]) => row[key],
+      }),
+    ),
     {
       key: "batchRank",
       header: "Cohort rank",

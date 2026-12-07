@@ -6,11 +6,8 @@ export const FOLLOWUP_REASON_CODES = [
   "incomplete_profile",
   "no_coding_handle",
   "inactive_30_days",
-  "missing_assessment",
   "stale_sync",
   "failed_sync",
-  "active_backlogs",
-  "low_attendance",
 ] as const;
 export const FOLLOWUP_FILTERS = {
   campusId: z.uuid(),

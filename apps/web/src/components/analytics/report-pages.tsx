@@ -35,10 +35,9 @@ const REPORT_NOTES: Readonly<Record<ReportKey, string>> = {
     "Project and achievement statuses use retained current records. Pending age is measured from submission. Approval rate counts verified decisions divided by all retained review decisions in the selected date window.",
   opportunities:
     "Each listing is counted once per targeted campus. Eligibility means at least one active filtered student matches roster year, degree and branch; applicants must check other eligibility conditions. Source mix is Manual. Date filters select listing creation; bookmarks are current saves for those listings. Bookmark creation dates are not retained.",
-  assessments:
-    "Coverage counts distinct students with an assessment in the selected window. Averages use each student's latest entry per assessment type, with its preserved maximum for normalized scores.",
+  sgpa: "SGPA is the only academic mark kept. Each semester row counts active students with an SGPA for that semester and their average SGPA.",
   "action-required":
-    "One row per active/invited student, with permitted reason codes and next steps. Academic reasons follow title and privacy rules. Date filters select student creation dates for this current follow-up report.",
+    "One row per active/invited student, with permitted reason codes and next steps. Date filters select student creation dates for this current follow-up report.",
 };
 
 interface IndexProps {

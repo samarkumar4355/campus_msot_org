@@ -65,9 +65,15 @@ describe("scoring configuration", () => {
     withAuthzRollback(async (tx) => {
       const fixtures = await seedAuthzFixtures(tx);
       const studentId = fixtures.fixtures.stuG1.studentId!;
-      await tx.insert(schema.academicProfile).values({
+      const [sgpaSession] = await tx
+        .insert(schema.academicSession)
+        .values({ label: "SCORING SGPA", startsOn: "2026-01-01", endsOn: "2026-12-31" })
+        .returning();
+      await tx.insert(schema.semesterResult).values({
         studentId,
-        cgpa: "10",
+        sessionId: sgpaSession!.id,
+        semesterNo: 1,
+        sgpa: "10",
         updatedBy: fixtures.fixtures.sa.viewer.userId!,
       });
       await tx
@@ -79,7 +85,7 @@ describe("scoring configuration", () => {
         .select()
         .from(schema.readinessScoreCurrent)
         .where(eq(schema.readinessScoreCurrent.studentId, studentId));
-      expect(Number(before?.total)).toBe(10.5);
+      expect(Number(before?.total)).toBe(20);
       const [active] = await tx
         .select()
         .from(schema.scoringConfigVersion)
@@ -90,8 +96,8 @@ describe("scoring configuration", () => {
         deps,
       );
       const config = structuredClone(DEFAULT_SCORING_CONFIG_V1);
-      config.weights.academics = 20;
-      config.weights.dsa = 15;
+      config.weights.academics = 30;
+      config.weights.dsa = 20;
       config.thresholds.almost = 13;
       await saveScoringConfigDraftAction({ id: draft.id, note: "Weight audit", config }, deps);
       const preview = await previewScoringConfig(config, DEFAULT_SCORING_CONFIG_V1, 25, tx);
@@ -105,7 +111,7 @@ describe("scoring configuration", () => {
         .select()
         .from(schema.readinessScoreCurrent)
         .where(eq(schema.readinessScoreCurrent.studentId, studentId));
-      expect(Number(after?.total)).toBe(14);
+      expect(Number(after?.total)).toBe(30);
       expect(after?.category).toBe("Almost");
       expect(after?.configVersionId).toBe(draft.id);
       expect(after?.batchRank).toBeGreaterThanOrEqual(1);

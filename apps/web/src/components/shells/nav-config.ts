@@ -96,13 +96,6 @@ export const ADMIN_NAV: readonly NavItem[] = [
     deliveredBy: "Phase 16",
   },
   {
-    id: "assessments",
-    label: "Assessments",
-    href: "/admin/assessments",
-    status: "live",
-    deliveredBy: "Phase 15",
-  },
-  {
     id: "rankings",
     label: "Rankings",
     href: "/admin/rankings/leetcode",
@@ -221,15 +214,8 @@ export const HQ_NAV: readonly NavItem[] = [
     deliveredBy: "Phase 16",
   },
   {
-    id: "assessments",
-    label: "Assessments",
-    href: "/hq/assessments",
-    status: "live",
-    deliveredBy: "Phase 15",
-  },
-  {
     id: "academics",
-    label: "Academics",
+    label: "SGPA",
     href: "/hq/academics",
     status: "live",
     deliveredBy: "Phase 15",
