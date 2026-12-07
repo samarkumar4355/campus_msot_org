@@ -120,6 +120,7 @@ export function MemberShell({
   account,
 }: ShellBaseProps & { account?: ReactNode }) {
   const items = visibleNav(nav, { includePlanned });
+  const tabs = items.filter((item) => !item.desktopOnly);
   return (
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
@@ -152,16 +153,16 @@ export function MemberShell({
       >
         {children}
       </Main>
-      {items.length > 0 ? (
+      {tabs.length > 0 ? (
         <nav
           aria-label="Portal tabs"
           className="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-surface-raised sm:hidden"
         >
           <ul
             className="grid"
-            style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
+            style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
           >
-            {items.map((item) => (
+            {tabs.map((item) => (
               <li key={item.id} className="min-w-0">
                 <NavLink
                   item={item}
