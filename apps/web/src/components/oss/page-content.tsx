@@ -52,9 +52,9 @@ export async function OssPageContent({
     <div className="flex min-w-0 flex-col gap-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-sm text-text-muted">
-            {zone === "app" ? "Member Portal" : zone === "hq" ? "Mirai HQ" : "Campus Admin"}
-          </p>
+          {zone === "app" ? null : (
+            <p className="text-sm text-text-muted">{zone === "hq" ? "Mirai HQ" : "Campus Admin"}</p>
+          )}
           <h1 className="text-2xl font-semibold">Open Source Tracker</h1>
           <p
             className="mt-2 inline-block rounded-control border border-border-subtle px-2 py-1 text-xs"

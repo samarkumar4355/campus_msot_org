@@ -191,8 +191,8 @@ export function LeaderboardTable({
     <section className="min-w-0 max-w-full overflow-x-clip rounded-card border border-border-subtle bg-card-bg p-4 sm:p-5">
       <h2 className="text-lg font-semibold">Leaderboard</h2>
       <p className="mt-1 text-sm text-text-muted">
-        Competition ranking; documented secondary metrics break primary ties. Student ID keeps exact
-        ties stable.
+        Ranked by the metric you choose. Equal scores are ordered by the next stat; students level
+        on every stat share a rank.
       </p>
       <div
         className="mt-4 min-w-0 max-w-full overflow-x-auto"

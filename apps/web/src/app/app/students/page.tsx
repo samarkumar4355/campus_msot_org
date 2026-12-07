@@ -38,7 +38,6 @@ export default async function StudentDirectoryPage({
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <div>
-        <p className="text-sm text-text-muted">Member Portal · Directory</p>
         <h1 className="text-2xl font-semibold">Students</h1>
         <p className="text-sm text-text-muted">
           {data.result.crossCampusAllowed

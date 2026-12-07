@@ -14,17 +14,14 @@ export default async function MemberHomePage() {
   if (!access.allowed) return null;
   const { viewer } = access.data;
   const [dashboard, updating] = await Promise.all([loadStudentDashboard(viewer), scoresUpdating()]);
-  const counts = {
-    verified: dashboard.work.filter((item) => item.status === "verified").length,
-    review: dashboard.work.filter((item) => item.status === "pending").length,
-    fixing: dashboard.work.filter(
-      (item) => item.status === "rejected" || item.status === "correction_pending",
-    ).length,
-  };
+  // Same grouping as My Work: there is no approval step, so work is either published or a draft.
+  const drafts = dashboard.work.filter(
+    (item) => item.status === "draft" || item.status === "rejected",
+  ).length;
+  const published = dashboard.work.length - drafts;
   return (
     <div className="flex min-w-0 flex-col gap-8">
       <header>
-        <p className="text-sm text-text-muted">Member Portal</p>
         <h1 className="text-2xl font-semibold">Welcome, {viewer.name}</h1>
         <p className="text-sm text-text-muted" data-testid="member-context">
           {dashboard.context.campusLabel} · {dashboard.context.batchLabel ?? "No active batch"}
@@ -46,12 +43,13 @@ export default async function MemberHomePage() {
         <h2 id="work-heading" className="text-xl font-semibold">
           My work
         </h2>
-        <p>
-          {counts.verified} verified · {counts.review} in review · {counts.fixing} needs fixing
-        </p>
-        {dashboard.work.length === 0 ? (
-          <p className="text-sm text-text-muted">No work submitted yet.</p>
-        ) : null}
+        {dashboard.work.length ? (
+          <p>
+            {published} published · {drafts} {drafts === 1 ? "draft" : "drafts"}
+          </p>
+        ) : (
+          <p className="text-sm text-text-muted">No work added yet.</p>
+        )}
         <Link href="/app/me/work" className="text-accent-text underline">
           View your work
         </Link>

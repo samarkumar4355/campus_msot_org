@@ -52,7 +52,6 @@ export function OnboardingWizard({
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="text-sm text-text-muted">Member Portal</p>
         <h1 className="text-2xl font-semibold">Complete your profile</h1>
         <p className="text-sm text-text-muted">
           Add your required links to unlock the member portal. Practice stays open while you do

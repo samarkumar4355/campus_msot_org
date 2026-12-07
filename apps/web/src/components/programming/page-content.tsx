@@ -72,7 +72,6 @@ export function ProgrammingPageContent({ data }: { readonly data: ProgrammingLea
     <div className="flex min-w-0 flex-col gap-6">
       <header className="space-y-4">
         <div>
-          <p className="text-sm text-text-muted">Member Portal</p>
           <h1 className="text-2xl font-semibold">Programming</h1>
         </div>
         <nav aria-label="Programming platforms" className="flex flex-wrap gap-2">

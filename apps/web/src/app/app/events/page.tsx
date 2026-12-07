@@ -38,7 +38,6 @@ export default async function MemberEventsPage({
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <header className="space-y-1">
-        <p className="text-sm text-text-muted">Member Portal</p>
         <h1 className="text-2xl font-semibold">Campus &amp; Global Events</h1>
         <p className="text-sm text-text-muted">
           Events for your campus and global Mirai programmes, ordered with upcoming events first.
