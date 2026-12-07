@@ -1,0 +1,293 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795745063267,
+      "tag": "0000_extensions_and_privileges",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795745530349,
+      "tag": "0001_core_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795745569687,
+      "tag": "0002_core_triggers_and_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795749738627,
+      "tag": "0003_identity_and_auth",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795749749525,
+      "tag": "0004_identity_triggers_and_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795751888566,
+      "tag": "0005_rate_limit_bucket",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795753079498,
+      "tag": "0006_session_reauth_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795770506406,
+      "tag": "0007_allowed_email_domain_wildcard",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795776912743,
+      "tag": "0008_import_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795776922597,
+      "tag": "0009_import_job_triggers",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795781085402,
+      "tag": "0010_import_row_activation",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795783741631,
+      "tag": "0011_handle_conflict",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795789192618,
+      "tag": "0012_opposite_tarot",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795792960752,
+      "tag": "0013_amused_robbie_robertson",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795803959808,
+      "tag": "0014_sync_state_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795807613387,
+      "tag": "0015_fixed_wendell_vaughn",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795833421542,
+      "tag": "0016_confused_magik",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795834238441,
+      "tag": "0017_flimsy_black_bird",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795834310929,
+      "tag": "0018_fuzzy_squirrel_girl",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795885089037,
+      "tag": "0019_tiresome_onslaught",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1795954035035,
+      "tag": "0020_tense_glorian",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796015756997,
+      "tag": "0021_mysterious_young_avengers",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796040450191,
+      "tag": "0022_fearless_hawkeye",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796049932044,
+      "tag": "0023_colossal_ben_parker",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796053991871,
+      "tag": "0024_brown_celestials",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796104085585,
+      "tag": "0025_real_vertigo",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796119103312,
+      "tag": "0026_smart_thor_girl",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796129922245,
+      "tag": "0027_quiet_sleepwalker",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796180315494,
+      "tag": "0028_icy_rawhide_kid",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796180862582,
+      "tag": "0029_married_invaders",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796181499545,
+      "tag": "0030_sleepy_valeria_richards",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796195573975,
+      "tag": "0031_great_martin_li",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796197035315,
+      "tag": "0032_known_electro",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796227120258,
+      "tag": "0033_good_venus",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1796232715587,
+      "tag": "0034_opposite_grey_gargoyle",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796236447128,
+      "tag": "0035_superb_wind_dancer",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1796243517034,
+      "tag": "0036_real_bullseye",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1796275742961,
+      "tag": "0037_quiet_next_avengers",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796317392422,
+      "tag": "0038_polite_iron_monger",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796377800000,
+      "tag": "0039_session_token_digests",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1796625542264,
+      "tag": "0040_sgpa_only",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-05",
+  "branch": "phase-15-progress",
+  "head": "3bf9151c3bf4adc5bf3759652f371b02678f75d6",
+  "checks": {
+    "format": "passed",
+    "lint": "passed",
+    "typecheck": "passed",
+    "testFiles": 140,
+    "tests": 1412,
+    "build": "passed"
+  },
+  "authz": {
+    "tests": 28,
+    "actions": 110,
+    "handlers": 10,
+    "routes": 126,
+    "matrixRows": 236,
+    "missing": 0,
+    "idorActions": 72,
+    "httpCases": 25,
+    "readPayloadCases": 99,
+    "auditedOperations": 99
+  },
+  "e2e": {
+    "fullRun": {
+      "passed": 183,
+      "failed": 4,
+      "skipped": 2,
+      "reason": "macOS sleep interrupted four mobile cases"
+    },
+    "lastFailedRerun": {
+      "passed": 4,
+      "failed": 0
+    },
+    "nonSkippedCasesPassed": 187,
+    "uninterruptedFullPass": false
+  },
+  "browser": {
+    "templates": 107,
+    "axeScans": 330,
+    "serious": 0,
+    "links": 656,
+    "crawlers": [
+      {
+        "project": "desktop-chromium",
+        "publicPaths": 27,
+        "privateRoutes": 88,
+        "studentCanaries": 300,
+        "nonceVerified": true
+      },
+      {
+        "project": "mobile-390",
+        "publicPaths": 27,
+        "privateRoutes": 88,
+        "studentCanaries": 300,
+        "nonceVerified": true
+      },
+      {
+        "project": "production",
+        "publicPaths": 27,
+        "privateRoutes": 88,
+        "studentCanaries": 300,
+        "nonceVerified": true
+      }
+    ]
+  },
+  "hygiene": {
+    "clientAssets": 93,
+    "configuredSecretsChecked": 7,
+    "frozenSourceFiles": 951,
+    "structuredContainerLogs": 9
+  },
+  "dependencyAdvisories": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0
+  },
+  "database": {
+    "students": 300,
+    "users": 0,
+    "plaintext_sessions": 0
+  },
+  "containers": "phase-25-containers.json",
+  "ownerInputsMissing": ["OQ-15", "OQ-22", "OQ-01", "OQ-24", "SENTRY_DSN", "OQ-14", "OQ-16"],
+  "deployment": false
+}

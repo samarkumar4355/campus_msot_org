@@ -1,0 +1,36 @@
+{
+  "name": "@campus-msot/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./migrate": "./src/tooling.ts",
+    "./cli": "./scripts/target.ts",
+    "./seed": "./seed/index.ts",
+    "./test-harness": "./test/harness.ts",
+    "./test-fixtures": "./test/fixtures.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx --env-file-if-exists=../../.env scripts/migrate.ts",
+    "db:reset:local": "tsx --env-file-if-exists=../../.env scripts/reset-local.ts",
+    "db:seed:dev": "tsx --env-file-if-exists=../../.env scripts/seed-dev.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  },
+  "dependencies": {
+    "@campus-msot/config": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "kysely": "0.29.9",
+    "pg": "^8.23.1",
+    "pg-boss": "12.40.0",
+    "uuid": "^14.0.3"
+  }
+}

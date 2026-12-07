@@ -1,0 +1,2 @@
+ALTER TABLE "field_visibility_override" DROP CONSTRAINT "field_visibility_override_field_key_format_check";--> statement-breakpoint
+ALTER TABLE "field_visibility_override" ADD CONSTRAINT "field_visibility_override_field_key_format_check" CHECK ("field_visibility_override"."field_key" ~ '^[a-z][a-zA-Z0-9_]*(\.[a-z][a-zA-Z0-9_]*)*$');

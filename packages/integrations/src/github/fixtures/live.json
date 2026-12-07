@@ -1,0 +1,3188 @@
+{
+  "source": "https://api.github.com/graphql",
+  "approvedAccounts": ["rishav-raj-genx", "Divyanshgupta2580"],
+  "recordedAt": "2026-11-28T02:51:31.198Z",
+  "requests": [
+    {
+      "query": "query Contributions($login:String!,$from:DateTime!,$to:DateTime!){\n  user(login:$login){databaseId login contributionsCollection(from:$from,to:$to){contributionCalendar{totalContributions} restrictedContributionsCount}}\n}",
+      "variables": {
+        "login": "rishav-raj-genx",
+        "from": "2025-11-28T02:51:22.000Z",
+        "to": "2026-11-28T02:51:22.000Z"
+      },
+      "response": {
+        "user": {
+          "databaseId": 258543216,
+          "login": "rishav-raj-genx",
+          "contributionsCollection": {
+            "contributionCalendar": {
+              "totalContributions": 874
+            },
+            "restrictedContributionsCount": 0
+          }
+        }
+      }
+    },
+    {
+      "query": "query PullRequests($query:String!,$after:String){\n  search(type:ISSUE_ADVANCED,query:$query,first:100,after:$after){ issueCount pageInfo{hasNextPage endCursor}\n    nodes{...on PullRequest{fullDatabaseId id number title url state merged mergedAt closedAt createdAt updatedAt isDraft\n      author{__typename login ...on User{databaseId} ...on Bot{databaseId}}\n      labels(first:100){nodes{name} pageInfo{hasNextPage endCursor}}\n      repository{databaseId nameWithOwner isPrivate isFork url owner{__typename login url ...on User{databaseId} ...on Organization{databaseId}}}\n    }}\n  }\n}",
+      "variables": {
+        "query": "is:pr AND author:rishav-raj-genx AND is:public AND created:2008-01-01T00:00:00Z..2026-11-28T02:51:22Z",
+        "after": null
+      },
+      "response": {
+        "search": {
+          "issueCount": 53,
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "Y3Vyc29yOjUz"
+          },
+          "nodes": [
+            {
+              "fullDatabaseId": "5535752087",
+              "id": "PR_kwDOV1I9NM8AAAABSfTflw",
+              "number": 72,
+              "title": "fix(hygiene): add Markdown relative-link checker",
+              "url": "https://github.com/JoeyHammoth/bendEDA/pull/72",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-28T02:19:29Z",
+              "updatedAt": "2026-11-28T02:19:30Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1465007412,
+                "nameWithOwner": "JoeyHammoth/bendEDA",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/JoeyHammoth/bendEDA",
+                "owner": {
+                  "__typename": "User",
+                  "login": "JoeyHammoth",
+                  "url": "https://github.com/JoeyHammoth",
+                  "databaseId": 137293223
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5535751719",
+              "id": "PR_kwDOV-j4gs8AAAABSfTeJw",
+              "number": 15,
+              "title": "test(solver): cover empty candidate and slot inputs",
+              "url": "https://github.com/PAG-droid/open-readiness-tower/pull/15",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-28T02:46:14Z",
+              "closedAt": "2026-11-28T02:46:14Z",
+              "createdAt": "2026-11-28T02:19:26Z",
+              "updatedAt": "2026-11-28T02:47:21Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1474885762,
+                "nameWithOwner": "PAG-droid/open-readiness-tower",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/PAG-droid/open-readiness-tower",
+                "owner": {
+                  "__typename": "User",
+                  "login": "PAG-droid",
+                  "url": "https://github.com/PAG-droid",
+                  "databaseId": 200151992
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5535751409",
+              "id": "PR_kwDOV-b4Ss8AAAABSfTc8Q",
+              "number": 13,
+              "title": "fix: reject non-positive or non-finite cell_size",
+              "url": "https://github.com/laaielichter/godotwright-gameoptimizer/pull/13",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-28T02:19:23Z",
+              "updatedAt": "2026-11-28T02:19:23Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1474754634,
+                "nameWithOwner": "laaielichter/godotwright-gameoptimizer",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/laaielichter/godotwright-gameoptimizer",
+                "owner": {
+                  "__typename": "User",
+                  "login": "laaielichter",
+                  "url": "https://github.com/laaielichter",
+                  "databaseId": 314876474
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5535751123",
+              "id": "PR_kwDOSQYkzc8AAAABSfTb0w",
+              "number": 559,
+              "title": "test(coding-agent): add unit tests for render-utils helpers",
+              "url": "https://github.com/dmae97/omk/pull/559",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-28T02:19:21Z",
+              "updatedAt": "2026-11-28T02:26:38Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1225139405,
+                "nameWithOwner": "dmae97/omk",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/dmae97/omk",
+                "owner": {
+                  "__typename": "User",
+                  "login": "dmae97",
+                  "url": "https://github.com/dmae97",
+                  "databaseId": 146327957
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5535750799",
+              "id": "PR_kwDOGhGytc8AAAABSfTajw",
+              "number": 447,
+              "title": "fix(web): rename ImportCartsModal and PrintDialog.tsx folders",
+              "url": "https://github.com/yusufaf/quizaroni/pull/447",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-28T02:19:18Z",
+              "updatedAt": "2026-11-28T02:19:19Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 437367477,
+                "nameWithOwner": "yusufaf/quizaroni",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/yusufaf/quizaroni",
+                "owner": {
+                  "__typename": "User",
+                  "login": "yusufaf",
+                  "url": "https://github.com/yusufaf",
+                  "databaseId": 47170410
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5535423136",
+              "id": "PR_kwDOVmINPM8AAAABSe_aoA",
+              "number": 252,
+              "title": "fix: reject file paths in agenthaven link before saving settings",
+              "url": "https://github.com/laaielichter/AgentHaven/pull/252",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-28T01:46:42Z",
+              "closedAt": "2026-11-28T01:46:42Z",
+              "createdAt": "2026-11-28T01:36:26Z",
+              "updatedAt": "2026-11-28T02:01:35Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1449266492,
+                "nameWithOwner": "laaielichter/AgentHaven",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/laaielichter/AgentHaven",
+                "owner": {
+                  "__typename": "User",
+                  "login": "laaielichter",
+                  "url": "https://github.com/laaielichter",
+                  "databaseId": 314876474
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5535421104",
+              "id": "PR_kwDOSZMpuc8AAAABSe_SsA",
+              "number": 3886,
+              "title": "fix: translate theme menu and buddy widget labels",
+              "url": "https://github.com/Priyanshu-byte-coder/devtrack/pull/3886",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-28T01:36:07Z",
+              "updatedAt": "2026-11-28T01:36:17Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "type:bug"
+                  },
+                  {
+                    "name": "type:testing"
+                  },
+                  {
+                    "name": "type:design"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "Mw"
+                }
+              },
+              "repository": {
+                "databaseId": 1234381241,
+                "nameWithOwner": "Priyanshu-byte-coder/devtrack",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Priyanshu-byte-coder/devtrack",
+                "owner": {
+                  "__typename": "User",
+                  "login": "Priyanshu-byte-coder",
+                  "url": "https://github.com/Priyanshu-byte-coder",
+                  "databaseId": 180809390
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5535420075",
+              "id": "PR_kwDOFg7CNc8AAAABSe_Oqw",
+              "number": 272,
+              "title": "fix: show spinner overlay while loading Monaco editor",
+              "url": "https://github.com/slaurent22/hk-split-maker/pull/272",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-28T01:35:58Z",
+              "updatedAt": "2026-11-28T01:40:23Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 370065973,
+                "nameWithOwner": "slaurent22/hk-split-maker",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/slaurent22/hk-split-maker",
+                "owner": {
+                  "__typename": "User",
+                  "login": "slaurent22",
+                  "url": "https://github.com/slaurent22",
+                  "databaseId": 74829867
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5531716511",
+              "id": "PR_kwDOEBBBF88AAAABSbdLnw",
+              "number": 1179,
+              "title": "test: add exact burst-offset coverage for generate_stream",
+              "url": "https://github.com/selimfirat/pysad/pull/1179",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-27T19:08:36Z",
+              "closedAt": "2026-11-27T19:08:36Z",
+              "createdAt": "2026-11-27T18:58:22Z",
+              "updatedAt": "2026-11-27T19:10:18Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 269500695,
+                "nameWithOwner": "selimfirat/pysad",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/selimfirat/pysad",
+                "owner": {
+                  "__typename": "User",
+                  "login": "selimfirat",
+                  "url": "https://github.com/selimfirat",
+                  "databaseId": 13938178
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5531716033",
+              "id": "PR_kwDOV-bdPc8AAAABSbdJwQ",
+              "number": 5,
+              "title": "docs: document DNS resolver contract and custom resolver example",
+              "url": "https://github.com/draarivpatel-ui/ssrfcage/pull/5",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-27T18:58:19Z",
+              "updatedAt": "2026-11-27T18:58:19Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1474747709,
+                "nameWithOwner": "draarivpatel-ui/ssrfcage",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/draarivpatel-ui/ssrfcage",
+                "owner": {
+                  "__typename": "User",
+                  "login": "draarivpatel-ui",
+                  "url": "https://github.com/draarivpatel-ui",
+                  "databaseId": 287273626
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5531715507",
+              "id": "PR_kwDOVojBms8AAAABSbdHsw",
+              "number": 307,
+              "title": "fix(detect): check SvelteKit enhanced:img in img-no-alt",
+              "url": "https://github.com/erkamyaman/unslop-anything/pull/307",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-27T18:58:16Z",
+              "updatedAt": "2026-11-27T19:00:25Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1451803034,
+                "nameWithOwner": "erkamyaman/unslop-anything",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/erkamyaman/unslop-anything",
+                "owner": {
+                  "__typename": "User",
+                  "login": "erkamyaman",
+                  "url": "https://github.com/erkamyaman",
+                  "databaseId": 88717125
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5531714916",
+              "id": "PR_kwDOV7N2Ws8AAAABSbdFZA",
+              "number": 124,
+              "title": "feat(dino): announce run start and crash score via live region",
+              "url": "https://github.com/erkamyaman/rea-games/pull/124",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-27T18:58:13Z",
+              "updatedAt": "2026-11-27T19:01:17Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1471379034,
+                "nameWithOwner": "erkamyaman/rea-games",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/erkamyaman/rea-games",
+                "owner": {
+                  "__typename": "User",
+                  "login": "erkamyaman",
+                  "url": "https://github.com/erkamyaman",
+                  "databaseId": 88717125
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5531714306",
+              "id": "PR_kwDOV7N2Ws8AAAABSbdDAg",
+              "number": 123,
+              "title": "fix(bundle): name module and line for unsupported destructuring exports",
+              "url": "https://github.com/erkamyaman/rea-games/pull/123",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-27T18:58:09Z",
+              "updatedAt": "2026-11-27T19:00:53Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1471379034,
+                "nameWithOwner": "erkamyaman/rea-games",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/erkamyaman/rea-games",
+                "owner": {
+                  "__typename": "User",
+                  "login": "erkamyaman",
+                  "url": "https://github.com/erkamyaman",
+                  "databaseId": 88717125
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5530038796",
+              "id": "PR_kwDOSJ4Wvc8AAAABSZ2yDA",
+              "number": 2052,
+              "title": "feat(cli): support pages, bridges and guards in avenx generate test (#1998)",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/2052",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-27T20:31:29Z",
+              "closedAt": "2026-11-27T20:31:29Z",
+              "createdAt": "2026-11-27T16:38:13Z",
+              "updatedAt": "2026-11-28T01:26:27Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5514231020",
+              "id": "PR_kwDOSJ4Wvc8AAAABSKx87A",
+              "number": 2038,
+              "title": "fix(compiler): report AVX_W48 in avenx check and close dynamic component gaps (#1720)",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/2038",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-27T06:41:04Z",
+              "closedAt": "2026-11-27T06:41:04Z",
+              "createdAt": "2026-11-26T17:07:14Z",
+              "updatedAt": "2026-11-27T07:26:03Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5512751531",
+              "id": "PR_kwDOSJ4Wvc8AAAABSJXpqw",
+              "number": 2037,
+              "title": "feat(compiler): add <provide> and <inject> tags for single-file components (#1997)",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/2037",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-27T06:35:47Z",
+              "closedAt": "2026-11-27T06:35:47Z",
+              "createdAt": "2026-11-26T15:25:31Z",
+              "updatedAt": "2026-11-27T07:26:48Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5501937204",
+              "id": "PR_kwDOSJ4Wvc8AAAABR_DmNA",
+              "number": 2030,
+              "title": "refactor(renderer): split DomPatcher into patch submodules (#1901)",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/2030",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-26T10:17:56Z",
+              "closedAt": "2026-11-26T10:17:56Z",
+              "createdAt": "2026-11-26T00:57:08Z",
+              "updatedAt": "2026-11-26T10:30:17Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5494486134",
+              "id": "PR_kwDOSJ4Wvc8AAAABR380dg",
+              "number": 2011,
+              "title": "ci(coverage): enforce per-area coverage thresholds and PR coverage gate (#1855)",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/2011",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-26T06:27:03Z",
+              "closedAt": "2026-11-26T06:27:03Z",
+              "createdAt": "2026-11-25T15:40:21Z",
+              "updatedAt": "2026-11-26T10:17:07Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5483568758",
+              "id": "PR_kwDOSJ4Wvc8AAAABRtiedg",
+              "number": 2002,
+              "title": "test(system): assert all CONFIG_SCHEMA options against build and runtime output (#1714)",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/2002",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-25T18:34:57Z",
+              "closedAt": "2026-11-25T18:34:57Z",
+              "createdAt": "2026-11-25T01:50:28Z",
+              "updatedAt": "2026-11-26T00:39:52Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5478234386",
+              "id": "PR_kwDOTBrYpM8AAAABRoc5Eg",
+              "number": 2,
+              "title": "Merge pull request #1 from rishav-raj-genx/feat/production-stack",
+              "url": "https://github.com/rishav-raj-genx/Mind-Craft/pull/2",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-24T18:45:02Z",
+              "closedAt": "2026-11-24T18:45:02Z",
+              "createdAt": "2026-11-24T18:44:42Z",
+              "updatedAt": "2026-11-24T18:45:24Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1276827812,
+                "nameWithOwner": "rishav-raj-genx/Mind-Craft",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/rishav-raj-genx/Mind-Craft",
+                "owner": {
+                  "__typename": "User",
+                  "login": "rishav-raj-genx",
+                  "url": "https://github.com/rishav-raj-genx",
+                  "databaseId": 258543216
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5477977248",
+              "id": "PR_kwDOTBrYpM8AAAABRoNMoA",
+              "number": 1,
+              "title": "Feat/production stack",
+              "url": "https://github.com/rishav-raj-genx/Mind-Craft/pull/1",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-24T18:27:03Z",
+              "closedAt": "2026-11-24T18:27:03Z",
+              "createdAt": "2026-11-24T18:26:41Z",
+              "updatedAt": "2026-11-24T18:27:20Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1276827812,
+                "nameWithOwner": "rishav-raj-genx/Mind-Craft",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/rishav-raj-genx/Mind-Craft",
+                "owner": {
+                  "__typename": "User",
+                  "login": "rishav-raj-genx",
+                  "url": "https://github.com/rishav-raj-genx",
+                  "databaseId": 258543216
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5458138569",
+              "id": "PR_kwDOGs0a8c8AAAABRVSVyQ",
+              "number": 5407,
+              "title": "fix(report): prevent >64 KiB diff truncation and report empty JSON container diffs",
+              "url": "https://github.com/keploy/keploy/pull/5407",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-23T17:40:14Z",
+              "updatedAt": "2026-11-23T17:40:25Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 449649393,
+                "nameWithOwner": "keploy/keploy",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/keploy/keploy",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "keploy",
+                  "url": "https://github.com/keploy",
+                  "databaseId": 92252339
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5440684532",
+              "id": "PR_kwDOGs0a8c8AAAABREpB9A",
+              "number": 5397,
+              "title": "fix(http,testdb): preserve distinct files for duplicate multipart filenames",
+              "url": "https://github.com/keploy/keploy/pull/5397",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-22T15:55:32Z",
+              "updatedAt": "2026-11-22T15:55:41Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 449649393,
+                "nameWithOwner": "keploy/keploy",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/keploy/keploy",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "keploy",
+                  "url": "https://github.com/keploy",
+                  "databaseId": 92252339
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5436635414",
+              "id": "PR_kwDOGs0a8c8AAAABRAx5Fg",
+              "number": 5375,
+              "title": "fix(sanitize): persist secrets on cancellation and escape restored YAML/JSON values",
+              "url": "https://github.com/keploy/keploy/pull/5375",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-22T06:52:39Z",
+              "updatedAt": "2026-11-22T07:01:13Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 449649393,
+                "nameWithOwner": "keploy/keploy",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/keploy/keploy",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "keploy",
+                  "url": "https://github.com/keploy",
+                  "databaseId": 92252339
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5435774403",
+              "id": "PR_kwDOSJ4Wvc8AAAABQ_9Vww",
+              "number": 1839,
+              "title": "test(e2e): verify global beforeEach deep-link redirect (#1778)",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1839",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-22T12:29:35Z",
+              "closedAt": "2026-11-22T12:29:35Z",
+              "createdAt": "2026-11-22T04:31:59Z",
+              "updatedAt": "2026-11-22T12:32:38Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5410996173",
+              "id": "PR_kwDOSJ4Wvc8AAAABQoU_zQ",
+              "number": 1806,
+              "title": "fix(compiler): scope @keyframes names in component stylesheets (#1644)",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1806",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-20T20:46:57Z",
+              "closedAt": "2026-11-20T20:46:57Z",
+              "createdAt": "2026-11-20T09:28:28Z",
+              "updatedAt": "2026-11-21T16:27:35Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5382478155",
+              "id": "PR_kwDOSJ4Wvc8AAAABQNIZSw",
+              "number": 1786,
+              "title": "feat(compiler): add ARIA role and attribute validation rules (#1648)",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1786",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-19T06:16:36Z",
+              "closedAt": "2026-11-19T06:16:36Z",
+              "createdAt": "2026-11-18T19:16:19Z",
+              "updatedAt": "2026-11-19T06:19:11Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5360851101",
+              "id": "PR_kwDOSJ4Wvc8AAAABP4gYnQ",
+              "number": 1776,
+              "title": "fix(compiler): expose bare dollar helpers and diagnose unknown members (#1659)",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1776",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-18T06:57:53Z",
+              "closedAt": "2026-11-18T06:57:53Z",
+              "createdAt": "2026-11-17T16:33:14Z",
+              "updatedAt": "2026-11-18T07:34:13Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5298218514",
+              "id": "PR_kwDOSJ4Wvc8AAAABO8xmEg",
+              "number": 1746,
+              "title": "Test: add property-based safety invariant tests for bundle minifier",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1746",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-13T18:40:42Z",
+              "closedAt": "2026-11-13T18:40:42Z",
+              "createdAt": "2026-11-13T15:29:28Z",
+              "updatedAt": "2026-11-14T03:10:27Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5164135573",
+              "id": "PR_kwDOSJ4Wvc8AAAABM850lQ",
+              "number": 1631,
+              "title": "Feat: hot-swap CSS in dev server without full page reload",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1631",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-05T06:16:17Z",
+              "closedAt": "2026-11-05T06:16:17Z",
+              "createdAt": "2026-11-05T00:52:00Z",
+              "updatedAt": "2026-11-05T08:40:51Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5121565274",
+              "id": "PR_kwDOSJ4Wvc8AAAABMUTiWg",
+              "number": 1606,
+              "title": "Test: add E2E coverage for virtual list windowing",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1606",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-02T14:56:30Z",
+              "closedAt": "2026-11-02T14:56:31Z",
+              "createdAt": "2026-11-02T14:01:32Z",
+              "updatedAt": "2026-11-02T15:46:54Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5095292081",
+              "id": "PR_kwDOSJ4Wvc8AAAABL7P8sQ",
+              "number": 1586,
+              "title": "Test: add E2E coverage for provide/inject and keep-alive",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1586",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-10-31T12:20:55Z",
+              "closedAt": "2026-10-31T12:20:55Z",
+              "createdAt": "2026-10-31T06:41:55Z",
+              "updatedAt": "2026-11-02T12:23:44Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5071686825",
+              "id": "PR_kwDOSJ4Wvc8AAAABLkvMqQ",
+              "number": 1573,
+              "title": "Test: add global-build coverage for @avenx/charts",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1573",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-10-29T18:56:50Z",
+              "closedAt": "2026-10-29T18:56:50Z",
+              "createdAt": "2026-10-29T16:22:21Z",
+              "updatedAt": "2026-10-29T22:27:38Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5048274501",
+              "id": "PR_kwDOSJ4Wvc8AAAABLOaORQ",
+              "number": 1560,
+              "title": "Test: add E2E coverage for transitions",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1560",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-10-28T11:27:49Z",
+              "closedAt": "2026-10-28T11:27:49Z",
+              "createdAt": "2026-10-28T09:35:34Z",
+              "updatedAt": "2026-10-28T14:04:41Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5028448612",
+              "id": "PR_kwDOSJ4Wvc8AAAABK7gJZA",
+              "number": 1557,
+              "title": "Fix AVX_R16 detection on direct this.state reassignment",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1557",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-10-27T06:54:40Z",
+              "closedAt": "2026-10-27T06:54:40Z",
+              "createdAt": "2026-10-27T04:11:30Z",
+              "updatedAt": "2026-10-29T22:28:01Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4907612535",
+              "id": "PR_kwDOSJ4Wvc8AAAABJIQ5dw",
+              "number": 1501,
+              "title": "Docs: clarify onActivate first-mount behavior and hook sequence",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1501",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-10-18T15:00:47Z",
+              "closedAt": "2026-10-18T15:00:47Z",
+              "createdAt": "2026-10-18T08:31:38Z",
+              "updatedAt": "2026-10-18T15:19:47Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4885650346",
+              "id": "PR_kwDOSJ4Wvc8AAAABIzUbqg",
+              "number": 1498,
+              "title": "Fix data-ax-ref and data-ax-validate expression validation",
+              "url": "https://github.com/Avenx-JS/avenx-js/pull/1498",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-10-16T12:23:51Z",
+              "closedAt": "2026-10-16T12:23:51Z",
+              "createdAt": "2026-10-16T08:31:09Z",
+              "updatedAt": "2026-10-16T16:22:15Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1218320061,
+                "nameWithOwner": "Avenx-JS/avenx-js",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Avenx-JS/avenx-js",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Avenx-JS",
+                  "url": "https://github.com/Avenx-JS",
+                  "databaseId": 278602429
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4732452025",
+              "id": "PR_kwDOU238NM8AAAABGhN8uQ",
+              "number": 138,
+              "title": "[Roll 7] feat(api): send email notifications for bookings (#18)",
+              "url": "https://github.com/vikas0799/staynest/pull/138",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T09:08:01Z",
+              "createdAt": "2026-10-04T06:43:45Z",
+              "updatedAt": "2026-10-05T09:08:01Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4732451860",
+              "id": "PR_kwDOU238NM8AAAABGhN8FA",
+              "number": 137,
+              "title": "[Roll 7] feat(api,ui): allow users to edit and delete their own reviews (#17)",
+              "url": "https://github.com/vikas0799/staynest/pull/137",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T09:07:53Z",
+              "createdAt": "2026-10-04T06:43:42Z",
+              "updatedAt": "2026-10-05T09:07:53Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4732451677",
+              "id": "PR_kwDOU238NM8AAAABGhN7XQ",
+              "number": 136,
+              "title": "[Roll 7] feat(ui): add image gallery to listing details (#9)",
+              "url": "https://github.com/vikas0799/staynest/pull/136",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T09:07:45Z",
+              "createdAt": "2026-10-04T06:43:40Z",
+              "updatedAt": "2026-10-05T09:07:45Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4732451493",
+              "id": "PR_kwDOU238NM8AAAABGhN6pQ",
+              "number": 135,
+              "title": "[Roll 7] feat(ui): add client-side validation to listing form (#8)",
+              "url": "https://github.com/vikas0799/staynest/pull/135",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T09:07:37Z",
+              "createdAt": "2026-10-04T06:43:37Z",
+              "updatedAt": "2026-10-05T09:07:37Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4732451290",
+              "id": "PR_kwDOU238NM8AAAABGhN52g",
+              "number": 134,
+              "title": "[Roll 7] feat(ui): add skeleton loading state for home page (#6)",
+              "url": "https://github.com/vikas0799/staynest/pull/134",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T09:07:28Z",
+              "createdAt": "2026-10-04T06:43:34Z",
+              "updatedAt": "2026-10-05T09:07:28Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4732451106",
+              "id": "PR_kwDOU238NM8AAAABGhN5Ig",
+              "number": 133,
+              "title": "[Roll 7] style(ui): fix mobile responsiveness for search and details (#5)",
+              "url": "https://github.com/vikas0799/staynest/pull/133",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T09:07:20Z",
+              "createdAt": "2026-10-04T06:43:31Z",
+              "updatedAt": "2026-10-05T09:07:20Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4732450881",
+              "id": "PR_kwDOU238NM8AAAABGhN4QQ",
+              "number": 132,
+              "title": "[Roll 7] feat(ui): add confirmation dialog before cancelling a trip (#4)",
+              "url": "https://github.com/vikas0799/staynest/pull/132",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T09:07:12Z",
+              "createdAt": "2026-10-04T06:43:29Z",
+              "updatedAt": "2026-10-05T09:07:12Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4732450590",
+              "id": "PR_kwDOU238NM8AAAABGhN3Hg",
+              "number": 131,
+              "title": "[Roll 7] fix(api): escape city query for regex (#3)",
+              "url": "https://github.com/vikas0799/staynest/pull/131",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T09:07:04Z",
+              "createdAt": "2026-10-04T06:43:25Z",
+              "updatedAt": "2026-10-05T09:07:04Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4732450343",
+              "id": "PR_kwDOU238NM8AAAABGhN2Jw",
+              "number": 130,
+              "title": "[Roll 7] fix(ui,api): prevent past dates for check-in (#2)",
+              "url": "https://github.com/vikas0799/staynest/pull/130",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T09:06:55Z",
+              "createdAt": "2026-10-04T06:43:22Z",
+              "updatedAt": "2026-10-05T09:06:55Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4732448814",
+              "id": "PR_kwDOU238NM8AAAABGhNwLg",
+              "number": 129,
+              "title": "[Roll 7] fix(api): prevent double booking of dates (#1)",
+              "url": "https://github.com/vikas0799/staynest/pull/129",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T09:06:47Z",
+              "createdAt": "2026-10-04T06:43:02Z",
+              "updatedAt": "2026-10-05T09:06:47Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4222916889",
+              "id": "PR_kwDOKE8kfM77tJkZ",
+              "number": 55,
+              "title": "Fix: Resolve tablet viewport layout breaks and ensure full responsiveness (768px - 1150px)",
+              "url": "https://github.com/gambitproject/gambitproject.github.io/pull/55",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-09-02T04:18:00Z",
+              "createdAt": "2026-08-06T17:33:41Z",
+              "updatedAt": "2026-09-02T04:18:00Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 676275324,
+                "nameWithOwner": "gambitproject/gambitproject.github.io",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/gambitproject/gambitproject.github.io",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "gambitproject",
+                  "url": "https://github.com/gambitproject",
+                  "databaseId": 771825
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4219263326",
+              "id": "PR_kwDOTvjoSs77fNle",
+              "number": 11,
+              "title": "New feature",
+              "url": "https://github.com/vikas0799/hypercode/pull/11",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-08-06T08:37:48Z",
+              "closedAt": "2026-08-06T08:37:48Z",
+              "createdAt": "2026-08-06T08:33:40Z",
+              "updatedAt": "2026-08-06T08:37:59Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1324935242,
+                "nameWithOwner": "vikas0799/hypercode",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/hypercode",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4074519807",
+              "id": "PR_kwDOSoCcn87y3Dz_",
+              "number": 1,
+              "title": "Add Acoustic Biomarker Engine, Voice-to-SQL Analytics Dashboard & Google Tasks Integration",
+              "url": "https://github.com/coder-irwin/voice_ai_agents_using-Gemini_live_api/pull/1",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-07-17T07:16:23Z",
+              "updatedAt": "2026-07-27T13:42:16Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1249942687,
+                "nameWithOwner": "coder-irwin/voice_ai_agents_using-Gemini_live_api",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/coder-irwin/voice_ai_agents_using-Gemini_live_api",
+                "owner": {
+                  "__typename": "User",
+                  "login": "coder-irwin",
+                  "url": "https://github.com/coder-irwin",
+                  "databaseId": 93853095
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4007875016",
+              "id": "PR_kwDOTP9tFs7u41HI",
+              "number": 42,
+              "title": "Add student information!",
+              "url": "https://github.com/Muqeet-Salam/cosc-hackweek-day2-challenge/pull/42",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-08-16T18:27:53Z",
+              "createdAt": "2026-07-07T15:11:56Z",
+              "updatedAt": "2026-08-16T18:27:53Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1291808022,
+                "nameWithOwner": "Muqeet-Salam/cosc-hackweek-day2-challenge",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Muqeet-Salam/cosc-hackweek-day2-challenge",
+                "owner": {
+                  "__typename": "User",
+                  "login": "Muqeet-Salam",
+                  "url": "https://github.com/Muqeet-Salam",
+                  "databaseId": 87235900
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "3333000201",
+              "id": "PR_kwDOKE8kfM7GqYwJ",
+              "number": 46,
+              "title": "Fix: Update deprecated Hugo syntax to restore local build compatibility",
+              "url": "https://github.com/gambitproject/gambitproject.github.io/pull/46",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-05-15T13:17:01Z",
+              "createdAt": "2026-02-26T21:29:55Z",
+              "updatedAt": "2026-05-15T13:17:01Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 676275324,
+                "nameWithOwner": "gambitproject/gambitproject.github.io",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/gambitproject/gambitproject.github.io",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "gambitproject",
+                  "url": "https://github.com/gambitproject",
+                  "databaseId": 771825
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "3289209581",
+              "id": "PR_kwDOA_fMVc7EDVrt",
+              "number": 5397,
+              "title": "Make right sidebar responsive on small screens",
+              "url": "https://github.com/cBioPortal/cbioportal-frontend/pull/5397",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-02-24T15:16:13Z",
+              "closedAt": "2026-02-24T15:16:13Z",
+              "createdAt": "2026-02-16T09:50:46Z",
+              "updatedAt": "2026-02-24T15:16:31Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "rishav-raj-genx",
+                "databaseId": 258543216
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "enhancement"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "MQ"
+                }
+              },
+              "repository": {
+                "databaseId": 66571349,
+                "nameWithOwner": "cBioPortal/cbioportal-frontend",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/cBioPortal/cbioportal-frontend",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "cBioPortal",
+                  "url": "https://github.com/cBioPortal",
+                  "databaseId": 9876251
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "query": "query Contributions($login:String!,$from:DateTime!,$to:DateTime!){\n  user(login:$login){databaseId login contributionsCollection(from:$from,to:$to){contributionCalendar{totalContributions} restrictedContributionsCount}}\n}",
+      "variables": {
+        "login": "Divyanshgupta2580",
+        "from": "2025-11-28T02:51:27.000Z",
+        "to": "2026-11-28T02:51:27.000Z"
+      },
+      "response": {
+        "user": {
+          "databaseId": 223312605,
+          "login": "Divyanshgupta2580",
+          "contributionsCollection": {
+            "contributionCalendar": {
+              "totalContributions": 681
+            },
+            "restrictedContributionsCount": 192
+          }
+        }
+      }
+    },
+    {
+      "query": "query PullRequests($query:String!,$after:String){\n  search(type:ISSUE_ADVANCED,query:$query,first:100,after:$after){ issueCount pageInfo{hasNextPage endCursor}\n    nodes{...on PullRequest{fullDatabaseId id number title url state merged mergedAt closedAt createdAt updatedAt isDraft\n      author{__typename login ...on User{databaseId} ...on Bot{databaseId}}\n      labels(first:100){nodes{name} pageInfo{hasNextPage endCursor}}\n      repository{databaseId nameWithOwner isPrivate isFork url owner{__typename login url ...on User{databaseId} ...on Organization{databaseId}}}\n    }}\n  }\n}",
+      "variables": {
+        "query": "is:pr AND author:Divyanshgupta2580 AND is:public AND created:2008-01-01T00:00:00Z..2026-11-28T02:51:27Z",
+        "after": null
+      },
+      "response": {
+        "search": {
+          "issueCount": 24,
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "Y3Vyc29yOjI0"
+          },
+          "nodes": [
+            {
+              "fullDatabaseId": "5533768699",
+              "id": "PR_kwDOEfQ0GM8AAAABSdab-w",
+              "number": 63253,
+              "title": "Register divyanshgupta.is-a.dev",
+              "url": "https://github.com/is-a-dev/register/pull/63253",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-27T22:13:00Z",
+              "updatedAt": "2026-11-27T22:13:15Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "domain"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "MQ"
+                }
+              },
+              "repository": {
+                "databaseId": 301216792,
+                "nameWithOwner": "is-a-dev/register",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/is-a-dev/register",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "is-a-dev",
+                  "url": "https://github.com/is-a-dev",
+                  "databaseId": 72358814
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5498015912",
+              "id": "PR_kwDOOGQl_s8AAAABR7UQqA",
+              "number": 16581,
+              "title": "fix(cli): skip MCP instructions when sandbox network is restricted (#16565)",
+              "url": "https://github.com/Kilo-Org/kilocode/pull/16581",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-25T19:45:22Z",
+              "updatedAt": "2026-11-26T17:13:43Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "community"
+                  },
+                  {
+                    "name": "needs-triage"
+                  },
+                  {
+                    "name": "area:cli"
+                  },
+                  {
+                    "name": "priority:p1"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "NA"
+                }
+              },
+              "repository": {
+                "databaseId": 946087422,
+                "nameWithOwner": "Kilo-Org/kilocode",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Kilo-Org/kilocode",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Kilo-Org",
+                  "url": "https://github.com/Kilo-Org",
+                  "databaseId": 201822503
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5497355181",
+              "id": "PR_kwDOOGQl_s8AAAABR6r7rQ",
+              "number": 16574,
+              "title": "test(core): verify questions stay open when background results arrive (#16019)",
+              "url": "https://github.com/Kilo-Org/kilocode/pull/16574",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-25T18:59:45Z",
+              "updatedAt": "2026-11-26T17:13:37Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "community"
+                  },
+                  {
+                    "name": "needs-triage"
+                  },
+                  {
+                    "name": "area:cli"
+                  },
+                  {
+                    "name": "priority:p2"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "NA"
+                }
+              },
+              "repository": {
+                "databaseId": 946087422,
+                "nameWithOwner": "Kilo-Org/kilocode",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/Kilo-Org/kilocode",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "Kilo-Org",
+                  "url": "https://github.com/Kilo-Org",
+                  "databaseId": 201822503
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5492837414",
+              "id": "PR_kwDOB1BThM8AAAABR2YMJg",
+              "number": 1691,
+              "title": "messages: Disallow content editing for widget messages.",
+              "url": "https://github.com/zulip/zulip-terminal/pull/1691",
+              "state": "OPEN",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": null,
+              "createdAt": "2026-11-25T14:02:38Z",
+              "updatedAt": "2026-11-25T14:02:42Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "size: L"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "MQ"
+                }
+              },
+              "repository": {
+                "databaseId": 122704772,
+                "nameWithOwner": "zulip/zulip-terminal",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/zulip/zulip-terminal",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "zulip",
+                  "url": "https://github.com/zulip",
+                  "databaseId": 4921959
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5443715685",
+              "id": "PR_kwDOApKUbc8AAAABRHiCZQ",
+              "number": 40783,
+              "title": "populate_db: Add markdown, emojis, and links to stream descriptions.",
+              "url": "https://github.com/zulip/zulip/pull/40783",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-11-23T23:37:32Z",
+              "createdAt": "2026-11-22T21:44:57Z",
+              "updatedAt": "2026-11-23T23:37:32Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "size: M"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "MQ"
+                }
+              },
+              "repository": {
+                "databaseId": 43160685,
+                "nameWithOwner": "zulip/zulip",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/zulip/zulip",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "zulip",
+                  "url": "https://github.com/zulip",
+                  "databaseId": 4921959
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5442201995",
+              "id": "PR_kwDOApKUbc8AAAABRGFpiw",
+              "number": 40782,
+              "title": "openapi: Fix basicAuth casing in securitySchemes and test validation.",
+              "url": "https://github.com/zulip/zulip/pull/40782",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-11-23T23:37:50Z",
+              "createdAt": "2026-11-22T18:54:12Z",
+              "updatedAt": "2026-11-25T07:59:50Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "size: S"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "MQ"
+                }
+              },
+              "repository": {
+                "databaseId": 43160685,
+                "nameWithOwner": "zulip/zulip",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/zulip/zulip",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "zulip",
+                  "url": "https://github.com/zulip",
+                  "databaseId": 4921959
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5431388907",
+              "id": "PR_kwDOO_fYBc8AAAABQ7xq6w",
+              "number": 1469,
+              "title": "[FIX]: add unit tests for StatusBadge, SeverityBadge and FixBadge",
+              "url": "https://github.com/OpsiMate/OpsiMate/pull/1469",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-22T15:11:19Z",
+              "closedAt": "2026-11-22T15:11:19Z",
+              "createdAt": "2026-11-21T19:04:27Z",
+              "updatedAt": "2026-11-22T15:11:20Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "UI"
+                  },
+                  {
+                    "name": "Test"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "Mg"
+                }
+              },
+              "repository": {
+                "databaseId": 1006098437,
+                "nameWithOwner": "OpsiMate/OpsiMate",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/OpsiMate/OpsiMate",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "OpsiMate",
+                  "url": "https://github.com/OpsiMate",
+                  "databaseId": 217343843
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5431215861",
+              "id": "PR_kwDOO_fYBc8AAAABQ7nG9Q",
+              "number": 1468,
+              "title": "[TEST]: Add unit tests for StatusBadge, SeverityBadge and FixBadge (#1015)",
+              "url": "https://github.com/OpsiMate/OpsiMate/pull/1468",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-11-21T18:48:44Z",
+              "createdAt": "2026-11-21T18:47:31Z",
+              "updatedAt": "2026-11-21T18:49:59Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "UI"
+                  },
+                  {
+                    "name": "Test"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "Mg"
+                }
+              },
+              "repository": {
+                "databaseId": 1006098437,
+                "nameWithOwner": "OpsiMate/OpsiMate",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/OpsiMate/OpsiMate",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "OpsiMate",
+                  "url": "https://github.com/OpsiMate",
+                  "databaseId": 217343843
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5289188869",
+              "id": "PR_kwDOO_fYBc8AAAABO0KeBQ",
+              "number": 1424,
+              "title": "[FIX]: validate dashboard name, description, query and time range on …",
+              "url": "https://github.com/OpsiMate/OpsiMate/pull/1424",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-18T08:20:27Z",
+              "closedAt": "2026-11-18T08:20:27Z",
+              "createdAt": "2026-11-13T03:01:27Z",
+              "updatedAt": "2026-11-18T08:21:13Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "Server"
+                  },
+                  {
+                    "name": "Test"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "Mg"
+                }
+              },
+              "repository": {
+                "databaseId": 1006098437,
+                "nameWithOwner": "OpsiMate/OpsiMate",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/OpsiMate/OpsiMate",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "OpsiMate",
+                  "url": "https://github.com/OpsiMate",
+                  "databaseId": 217343843
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "5243607912",
+              "id": "PR_kwDOO_fYBc8AAAABOIsbaA",
+              "number": 1405,
+              "title": "[FIX]: add unit tests for DashboardContext.utils storage helpers",
+              "url": "https://github.com/OpsiMate/OpsiMate/pull/1405",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-11-10T15:54:23Z",
+              "closedAt": "2026-11-10T15:54:23Z",
+              "createdAt": "2026-11-10T15:06:00Z",
+              "updatedAt": "2026-11-10T15:54:31Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [
+                  {
+                    "name": "UI"
+                  },
+                  {
+                    "name": "Test"
+                  }
+                ],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": "Mg"
+                }
+              },
+              "repository": {
+                "databaseId": 1006098437,
+                "nameWithOwner": "OpsiMate/OpsiMate",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/OpsiMate/OpsiMate",
+                "owner": {
+                  "__typename": "Organization",
+                  "login": "OpsiMate",
+                  "url": "https://github.com/OpsiMate",
+                  "databaseId": 217343843
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4816687677",
+              "id": "PR_kwDOVArIFs8AAAABHxjSPQ",
+              "number": 9,
+              "title": "feat: implement blog admin dashboard frontend",
+              "url": "https://github.com/rishav-raj-genx/Blog-Management-System/pull/9",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-10-11T05:54:47Z",
+              "closedAt": "2026-10-11T05:54:48Z",
+              "createdAt": "2026-10-11T04:56:08Z",
+              "updatedAt": "2026-10-11T05:54:48Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1409992726,
+                "nameWithOwner": "rishav-raj-genx/Blog-Management-System",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/rishav-raj-genx/Blog-Management-System",
+                "owner": {
+                  "__typename": "User",
+                  "login": "rishav-raj-genx",
+                  "url": "https://github.com/rishav-raj-genx",
+                  "databaseId": 258543216
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4816187233",
+              "id": "PR_kwDOVArIFs8AAAABHxEvYQ",
+              "number": 8,
+              "title": "Implement user authentication and authorization",
+              "url": "https://github.com/rishav-raj-genx/Blog-Management-System/pull/8",
+              "state": "MERGED",
+              "merged": true,
+              "mergedAt": "2026-10-11T05:55:00Z",
+              "closedAt": "2026-10-11T05:55:00Z",
+              "createdAt": "2026-10-11T03:05:52Z",
+              "updatedAt": "2026-10-11T05:55:00Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1409992726,
+                "nameWithOwner": "rishav-raj-genx/Blog-Management-System",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/rishav-raj-genx/Blog-Management-System",
+                "owner": {
+                  "__typename": "User",
+                  "login": "rishav-raj-genx",
+                  "url": "https://github.com/rishav-raj-genx",
+                  "databaseId": 258543216
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4735517031",
+              "id": "PR_kwDOU238NM8AAAABGkJBZw",
+              "number": 264,
+              "title": "[Roll 2502201530031] feat: add listing image gallery (#9)",
+              "url": "https://github.com/vikas0799/staynest/pull/264",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T08:28:10Z",
+              "createdAt": "2026-10-04T15:35:14Z",
+              "updatedAt": "2026-10-05T08:28:10Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4735445493",
+              "id": "PR_kwDOU238NM8AAAABGkEp9Q",
+              "number": 263,
+              "title": "[Roll 2502201530031] feat: add listing form validation (#8)",
+              "url": "https://github.com/vikas0799/staynest/pull/263",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T08:28:02Z",
+              "createdAt": "2026-10-04T15:23:19Z",
+              "updatedAt": "2026-10-05T08:28:02Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4735392462",
+              "id": "PR_kwDOU238NM8AAAABGkBazg",
+              "number": 262,
+              "title": "[Roll 2502201530031] docs: add screenshots and demo to README (#7)",
+              "url": "https://github.com/vikas0799/staynest/pull/262",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T08:27:54Z",
+              "createdAt": "2026-10-04T15:14:19Z",
+              "updatedAt": "2026-10-05T08:27:54Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4735303784",
+              "id": "PR_kwDOU238NM8AAAABGj8AaA",
+              "number": 261,
+              "title": "[Roll 2502201530031] feat: add skeleton loading cards (#6)",
+              "url": "https://github.com/vikas0799/staynest/pull/261",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T08:27:45Z",
+              "createdAt": "2026-10-04T15:01:04Z",
+              "updatedAt": "2026-10-05T08:27:45Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4735251427",
+              "id": "PR_kwDOU238NM8AAAABGj4z4w",
+              "number": 260,
+              "title": "[Roll 2502201530031] fix: improve mobile responsiveness (#5)",
+              "url": "https://github.com/vikas0799/staynest/pull/260",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T08:27:37Z",
+              "createdAt": "2026-10-04T14:54:50Z",
+              "updatedAt": "2026-10-05T08:27:37Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4735210560",
+              "id": "PR_kwDOU238NM8AAAABGj2UQA",
+              "number": 259,
+              "title": "[Roll 2502201530031] fix: confirm trip cancellation (#4)",
+              "url": "https://github.com/vikas0799/staynest/pull/259",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T08:27:29Z",
+              "createdAt": "2026-10-04T14:48:24Z",
+              "updatedAt": "2026-10-05T08:27:29Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4735166204",
+              "id": "PR_kwDOU238NM8AAAABGjzm_A",
+              "number": 258,
+              "title": "[Roll 2502201530031] fix: escape regex input in listing search (#3)",
+              "url": "https://github.com/vikas0799/staynest/pull/258",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T08:27:21Z",
+              "createdAt": "2026-10-04T14:41:38Z",
+              "updatedAt": "2026-10-05T08:27:21Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4734880127",
+              "id": "PR_kwDOU238NM8AAAABGjiJfw",
+              "number": 239,
+              "title": "[Roll 2502201530031] fix: prevent past check-in dates (#2)",
+              "url": "https://github.com/vikas0799/staynest/pull/239",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T08:27:13Z",
+              "createdAt": "2026-10-04T13:52:58Z",
+              "updatedAt": "2026-10-05T08:27:13Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4734024151",
+              "id": "PR_kwDOU238NM8AAAABGit51w",
+              "number": 219,
+              "title": "[Roll 2502201530031] ci: add GitHub Actions CI (#20)",
+              "url": "https://github.com/vikas0799/staynest/pull/219",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T08:27:05Z",
+              "createdAt": "2026-10-04T11:36:38Z",
+              "updatedAt": "2026-10-05T08:27:05Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4733296808",
+              "id": "PR_kwDOU238NM8AAAABGiBgqA",
+              "number": 171,
+              "title": "[Roll 2502201530031] fix: soft delete listings with booking protection (#16)",
+              "url": "https://github.com/vikas0799/staynest/pull/171",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-05T08:26:56Z",
+              "createdAt": "2026-10-04T09:30:17Z",
+              "updatedAt": "2026-10-10T04:22:38Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1399716916,
+                "nameWithOwner": "vikas0799/staynest",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/staynest",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "4557746131",
+              "id": "PR_kwDOTvjoSs8AAAABD6mv0w",
+              "number": 29,
+              "title": "feat: add login authentication",
+              "url": "https://github.com/vikas0799/hypercode/pull/29",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-10-13T16:09:45Z",
+              "createdAt": "2026-09-17T11:11:53Z",
+              "updatedAt": "2026-10-13T16:09:45Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1324935242,
+                "nameWithOwner": "vikas0799/hypercode",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/hypercode",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            },
+            {
+              "fullDatabaseId": "3057681916",
+              "id": "PR_kwDOQgFtIc62QIX8",
+              "number": 24,
+              "title": "added payment gateway ",
+              "url": "https://github.com/vikas0799/testing01/pull/24",
+              "state": "CLOSED",
+              "merged": false,
+              "mergedAt": null,
+              "closedAt": "2026-06-08T07:16:51Z",
+              "createdAt": "2025-12-01T04:52:47Z",
+              "updatedAt": "2026-06-08T07:16:51Z",
+              "isDraft": false,
+              "author": {
+                "__typename": "User",
+                "login": "Divyanshgupta2580",
+                "databaseId": 223312605
+              },
+              "labels": {
+                "nodes": [],
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                }
+              },
+              "repository": {
+                "databaseId": 1107389729,
+                "nameWithOwner": "vikas0799/testing01",
+                "isPrivate": false,
+                "isFork": false,
+                "url": "https://github.com/vikas0799/testing01",
+                "owner": {
+                  "__typename": "User",
+                  "login": "vikas0799",
+                  "url": "https://github.com/vikas0799",
+                  "databaseId": 51425760
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "login": "rishav-raj-genx",
+      "githubUserId": "258543216",
+      "prs": 53,
+      "contributions365d": 874,
+      "restrictedContributions365d": 0,
+      "asOf": "2026-11-28T02:51:22.000Z"
+    },
+    {
+      "login": "Divyanshgupta2580",
+      "githubUserId": "223312605",
+      "prs": 24,
+      "contributions365d": 681,
+      "restrictedContributions365d": 192,
+      "asOf": "2026-11-28T02:51:27.000Z"
+    }
+  ]
+}

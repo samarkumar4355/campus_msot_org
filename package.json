@@ -1,0 +1,47 @@
+{
+  "name": "campus-msot",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.24.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "bootstrap:super-admin": "pnpm -F @campus-msot/core bootstrap:super-admin",
+    "dev": "pnpm -r --parallel --if-present dev",
+    "build": "pnpm -r --if-present build",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p perf/tsconfig.json && pnpm -r --if-present typecheck",
+    "test": "vitest run",
+    "test:authz": "vitest run --project integration apps/web/test/authz/authz-matrix.int.test.ts apps/web/test/authz/security.int.test.ts apps/web/test/authz/audit-completeness.int.test.ts",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "db:generate": "pnpm -F @campus-msot/db db:generate",
+    "db:migrate": "pnpm -F @campus-msot/db db:migrate",
+    "db:reset:local": "pnpm -F @campus-msot/db db:reset:local",
+    "db:seed:dev": "pnpm -F @campus-msot/db db:seed:dev",
+    "db:seed:prod-bootstrap": "pnpm -F @campus-msot/core db:seed:prod-bootstrap",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "perf": "pnpm -F @campus-msot/core exec tsx ../../perf/run.ts"
+  },
+  "prettier": "@campus-msot/config/prettier",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@campus-msot/config": "workspace:*",
+    "@campus-msot/core": "workspace:*",
+    "@campus-msot/db": "workspace:*",
+    "@campus-msot/integrations": "workspace:*",
+    "@playwright/test": "^1.65.1",
+    "@types/k6": "2.4.1",
+    "@types/node": "^24.19.4",
+    "drizzle-orm": "^0.45.4",
+    "eslint": "^9.39.5",
+    "globals": "^17.14.0",
+    "jsdom": "^31.0.1",
+    "pdfjs-dist": "6.2.108",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,133 @@
+name: Manual release
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Protected target environment
+        type: choice
+        options: [staging, production]
+        default: staging
+        required: true
+      release_sha:
+        description: Full commit SHA on main with a successful CI run
+        required: true
+        type: string
+      confirmation:
+        description: "Type: release ENVIRONMENT SHA"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Validate explicit release inputs and enabled environment
+        env:
+          TARGET: ${{ inputs.environment }}
+          SHA: ${{ inputs.release_sha }}
+          CONFIRMATION: ${{ inputs.confirmation }}
+          ENABLED: ${{ vars.RELEASE_ENABLED }}
+        run: |
+          set -euo pipefail
+          [[ "$ENABLED" == true ]]
+          [[ "$SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$CONFIRMATION" == "release $TARGET $SHA" ]]
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.release_sha }}
+          fetch-depth: 0
+      - name: Require reviewed main ancestry and successful CI for this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ inputs.release_sha }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$SHA" origin/main
+          count=$(gh api "repos/$GH_REPO/actions/workflows/ci.yml/runs" --method GET \
+            -f head_sha="$SHA" -f status=success --jq '.workflow_runs | length')
+          [[ "$count" -gt 0 ]]
+
+  publish:
+    needs: gate
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      web: ${{ steps.images.outputs.web }}
+      worker: ${{ steps.images.outputs.worker }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.release_sha }}
+      - name: Authenticate to the registry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_ACTOR: ${{ github.actor }}
+        run: printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GH_ACTOR" --password-stdin
+      - id: images
+        name: Build and publish immutable release images
+        env:
+          REPOSITORY: ${{ github.repository }}
+          SHA: ${{ inputs.release_sha }}
+        run: |
+          set -euo pipefail
+          repository=${REPOSITORY,,}
+          for app in web worker; do
+            image="ghcr.io/$repository-$app:$SHA"
+            docker build -f "apps/$app/Dockerfile" -t "$image" .
+            docker push "$image"
+            digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$image")
+            printf '%s=%s\n' "$app" "$digest" >> "$GITHUB_OUTPUT"
+          done
+      - if: always()
+        run: docker logout ghcr.io
+
+  release:
+    needs: publish
+    # Dedicated, ephemeral, trusted runner installed by operations after OQ-15 is resolved.
+    runs-on: [self-hosted, linux, campus-release]
+    environment: ${{ inputs.environment }}
+    timeout-minutes: 30
+    env:
+      RELEASE_ENVIRONMENT: ${{ inputs.environment }}
+      RELEASE_ADAPTER: ${{ vars.RELEASE_ADAPTER }}
+      RELEASE_SHA: ${{ inputs.release_sha }}
+      WEB_IMAGE: ${{ needs.publish.outputs.web }}
+      WORKER_IMAGE: ${{ needs.publish.outputs.worker }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.release_sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify provider adapter, backup recovery point and migration compatibility
+        run: scripts/release/rollout.sh preflight
+      - name: Apply migrations separately; failure prevents rollout
+        env:
+          NODE_ENV: production
+          DATABASE_URL_MIGRATOR: ${{ secrets.DATABASE_URL_MIGRATOR }}
+        run: pnpm -F @campus-msot/db exec tsx scripts/release-migrate.ts
+      - name: Roll containers and verify readiness
+        run: scripts/release/rollout.sh rollout

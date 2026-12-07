@@ -1,0 +1,169 @@
+{
+  "startup": [
+    {
+      "app": "web",
+      "missing": "DATABASE_URL",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "BETTER_AUTH_SECRET",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "APP_BASE_URL",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "SMTP_HOST",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "SMTP_PORT",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "SMTP_USER",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "SMTP_PASSWORD",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "MAIL_FROM",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "GITHUB_OAUTH_CLIENT_ID",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "GITHUB_OAUTH_CLIENT_SECRET",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "GITHUB_SYNC_TOKEN",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "SENTRY_DSN",
+      "exit": 1
+    },
+    {
+      "app": "web",
+      "missing": "SENTRY_RELEASE",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "DATABASE_URL",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "BETTER_AUTH_SECRET",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "APP_BASE_URL",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "SMTP_HOST",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "SMTP_PORT",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "SMTP_USER",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "SMTP_PASSWORD",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "MAIL_FROM",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "GITHUB_OAUTH_CLIENT_ID",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "GITHUB_OAUTH_CLIENT_SECRET",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "GITHUB_SYNC_TOKEN",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "SENTRY_DSN",
+      "exit": 1
+    },
+    {
+      "app": "worker",
+      "missing": "SENTRY_RELEASE",
+      "exit": 1
+    }
+  ],
+  "health": [
+    {
+      "app": "web",
+      "uid": 1000,
+      "status": "healthy"
+    },
+    {
+      "app": "worker",
+      "uid": 1000,
+      "status": "healthy"
+    },
+    {
+      "app": "web",
+      "database": "unreachable",
+      "status": 503
+    }
+  ],
+  "redirects": ["/register", "/leaderboard", "/admin/settings"],
+  "telemetry": ["web", "worker"],
+  "sourceMapsPrivate": true,
+  "images": [
+    {
+      "id": "sha256:91c45f1d7eeb0fb8a3fa1914559a598bb96bc98d44451fb889fd1c7ab4b38758",
+      "size": 456543487,
+      "user": "node"
+    },
+    {
+      "id": "sha256:6f2effba5930850ebc501392e34fe11304a73b563a60648192236838d2c97321",
+      "size": 375331755,
+      "user": "node"
+    }
+  ],
+  "verifiedDate": "2026-12-05",
+  "pdfRuntime": "passed",
+  "transportScope": "Local collector only; no live Sentry ingestion or symbolication claim"
+}

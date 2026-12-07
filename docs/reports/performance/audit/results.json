@@ -1,0 +1,24 @@
+{
+  "image": "grafana/k6@sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276",
+  "summaries": [
+    {
+      "workload": "leaderboard",
+      "count": 1000,
+      "passed": true,
+      "file": "leaderboard.json"
+    },
+    {
+      "workload": "directory",
+      "count": 1000,
+      "passed": true,
+      "file": "directory.json"
+    },
+    {
+      "workload": "csv",
+      "count": 10000,
+      "passed": true,
+      "file": "csv.json"
+    }
+  ],
+  "metric": "Full HTTP response duration, including local network and body completion; conservative upper bound on server time."
+}

@@ -1,0 +1,2701 @@
+{
+  "date": "2026-12-04",
+  "commands": ["pnpm test:authz", "pnpm e2e"],
+  "registryCoverage": {
+    "actions": [
+      {
+        "key": "scoring.config_preview_status",
+        "covered": true
+      },
+      {
+        "key": "scoring.config_preview_all",
+        "covered": true
+      },
+      {
+        "key": "scoring.config_preview",
+        "covered": true
+      },
+      {
+        "key": "scoring.config_duplicate",
+        "covered": true
+      },
+      {
+        "key": "scoring.config_save",
+        "covered": true
+      },
+      {
+        "key": "scoring.config_activate",
+        "covered": true
+      },
+      {
+        "key": "academic.grid.save",
+        "covered": true
+      },
+      {
+        "key": "academic.history",
+        "covered": true
+      },
+      {
+        "key": "event.create",
+        "covered": true
+      },
+      {
+        "key": "event.update",
+        "covered": true
+      },
+      {
+        "key": "event.delete",
+        "covered": true
+      },
+      {
+        "key": "notification.read",
+        "covered": true
+      },
+      {
+        "key": "work.create",
+        "covered": true
+      },
+      {
+        "key": "work.submit",
+        "covered": true
+      },
+      {
+        "key": "work.withdraw",
+        "covered": true
+      },
+      {
+        "key": "work.delete",
+        "covered": true
+      },
+      {
+        "key": "work.edit",
+        "covered": true
+      },
+      {
+        "key": "work.request_correction",
+        "covered": true
+      },
+      {
+        "key": "work.review",
+        "covered": true
+      },
+      {
+        "key": "import.academic.preview",
+        "covered": true
+      },
+      {
+        "key": "import.academic.apply",
+        "covered": true
+      },
+      {
+        "key": "assessment.grid.save",
+        "covered": true
+      },
+      {
+        "key": "assessment.configure",
+        "covered": true
+      },
+      {
+        "key": "import.assessment.preview",
+        "covered": true
+      },
+      {
+        "key": "import.assessment.apply",
+        "covered": true
+      },
+      {
+        "key": "role.assign_student",
+        "covered": true
+      },
+      {
+        "key": "role.invite_staff",
+        "covered": true
+      },
+      {
+        "key": "role.revoke",
+        "covered": true
+      },
+      {
+        "key": "role.title_change",
+        "covered": true
+      },
+      {
+        "key": "campus.create",
+        "covered": true
+      },
+      {
+        "key": "campus.update",
+        "covered": true
+      },
+      {
+        "key": "campus.activate",
+        "covered": true
+      },
+      {
+        "key": "campus.deactivate",
+        "covered": true
+      },
+      {
+        "key": "campus.archive",
+        "covered": true
+      },
+      {
+        "key": "campus.restore",
+        "covered": true
+      },
+      {
+        "key": "session.create",
+        "covered": true
+      },
+      {
+        "key": "session.update",
+        "covered": true
+      },
+      {
+        "key": "session.set_current",
+        "covered": true
+      },
+      {
+        "key": "batch.create",
+        "covered": true
+      },
+      {
+        "key": "batch.update",
+        "covered": true
+      },
+      {
+        "key": "batch.year_set",
+        "covered": true
+      },
+      {
+        "key": "section.create",
+        "covered": true
+      },
+      {
+        "key": "section.rename",
+        "covered": true
+      },
+      {
+        "key": "section.delete",
+        "covered": true
+      },
+      {
+        "key": "settings.domain_add",
+        "covered": true
+      },
+      {
+        "key": "settings.domain_set_active",
+        "covered": true
+      },
+      {
+        "key": "settings.update_access",
+        "covered": true
+      },
+      {
+        "key": "settings.update_staleness",
+        "covered": true
+      },
+      {
+        "key": "settings.update_rate_limits",
+        "covered": true
+      },
+      {
+        "key": "settings.update_security",
+        "covered": true
+      },
+      {
+        "key": "settings.update_privacy",
+        "covered": true
+      },
+      {
+        "key": "auth.staff_invite_accept",
+        "covered": true
+      },
+      {
+        "key": "club.create",
+        "covered": true
+      },
+      {
+        "key": "club.update",
+        "covered": true
+      },
+      {
+        "key": "club.delete",
+        "covered": true
+      },
+      {
+        "key": "club.join",
+        "covered": true
+      },
+      {
+        "key": "club.leave",
+        "covered": true
+      },
+      {
+        "key": "landing_card.create",
+        "covered": true
+      },
+      {
+        "key": "landing_card.update",
+        "covered": true
+      },
+      {
+        "key": "landing_card.delete",
+        "covered": true
+      },
+      {
+        "key": "codeforces.resync_own",
+        "covered": true
+      },
+      {
+        "key": "codeforces.resync_student",
+        "covered": true
+      },
+      {
+        "key": "external_account.verify",
+        "covered": true
+      },
+      {
+        "key": "external_account.unlink",
+        "covered": true
+      },
+      {
+        "key": "github.verify_start",
+        "covered": true
+      },
+      {
+        "key": "pr.disqualify",
+        "covered": true
+      },
+      {
+        "key": "oss.policy_activate",
+        "covered": true
+      },
+      {
+        "key": "github.resync",
+        "covered": true
+      },
+      {
+        "key": "handle.link",
+        "covered": true
+      },
+      {
+        "key": "handle.unlink",
+        "covered": true
+      },
+      {
+        "key": "student.handle_correct",
+        "covered": true
+      },
+      {
+        "key": "handle.conflict_resolve",
+        "covered": true
+      },
+      {
+        "key": "import.dry_run",
+        "covered": true
+      },
+      {
+        "key": "import.apply",
+        "covered": true
+      },
+      {
+        "key": "import.activation_send",
+        "covered": true
+      },
+      {
+        "key": "jobs.retry",
+        "covered": true
+      },
+      {
+        "key": "onboarding.save_required",
+        "covered": true
+      },
+      {
+        "key": "onboarding.save_optional",
+        "covered": true
+      },
+      {
+        "key": "onboarding.finish",
+        "covered": true
+      },
+      {
+        "key": "profile.save",
+        "covered": true
+      },
+      {
+        "key": "profile.regenerate_slug",
+        "covered": true
+      },
+      {
+        "key": "opportunity.bookmark",
+        "covered": true
+      },
+      {
+        "key": "opportunity.create",
+        "covered": true
+      },
+      {
+        "key": "opportunity.update",
+        "covered": true
+      },
+      {
+        "key": "opportunity.status",
+        "covered": true
+      },
+      {
+        "key": "opportunity.delete",
+        "covered": true
+      },
+      {
+        "key": "snapshot.create",
+        "covered": true
+      },
+      {
+        "key": "snapshot.hide",
+        "covered": true
+      },
+      {
+        "key": "student.create",
+        "covered": true
+      },
+      {
+        "key": "student.update",
+        "covered": true
+      },
+      {
+        "key": "student.deactivate",
+        "covered": true
+      },
+      {
+        "key": "student.reactivate",
+        "covered": true
+      },
+      {
+        "key": "student.resend_activation",
+        "covered": true
+      },
+      {
+        "key": "student.transfer",
+        "covered": true
+      },
+      {
+        "key": "manual_stats.submit",
+        "covered": true
+      },
+      {
+        "key": "manual_stats.review",
+        "covered": true
+      },
+      {
+        "key": "auth.session_revoke",
+        "covered": true
+      },
+      {
+        "key": "auth.sessions_revoke_all",
+        "covered": true
+      },
+      {
+        "key": "auth.password_change",
+        "covered": true
+      },
+      {
+        "key": "auth.activation_request",
+        "covered": true
+      },
+      {
+        "key": "auth.activation_verify",
+        "covered": true
+      },
+      {
+        "key": "auth.login",
+        "covered": true
+      },
+      {
+        "key": "auth.logout",
+        "covered": true
+      },
+      {
+        "key": "auth.forgot_password",
+        "covered": true
+      },
+      {
+        "key": "auth.reset_password",
+        "covered": true
+      },
+      {
+        "key": "auth.set_password",
+        "covered": true
+      },
+      {
+        "key": "auth.mfa_enable",
+        "covered": true
+      },
+      {
+        "key": "auth.mfa_verify_setup",
+        "covered": true
+      },
+      {
+        "key": "auth.mfa_verify_login",
+        "covered": true
+      },
+      {
+        "key": "auth.reauth",
+        "covered": true
+      }
+    ],
+    "handlers": [
+      {
+        "key": "api.exports.pdf",
+        "covered": true
+      },
+      {
+        "key": "api.exports.status",
+        "covered": true
+      },
+      {
+        "key": "api.exports.download",
+        "covered": true
+      },
+      {
+        "key": "api.exports.notices",
+        "covered": true
+      },
+      {
+        "key": "api.exports.options",
+        "covered": true
+      },
+      {
+        "key": "api.exports.csv",
+        "covered": true
+      },
+      {
+        "key": "api.imports.report",
+        "covered": true
+      },
+      {
+        "key": "api.me.get",
+        "covered": true
+      },
+      {
+        "key": "api.exports.own",
+        "covered": true
+      },
+      {
+        "key": "api.github.callback",
+        "covered": true
+      }
+    ],
+    "routes": [
+      {
+        "key": "api.exports.options",
+        "pattern": "/api/v1/exports/[list]/options",
+        "covered": true
+      },
+      {
+        "key": "api.exports.own",
+        "pattern": "/api/v1/me/export",
+        "covered": true
+      },
+      {
+        "key": "api.exports.pdf",
+        "pattern": "/api/v1/exports/[list]/pdf",
+        "covered": true
+      },
+      {
+        "key": "api.exports.status",
+        "pattern": "/api/v1/exports/status/[id]",
+        "covered": true
+      },
+      {
+        "key": "api.exports.download",
+        "pattern": "/api/v1/exports/download/[id]",
+        "covered": true
+      },
+      {
+        "key": "api.exports.notices",
+        "pattern": "/api/v1/exports/notifications",
+        "covered": true
+      },
+      {
+        "key": "route.hq.reports",
+        "pattern": "/hq/reports",
+        "covered": true
+      },
+      {
+        "key": "route.hq.report",
+        "pattern": "/hq/reports/[key]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.reports",
+        "pattern": "/admin/reports",
+        "covered": true
+      },
+      {
+        "key": "route.admin.report",
+        "pattern": "/admin/reports/[key]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.followup",
+        "pattern": "/admin/followup",
+        "covered": true
+      },
+      {
+        "key": "route.admin.team",
+        "pattern": "/admin/team",
+        "covered": true
+      },
+      {
+        "key": "route.admin.activity",
+        "pattern": "/admin/activity",
+        "covered": true
+      },
+      {
+        "key": "route.hq.audit",
+        "pattern": "/hq/audit",
+        "covered": true
+      },
+      {
+        "key": "route.app.opportunities",
+        "pattern": "/app/opportunities",
+        "covered": true
+      },
+      {
+        "key": "route.app.opportunities_item",
+        "pattern": "/app/opportunities/item/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.app.opportunities_saved",
+        "pattern": "/app/opportunities/saved",
+        "covered": true
+      },
+      {
+        "key": "route.app.opportunities_category",
+        "pattern": "/app/opportunities/[category]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.opportunities",
+        "pattern": "/admin/opportunities",
+        "covered": true
+      },
+      {
+        "key": "route.admin.opportunities_new",
+        "pattern": "/admin/opportunities/new",
+        "covered": true
+      },
+      {
+        "key": "route.admin.opportunities_detail",
+        "pattern": "/admin/opportunities/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.opportunities",
+        "pattern": "/hq/opportunities",
+        "covered": true
+      },
+      {
+        "key": "route.hq.opportunities_new",
+        "pattern": "/hq/opportunities/new",
+        "covered": true
+      },
+      {
+        "key": "route.hq.opportunities_detail",
+        "pattern": "/hq/opportunities/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.app.events",
+        "pattern": "/app/events",
+        "covered": true
+      },
+      {
+        "key": "route.admin.events",
+        "pattern": "/admin/events",
+        "covered": true
+      },
+      {
+        "key": "route.admin.events_new",
+        "pattern": "/admin/events/new",
+        "covered": true
+      },
+      {
+        "key": "route.admin.events_detail",
+        "pattern": "/admin/events/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.events",
+        "pattern": "/hq/events",
+        "covered": true
+      },
+      {
+        "key": "route.hq.events_new",
+        "pattern": "/hq/events/new",
+        "covered": true
+      },
+      {
+        "key": "route.hq.events_detail",
+        "pattern": "/hq/events/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.app.clubs",
+        "pattern": "/app/clubs",
+        "covered": true
+      },
+      {
+        "key": "route.app.club_detail",
+        "pattern": "/app/clubs/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.clubs",
+        "pattern": "/admin/clubs",
+        "covered": true
+      },
+      {
+        "key": "route.admin.clubs_new",
+        "pattern": "/admin/clubs/new",
+        "covered": true
+      },
+      {
+        "key": "route.admin.clubs_detail",
+        "pattern": "/admin/clubs/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.clubs",
+        "pattern": "/hq/clubs",
+        "covered": true
+      },
+      {
+        "key": "route.hq.clubs_new",
+        "pattern": "/hq/clubs/new",
+        "covered": true
+      },
+      {
+        "key": "route.hq.clubs_detail",
+        "pattern": "/hq/clubs/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.readiness",
+        "pattern": "/hq/readiness",
+        "covered": true
+      },
+      {
+        "key": "route.admin.readiness",
+        "pattern": "/admin/readiness",
+        "covered": true
+      },
+      {
+        "key": "route.hq.readiness_snapshots",
+        "pattern": "/hq/readiness/snapshots",
+        "covered": true
+      },
+      {
+        "key": "route.hq.readiness_config",
+        "pattern": "/hq/readiness/config",
+        "covered": true
+      },
+      {
+        "key": "route.admin.readiness_config",
+        "pattern": "/admin/readiness/config",
+        "covered": true
+      },
+      {
+        "key": "route.hq.assessments",
+        "pattern": "/hq/assessments",
+        "covered": true
+      },
+      {
+        "key": "route.admin.assessments",
+        "pattern": "/admin/assessments",
+        "covered": true
+      },
+      {
+        "key": "route.hq.academics.import",
+        "pattern": "/hq/academics/import",
+        "covered": true
+      },
+      {
+        "key": "route.hq.academics",
+        "pattern": "/hq/academics",
+        "covered": true
+      },
+      {
+        "key": "route.admin.rankings",
+        "pattern": "/admin/rankings/[platform]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.rankings",
+        "pattern": "/hq/rankings/[platform]",
+        "covered": true
+      },
+      {
+        "key": "route.app.programming",
+        "pattern": "/app/programming",
+        "covered": true
+      },
+      {
+        "key": "route.app.programming_platform",
+        "pattern": "/app/programming/[platform]",
+        "covered": true
+      },
+      {
+        "key": "route.app.oss",
+        "pattern": "/app/open-source",
+        "covered": true
+      },
+      {
+        "key": "route.app.oss_detail",
+        "pattern": "/app/open-source/[handle]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.oss",
+        "pattern": "/admin/open-source",
+        "covered": true
+      },
+      {
+        "key": "route.admin.oss_detail",
+        "pattern": "/admin/open-source/[handle]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.oss",
+        "pattern": "/hq/open-source",
+        "covered": true
+      },
+      {
+        "key": "route.hq.oss_detail",
+        "pattern": "/hq/open-source/[handle]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.oss_policy",
+        "pattern": "/hq/settings/oss",
+        "covered": true
+      },
+      {
+        "key": "api.github.callback",
+        "pattern": "/api/v1/integrations/github/callback",
+        "covered": true
+      },
+      {
+        "key": "route.public.home",
+        "pattern": "/",
+        "covered": true
+      },
+      {
+        "key": "route.public.campus",
+        "pattern": "/campuses/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.public.practice",
+        "pattern": "/practice",
+        "covered": true
+      },
+      {
+        "key": "route.public.events",
+        "pattern": "/events",
+        "covered": true
+      },
+      {
+        "key": "route.public.event_detail",
+        "pattern": "/events/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.public.about",
+        "pattern": "/about",
+        "covered": true
+      },
+      {
+        "key": "route.public.help",
+        "pattern": "/help",
+        "covered": true
+      },
+      {
+        "key": "route.public.privacy",
+        "pattern": "/privacy",
+        "covered": true
+      },
+      {
+        "key": "route.public.terms",
+        "pattern": "/terms",
+        "covered": true
+      },
+      {
+        "key": "route.auth.activate",
+        "pattern": "/activate",
+        "covered": true
+      },
+      {
+        "key": "route.auth.activate_verify",
+        "pattern": "/activate/verify",
+        "covered": true
+      },
+      {
+        "key": "route.auth.login",
+        "pattern": "/login",
+        "covered": true
+      },
+      {
+        "key": "route.auth.forgot_password",
+        "pattern": "/forgot-password",
+        "covered": true
+      },
+      {
+        "key": "route.auth.reset_password",
+        "pattern": "/reset-password",
+        "covered": true
+      },
+      {
+        "key": "route.auth.set_password",
+        "pattern": "/set-password",
+        "covered": true
+      },
+      {
+        "key": "route.auth.mfa_setup",
+        "pattern": "/mfa/setup",
+        "covered": true
+      },
+      {
+        "key": "route.auth.mfa_verify",
+        "pattern": "/mfa/verify",
+        "covered": true
+      },
+      {
+        "key": "route.auth.reauth",
+        "pattern": "/reauth",
+        "covered": true
+      },
+      {
+        "key": "route.auth.staff_accept",
+        "pattern": "/staff/accept",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_subpath",
+        "pattern": "/practice/*",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_ide",
+        "pattern": "/ide",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_ide_subpath",
+        "pattern": "/ide/*",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_mock_tests",
+        "pattern": "/mock-tests*",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_contests",
+        "pattern": "/contests*",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_learn",
+        "pattern": "/learn*",
+        "covered": true
+      },
+      {
+        "key": "route.zone.app",
+        "pattern": "/app",
+        "covered": true
+      },
+      {
+        "key": "route.app.onboarding",
+        "pattern": "/app/onboarding",
+        "covered": true
+      },
+      {
+        "key": "route.app.settings",
+        "pattern": "/app/me/settings",
+        "covered": true
+      },
+      {
+        "key": "route.app.profile",
+        "pattern": "/app/me/profile",
+        "covered": true
+      },
+      {
+        "key": "route.app.students",
+        "pattern": "/app/students",
+        "covered": true
+      },
+      {
+        "key": "route.app.student_profile",
+        "pattern": "/app/students/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.app.student_profile_modal",
+        "pattern": "/app/students/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.app.modal_dismiss",
+        "pattern": "/app/[...catchAll]",
+        "covered": true
+      },
+      {
+        "key": "route.app.readiness",
+        "pattern": "/app/me/readiness",
+        "covered": true
+      },
+      {
+        "key": "route.app.work",
+        "pattern": "/app/me/work",
+        "covered": true
+      },
+      {
+        "key": "route.app.work.new",
+        "pattern": "/app/me/work/new",
+        "covered": true
+      },
+      {
+        "key": "route.app.work.detail",
+        "pattern": "/app/me/work/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.zone.admin",
+        "pattern": "/admin",
+        "covered": true
+      },
+      {
+        "key": "route.admin.students",
+        "pattern": "/admin/students",
+        "covered": true
+      },
+      {
+        "key": "route.admin.students_new",
+        "pattern": "/admin/students/new",
+        "covered": true
+      },
+      {
+        "key": "route.admin.student_detail",
+        "pattern": "/admin/students/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.students_import",
+        "pattern": "/admin/students/import",
+        "covered": true
+      },
+      {
+        "key": "route.admin.import_job",
+        "pattern": "/admin/imports/[jobId]",
+        "covered": true
+      },
+      {
+        "key": "route.zone.hq",
+        "pattern": "/hq",
+        "covered": true
+      },
+      {
+        "key": "route.hq.campus_overview",
+        "pattern": "/hq/campus-overview",
+        "covered": true
+      },
+      {
+        "key": "route.hq.campuses",
+        "pattern": "/hq/campuses",
+        "covered": true
+      },
+      {
+        "key": "route.hq.campus",
+        "pattern": "/hq/campuses/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.admins",
+        "pattern": "/hq/admins",
+        "covered": true
+      },
+      {
+        "key": "route.hq.students",
+        "pattern": "/hq/students",
+        "covered": true
+      },
+      {
+        "key": "route.hq.students_new",
+        "pattern": "/hq/students/new",
+        "covered": true
+      },
+      {
+        "key": "route.hq.student_detail",
+        "pattern": "/hq/students/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.students_import",
+        "pattern": "/hq/students/import",
+        "covered": true
+      },
+      {
+        "key": "route.hq.import_job",
+        "pattern": "/hq/imports/[jobId]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.jobs",
+        "pattern": "/hq/jobs",
+        "covered": true
+      },
+      {
+        "key": "route.hq.settings",
+        "pattern": "/hq/settings",
+        "covered": true
+      },
+      {
+        "key": "route.hq.settings_landing",
+        "pattern": "/hq/settings/landing",
+        "covered": true
+      },
+      {
+        "key": "route.hq.settings_privacy",
+        "pattern": "/hq/settings/privacy",
+        "covered": true
+      },
+      {
+        "key": "route.admin.verification",
+        "pattern": "/admin/verification",
+        "covered": true
+      },
+      {
+        "key": "route.hq.verification",
+        "pattern": "/hq/verification",
+        "covered": true
+      },
+      {
+        "key": "route.app.notifications",
+        "pattern": "/app/notifications",
+        "covered": true
+      },
+      {
+        "key": "route.api.health",
+        "pattern": "/api/health",
+        "covered": true
+      },
+      {
+        "key": "route.api.auth",
+        "pattern": "/api/auth/[...all]",
+        "covered": true
+      },
+      {
+        "key": "api.me.get",
+        "pattern": "/api/v1/me",
+        "covered": true
+      },
+      {
+        "key": "api.imports.report",
+        "pattern": "/api/v1/imports/[jobId]/report",
+        "covered": true
+      },
+      {
+        "key": "api.exports.csv",
+        "pattern": "/api/v1/exports/[list]",
+        "covered": true
+      }
+    ],
+    "matrixRows": 235,
+    "missing": []
+  },
+  "idor": {
+    "actions": [
+      {
+        "key": "scoring.config_preview_status",
+        "selectors": ["jobId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "scoring.config_preview_all",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "scoring.config_duplicate",
+        "selectors": ["sourceId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "scoring.config_save",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "scoring.config_activate",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "club.create",
+        "selectors": ["fields.leadStudentId", "campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "club.update",
+        "selectors": ["id", "fields.leadStudentId", "campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "club.delete",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "club.join",
+        "selectors": ["clubId"],
+        "denied": ["stuJ1:foreign/body", "caG:role/body", "caJ:role/body", "sa:role/body"],
+        "controls": [
+          "stuG1:authorized global or shared scope (matrix)",
+          "stuG2:authorized global or shared scope (matrix)",
+          "stuG3:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "club.leave",
+        "selectors": ["clubId"],
+        "denied": ["stuJ1:foreign/body", "caG:role/body", "caJ:role/body", "sa:role/body"],
+        "controls": [
+          "stuG1:authorized global or shared scope (matrix)",
+          "stuG2:authorized global or shared scope (matrix)",
+          "stuG3:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "event.create",
+        "selectors": ["campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "event.update",
+        "selectors": ["id", "campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "event.delete",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "notification.read",
+        "selectors": ["id"],
+        "denied": [
+          "stuG2:foreign/body",
+          "stuG3:foreign/body",
+          "stuJ1:foreign/body",
+          "caG:role/body",
+          "presG:foreign/body",
+          "caJ:role/body",
+          "sa:role/body"
+        ],
+        "controls": ["stuG1:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "work.create",
+        "selectors": ["details.projectWorkItemId", "details.ghPullRequestId"],
+        "denied": ["stuG1:foreign linked project"],
+        "controls": []
+      },
+      {
+        "key": "work.submit",
+        "selectors": ["id"],
+        "denied": [
+          "stuG2:foreign/body",
+          "stuG3:foreign/body",
+          "stuJ1:foreign/body",
+          "caG:role/body",
+          "presG:foreign/body",
+          "caJ:role/body",
+          "sa:role/body"
+        ],
+        "controls": ["stuG1:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "work.withdraw",
+        "selectors": ["id"],
+        "denied": [
+          "stuG2:foreign/body",
+          "stuG3:foreign/body",
+          "stuJ1:foreign/body",
+          "caG:role/body",
+          "presG:foreign/body",
+          "caJ:role/body",
+          "sa:role/body"
+        ],
+        "controls": ["stuG1:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "work.delete",
+        "selectors": ["id"],
+        "denied": [
+          "stuG2:foreign/body",
+          "stuG3:foreign/body",
+          "stuJ1:foreign/body",
+          "caG:role/body",
+          "presG:foreign/body",
+          "caJ:role/body",
+          "sa:role/body"
+        ],
+        "controls": ["stuG1:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "work.edit",
+        "selectors": ["id", "content.details.projectWorkItemId", "content.details.ghPullRequestId"],
+        "denied": [
+          "stuG2:foreign/body",
+          "stuG3:foreign/body",
+          "stuJ1:foreign/body",
+          "caG:role/body",
+          "presG:foreign/body",
+          "caJ:role/body",
+          "sa:role/body"
+        ],
+        "controls": ["stuG1:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "work.request_correction",
+        "selectors": ["id", "content.details.projectWorkItemId", "content.details.ghPullRequestId"],
+        "denied": [
+          "stuG2:foreign/body",
+          "stuG3:foreign/body",
+          "stuJ1:foreign/body",
+          "caG:role/body",
+          "presG:foreign/body",
+          "caJ:role/body",
+          "sa:role/body"
+        ],
+        "controls": ["stuG1:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "work.review",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "manual_stats.review",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "opportunity.bookmark",
+        "selectors": ["id"],
+        "denied": ["stuJ1:foreign/body", "caG:role/body", "caJ:role/body", "sa:role/body"],
+        "controls": [
+          "stuG1:authorized global or shared scope (matrix)",
+          "stuG2:authorized global or shared scope (matrix)",
+          "stuG3:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "opportunity.create",
+        "selectors": ["targetCampusIds.*", "campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "opportunity.update",
+        "selectors": ["id", "targetCampusIds.*", "campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "opportunity.status",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "opportunity.delete",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "academic.grid.save",
+        "selectors": [
+          "context.campusId",
+          "context.batchId",
+          "context.sessionId",
+          "rows.*.studentId"
+        ],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "academic.history",
+        "selectors": ["studentId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "assessment.grid.save",
+        "selectors": [
+          "context.campusId",
+          "context.batchId",
+          "context.assessmentTypeId",
+          "rows.*.studentId"
+        ],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:role/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "assessment.configure",
+        "selectors": ["assessmentTypeId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "landing_card.update",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "landing_card.delete",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "import.academic.preview",
+        "selectors": ["campusId", "options.batchId", "options.sessionId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "import.academic.apply",
+        "selectors": ["jobId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "import.assessment.preview",
+        "selectors": ["campusId", "options.batchId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:role/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "import.assessment.apply",
+        "selectors": ["jobId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:role/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "pr.disqualify",
+        "selectors": ["prId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "role.assign_student",
+        "selectors": ["campusId", "studentId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "role.invite_staff",
+        "selectors": ["campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "role.revoke",
+        "selectors": ["grantId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "role.title_change",
+        "selectors": ["grantId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "campus.update",
+        "selectors": ["campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "campus.activate",
+        "selectors": ["campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "campus.deactivate",
+        "selectors": ["campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "campus.archive",
+        "selectors": ["campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "campus.restore",
+        "selectors": ["campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "session.update",
+        "selectors": ["sessionId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "session.set_current",
+        "selectors": ["sessionId", "rows.*.batchId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "batch.create",
+        "selectors": ["campusId", "programId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "batch.update",
+        "selectors": ["batchId", "programId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "batch.year_set",
+        "selectors": ["batchId", "sessionId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "section.create",
+        "selectors": ["campusId", "batchId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "section.rename",
+        "selectors": ["sectionId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "section.delete",
+        "selectors": ["sectionId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "settings.domain_add",
+        "selectors": ["campusHintId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "settings.domain_set_active",
+        "selectors": ["domainId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "codeforces.resync_student",
+        "selectors": ["studentId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "student.handle_correct",
+        "selectors": ["studentId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "handle.conflict_resolve",
+        "selectors": ["conflictId", "studentId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "import.dry_run",
+        "selectors": ["campusId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "import.apply",
+        "selectors": ["jobId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "import.activation_send",
+        "selectors": ["jobId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "jobs.retry",
+        "selectors": ["jobId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "snapshot.hide",
+        "selectors": ["id"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "student.create",
+        "selectors": ["campusId", "batchId", "sectionId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "student.update",
+        "selectors": ["studentId", "batchId", "sectionId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "student.deactivate",
+        "selectors": ["studentId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "student.reactivate",
+        "selectors": ["studentId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "student.resend_activation",
+        "selectors": ["studentId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caJ:foreign/body"
+        ],
+        "controls": [
+          "caG:authorized global or shared scope (matrix)",
+          "presG:authorized global or shared scope (matrix)",
+          "sa:authorized global or shared scope (matrix)"
+        ]
+      },
+      {
+        "key": "student.transfer",
+        "selectors": ["studentId", "targetCampusId", "targetBatchId", "targetSectionId"],
+        "denied": [
+          "stuG1:role/body",
+          "stuG2:role/body",
+          "stuG3:role/body",
+          "stuJ1:role/body",
+          "caG:role/body",
+          "presG:role/body",
+          "caJ:role/body"
+        ],
+        "controls": ["sa:authorized global or shared scope (matrix)"]
+      },
+      {
+        "key": "auth.session_revoke",
+        "selectors": ["sessionId"],
+        "denied": [
+          "stuG1:foreign/body",
+          "stuG2:foreign/body",
+          "stuG3:foreign/body",
+          "stuJ1:foreign/body",
+          "presG:foreign/body",
+          "caJ:foreign/body",
+          "sa:foreign/body"
+        ],
+        "controls": ["caG:authorized global or shared scope (matrix)"]
+      }
+    ],
+    "dynamicRoutes": [
+      {
+        "key": "api.exports.options",
+        "pattern": "/api/v1/exports/[list]/options",
+        "check": "Registered list selector; query campusId is scope checked"
+      },
+      {
+        "key": "api.exports.pdf",
+        "pattern": "/api/v1/exports/[list]/pdf",
+        "check": "Registered list selector; query campusId is scope checked"
+      },
+      {
+        "key": "api.exports.status",
+        "pattern": "/api/v1/exports/status/[id]",
+        "check": "Requester-owned export ID"
+      },
+      {
+        "key": "api.exports.download",
+        "pattern": "/api/v1/exports/download/[id]",
+        "check": "Requester-owned export ID"
+      },
+      {
+        "key": "route.hq.report",
+        "pattern": "/hq/reports/[key]",
+        "check": "Validated report-key enum; report scope/filters covered by matrix"
+      },
+      {
+        "key": "route.admin.report",
+        "pattern": "/admin/reports/[key]",
+        "check": "Validated report-key enum; report scope/filters covered by matrix"
+      },
+      {
+        "key": "route.app.opportunities_item",
+        "pattern": "/app/opportunities/item/[id]",
+        "check": "studentOpportunity"
+      },
+      {
+        "key": "route.app.opportunities_category",
+        "pattern": "/app/opportunities/[category]",
+        "check": "Validated category enum, not a record identifier"
+      },
+      {
+        "key": "route.admin.opportunities_detail",
+        "pattern": "/admin/opportunities/[id]",
+        "check": "opportunity"
+      },
+      {
+        "key": "route.hq.opportunities_detail",
+        "pattern": "/hq/opportunities/[id]",
+        "check": "opportunity"
+      },
+      {
+        "key": "route.admin.events_detail",
+        "pattern": "/admin/events/[id]",
+        "check": "event"
+      },
+      {
+        "key": "route.hq.events_detail",
+        "pattern": "/hq/events/[id]",
+        "check": "event"
+      },
+      {
+        "key": "route.app.club_detail",
+        "pattern": "/app/clubs/[slug]",
+        "check": "memberClub"
+      },
+      {
+        "key": "route.admin.clubs_detail",
+        "pattern": "/admin/clubs/[id]",
+        "check": "club"
+      },
+      {
+        "key": "route.hq.clubs_detail",
+        "pattern": "/hq/clubs/[id]",
+        "check": "club"
+      },
+      {
+        "key": "route.admin.rankings",
+        "pattern": "/admin/rankings/[platform]",
+        "check": "Validated platform enum, not a record identifier"
+      },
+      {
+        "key": "route.hq.rankings",
+        "pattern": "/hq/rankings/[platform]",
+        "check": "Validated platform enum, not a record identifier"
+      },
+      {
+        "key": "route.app.programming_platform",
+        "pattern": "/app/programming/[platform]",
+        "check": "Validated platform enum, not a record identifier"
+      },
+      {
+        "key": "route.app.oss_detail",
+        "pattern": "/app/open-source/[handle]",
+        "check": "oss"
+      },
+      {
+        "key": "route.admin.oss_detail",
+        "pattern": "/admin/open-source/[handle]",
+        "check": "oss"
+      },
+      {
+        "key": "route.hq.oss_detail",
+        "pattern": "/hq/open-source/[handle]",
+        "check": "oss"
+      },
+      {
+        "key": "route.public.campus",
+        "pattern": "/campuses/[slug]",
+        "check": "Public allowlisted campus slug; crawler covers real and missing slugs"
+      },
+      {
+        "key": "route.public.event_detail",
+        "pattern": "/events/[slug]",
+        "check": "Public allowlisted event slug; crawler checks public visibility and speaker consent"
+      },
+      {
+        "key": "route.app.student_profile",
+        "pattern": "/app/students/[slug]",
+        "check": "profile"
+      },
+      {
+        "key": "route.app.student_profile_modal",
+        "pattern": "/app/students/[slug]",
+        "check": "profile"
+      },
+      {
+        "key": "route.app.modal_dismiss",
+        "pattern": "/app/[...catchAll]",
+        "check": "Catch-all modal dismissal; no record read, member gate applies"
+      },
+      {
+        "key": "route.app.work.detail",
+        "pattern": "/app/me/work/[id]",
+        "check": "work"
+      },
+      {
+        "key": "route.admin.student_detail",
+        "pattern": "/admin/students/[id]",
+        "check": "student"
+      },
+      {
+        "key": "route.admin.import_job",
+        "pattern": "/admin/imports/[jobId]",
+        "check": "import"
+      },
+      {
+        "key": "route.hq.campus",
+        "pattern": "/hq/campuses/[slug]",
+        "check": "campus"
+      },
+      {
+        "key": "route.hq.student_detail",
+        "pattern": "/hq/students/[id]",
+        "check": "student"
+      },
+      {
+        "key": "route.hq.import_job",
+        "pattern": "/hq/imports/[jobId]",
+        "check": "import"
+      },
+      {
+        "key": "route.api.auth",
+        "pattern": "/api/auth/[...all]",
+        "check": "Better Auth credential/session namespace; disabled endpoints and signed cookies tested"
+      },
+      {
+        "key": "api.imports.report",
+        "pattern": "/api/v1/imports/[jobId]/report",
+        "check": "Campus-scoped import ID"
+      },
+      {
+        "key": "api.exports.csv",
+        "pattern": "/api/v1/exports/[list]",
+        "check": "Registered list selector; query campusId is scope checked"
+      }
+    ],
+    "scopedReaderBindings": {
+      "cases": [
+        "route.app.opportunities_item",
+        "route.admin.opportunities_detail",
+        "route.hq.opportunities_detail",
+        "route.admin.events_detail",
+        "route.hq.events_detail",
+        "route.app.club_detail",
+        "route.admin.clubs_detail",
+        "route.hq.clubs_detail",
+        "route.app.oss_detail",
+        "route.admin.oss_detail",
+        "route.hq.oss_detail",
+        "route.app.student_profile",
+        "route.app.student_profile_modal",
+        "route.app.work.detail",
+        "route.admin.student_detail",
+        "route.admin.import_job",
+        "route.hq.campus",
+        "route.hq.student_detail",
+        "route.hq.import_job"
+      ]
+    },
+    "httpCases": {
+      "cases": [
+        "api.exports.status:stuG1:path",
+        "api.exports.download:stuG1:path",
+        "api.imports.report:stuG1:path",
+        "api.exports.status:stuG2:path",
+        "api.exports.download:stuG2:path",
+        "api.imports.report:stuG2:path",
+        "api.exports.status:stuG3:path",
+        "api.exports.download:stuG3:path",
+        "api.imports.report:stuG3:path",
+        "api.exports.status:stuJ1:path",
+        "api.exports.download:stuJ1:path",
+        "api.imports.report:stuJ1:path",
+        "api.exports.status:presG:path",
+        "api.exports.download:presG:path",
+        "api.exports.status:caJ:path",
+        "api.exports.download:caJ:path",
+        "api.imports.report:caJ:path",
+        "api.exports.status:sa:path",
+        "api.exports.download:sa:path",
+        "api.exports.csv:caG:query",
+        "api.exports.csv:presG:query",
+        "api.exports.options:caG:query",
+        "api.exports.options:presG:query",
+        "api.exports.pdf:caG:query",
+        "api.exports.pdf:presG:query"
+      ]
+    }
+  },
+  "readPayloads": {
+    "cases": [
+      "route.api.health:anon",
+      "route.api.auth:anon",
+      "api.exports.status:anon:401",
+      "api.exports.download:anon:401",
+      "api.exports.notices:anon:401",
+      "api.exports.options:anon:401",
+      "api.exports.csv:anon:401",
+      "api.imports.report:anon:401",
+      "api.exports.own:anon:401",
+      "api.me.get:anon:401",
+      "route.api.health:stuG1",
+      "route.api.auth:stuG1",
+      "api.exports.status:stuG1:404",
+      "api.exports.download:stuG1:404",
+      "api.exports.notices:stuG1:403",
+      "api.exports.options:stuG1:403",
+      "api.exports.csv:stuG1:403",
+      "api.imports.report:stuG1:403",
+      "api.exports.own:stuG1:200",
+      "api.me.get:stuG1:200",
+      "route.api.health:stuG2",
+      "route.api.auth:stuG2",
+      "api.exports.status:stuG2:404",
+      "api.exports.download:stuG2:404",
+      "api.exports.notices:stuG2:403",
+      "api.exports.options:stuG2:403",
+      "api.exports.csv:stuG2:403",
+      "api.imports.report:stuG2:403",
+      "api.exports.own:stuG2:200",
+      "api.me.get:stuG2:200",
+      "route.api.health:stuG3",
+      "route.api.auth:stuG3",
+      "api.exports.status:stuG3:404",
+      "api.exports.download:stuG3:404",
+      "api.exports.notices:stuG3:403",
+      "api.exports.options:stuG3:403",
+      "api.exports.csv:stuG3:403",
+      "api.imports.report:stuG3:403",
+      "api.exports.own:stuG3:200",
+      "api.me.get:stuG3:200",
+      "route.api.health:stuJ1",
+      "route.api.auth:stuJ1",
+      "api.exports.status:stuJ1:404",
+      "api.exports.download:stuJ1:404",
+      "api.exports.notices:stuJ1:403",
+      "api.exports.options:stuJ1:403",
+      "api.exports.csv:stuJ1:403",
+      "api.imports.report:stuJ1:403",
+      "api.exports.own:stuJ1:200",
+      "api.me.get:stuJ1:200",
+      "route.api.health:caG",
+      "route.api.auth:caG",
+      "api.exports.status:caG:200",
+      "api.exports.download:caG:200",
+      "api.exports.notices:caG:200",
+      "api.exports.options:caG:200",
+      "api.exports.csv:caG:200",
+      "api.imports.report:caG:200",
+      "api.exports.own:caG:403",
+      "api.me.get:caG:200",
+      "route.api.health:presG",
+      "route.api.auth:presG",
+      "api.exports.status:presG:404",
+      "api.exports.download:presG:404",
+      "api.exports.notices:presG:200",
+      "api.exports.options:presG:200",
+      "api.exports.csv:presG:200",
+      "api.imports.report:presG:200",
+      "api.exports.own:presG:200",
+      "api.me.get:presG:200",
+      "route.api.health:caJ",
+      "route.api.auth:caJ",
+      "api.exports.status:caJ:404",
+      "api.exports.download:caJ:404",
+      "api.exports.notices:caJ:200",
+      "api.exports.options:caJ:200",
+      "api.exports.csv:caJ:200",
+      "api.imports.report:caJ:404",
+      "api.exports.own:caJ:403",
+      "api.me.get:caJ:200",
+      "route.api.health:sa",
+      "route.api.auth:sa",
+      "api.exports.status:sa:404",
+      "api.exports.download:sa:404",
+      "api.exports.notices:sa:200",
+      "api.exports.options:sa:200",
+      "api.exports.csv:sa:200",
+      "api.imports.report:sa:200",
+      "api.exports.own:sa:403",
+      "api.me.get:sa:200"
+    ],
+    "endpoints": [
+      "api.me.get",
+      "api.exports.options",
+      "api.exports.notices",
+      "api.exports.status",
+      "api.exports.download",
+      "api.exports.csv",
+      "api.imports.report",
+      "api.exports.own",
+      "route.api.health",
+      "route.api.auth"
+    ],
+    "actors": ["anon", "stuG1", "stuG2", "stuG3", "stuJ1", "caG", "presG", "caJ", "sa"]
+  },
+  "browser": {
+    "mobile-390": {
+      "crawler": {
+        "publicPaths": [
+          "/",
+          "/about",
+          "/activate",
+          "/activate/verify",
+          "/campuses/bangalore",
+          "/campuses/ghaziabad",
+          "/campuses/jaipur",
+          "/contests",
+          "/events",
+          "/events/demo-crawler-2bad761c",
+          "/forgot-password",
+          "/help",
+          "/ide",
+          "/ide/python",
+          "/learn/diagrams/tcp",
+          "/login",
+          "/mfa/setup",
+          "/mfa/verify",
+          "/mock-tests",
+          "/practice",
+          "/practice/dsa",
+          "/privacy",
+          "/reauth",
+          "/reset-password",
+          "/set-password",
+          "/staff/accept",
+          "/terms"
+        ],
+        "privateRoutes": 88,
+        "studentCanaries": 300,
+        "nonceVerified": true
+      },
+      "xss": {
+        "workKinds": [
+          "project",
+          "achievement",
+          "certificate",
+          "hackathon",
+          "oss_evidence",
+          "oss_program"
+        ],
+        "surfaces": ["profile", "work", "opportunity", "event", "club", "landing"],
+        "payload": "<img src=x onerror=\"window.__p24xss=1\"><script>window.__p24xss=1</script>",
+        "executed": false
+      }
+    },
+    "desktop-chromium": {
+      "crawler": {
+        "publicPaths": [
+          "/",
+          "/about",
+          "/activate",
+          "/activate/verify",
+          "/campuses/bangalore",
+          "/campuses/ghaziabad",
+          "/campuses/jaipur",
+          "/contests",
+          "/events",
+          "/events/demo-crawler-047be516",
+          "/forgot-password",
+          "/help",
+          "/ide",
+          "/ide/python",
+          "/learn/diagrams/tcp",
+          "/login",
+          "/mfa/setup",
+          "/mfa/verify",
+          "/mock-tests",
+          "/practice",
+          "/practice/dsa",
+          "/privacy",
+          "/reauth",
+          "/reset-password",
+          "/set-password",
+          "/staff/accept",
+          "/terms"
+        ],
+        "privateRoutes": 88,
+        "studentCanaries": 300,
+        "nonceVerified": true
+      },
+      "xss": {
+        "workKinds": [
+          "project",
+          "achievement",
+          "certificate",
+          "hackathon",
+          "oss_evidence",
+          "oss_program"
+        ],
+        "surfaces": ["profile", "work", "opportunity", "event", "club", "landing"],
+        "payload": "<img src=x onerror=\"window.__p24xss=1\"><script>window.__p24xss=1</script>",
+        "executed": false
+      }
+    },
+    "production": {
+      "crawler": {
+        "publicPaths": [
+          "/",
+          "/about",
+          "/activate",
+          "/activate/verify",
+          "/campuses/bangalore",
+          "/campuses/ghaziabad",
+          "/campuses/jaipur",
+          "/contests",
+          "/events",
+          "/events/demo-crawler-9146d61d",
+          "/forgot-password",
+          "/help",
+          "/ide",
+          "/ide/python",
+          "/learn/diagrams/tcp",
+          "/login",
+          "/mfa/setup",
+          "/mfa/verify",
+          "/mock-tests",
+          "/practice",
+          "/practice/dsa",
+          "/privacy",
+          "/reauth",
+          "/reset-password",
+          "/set-password",
+          "/staff/accept",
+          "/terms"
+        ],
+        "privateRoutes": 88,
+        "studentCanaries": 300,
+        "nonceVerified": true
+      },
+      "xss": {
+        "workKinds": [
+          "project",
+          "achievement",
+          "certificate",
+          "hackathon",
+          "oss_evidence",
+          "oss_program"
+        ],
+        "surfaces": ["profile", "work", "opportunity", "event", "club", "landing"],
+        "payload": "<img src=x onerror=\"window.__p24xss=1\"><script>window.__p24xss=1</script>",
+        "executed": false
+      }
+    }
+  },
+  "executionEvidence": {
+    "sharedActionProbes": 97,
+    "dedicatedActionTests": [
+      "auth.activation_request",
+      "auth.activation_verify",
+      "auth.sessions_revoke_all",
+      "auth.password_change"
+    ],
+    "credentialProtocolKeys": [
+      "auth.login",
+      "auth.logout",
+      "auth.forgot_password",
+      "auth.reset_password",
+      "auth.set_password",
+      "auth.mfa_enable",
+      "auth.mfa_verify_setup",
+      "auth.mfa_verify_login",
+      "auth.reauth"
+    ],
+    "credentialProtocolSuites": [
+      "e2e/auth.spec.ts",
+      "e2e/hardening.spec.ts",
+      "packages/core/src/auth/auth.int.test.ts",
+      "packages/core/src/auth/reset-and-limits.int.test.ts"
+    ],
+    "retainedMatrixApproximationKeys": [
+      "auth.login",
+      "auth.logout",
+      "auth.forgot_password",
+      "auth.reset_password",
+      "auth.set_password",
+      "auth.mfa_enable",
+      "auth.mfa_verify_setup",
+      "auth.mfa_verify_login",
+      "auth.reauth"
+    ],
+    "note": "100% matrix-row mapping. Credential protocols also run for real in dedicated suites; per-actor credential matrix execution remains historical verification debt."
+  }
+}

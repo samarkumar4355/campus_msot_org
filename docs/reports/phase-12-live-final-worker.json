@@ -1,0 +1,33 @@
+{
+  "observedAt": "2026-11-28T03:43:46.460Z",
+  "verifiedLogin": "rishav-raj-genx",
+  "jobs": [
+    {
+      "name": "sync.github.student",
+      "id": "92c9a05e-e064-4c6a-8780-a5e42bfb2332",
+      "state": "completed",
+      "output": {
+        "prs": 16,
+        "incremental": true,
+        "contributions365d": 874
+      }
+    },
+    {
+      "name": "canary.github",
+      "id": "118bce80-7cbd-47dc-b2b6-66a74f5d28cd",
+      "state": "completed",
+      "output": {
+        "healthy": true
+      }
+    }
+  ],
+  "health": {
+    "platform": "github",
+    "degraded": false,
+    "lastCanaryAt": "2026-11-28T03:43:39.225Z",
+    "lastCanaryOkAt": "2026-11-28T03:43:39.225Z",
+    "failureReason": null,
+    "createdAt": "2026-11-28T03:02:22.070Z",
+    "updatedAt": "2026-11-28T03:43:39.225Z"
+  }
+}

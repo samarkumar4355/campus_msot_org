@@ -1,0 +1,477 @@
+{
+  "date": "2026-12-04",
+  "screens": 13,
+  "widths": [390, 768, 1024, 1440],
+  "count": 52,
+  "contactSheets": "First 900 pixels of each full screenshot, scaled only for comparison. Original full screenshots remain at the recorded local paths until a subsequent Playwright run; CI artifact retention depends on the workflow.",
+  "entries": [
+    {
+      "name": "hq--hq-1024.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-1024.png",
+      "role": "hq",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 2338,
+      "sha256": "3ae3df4305e962c04949f57092705b895b053018627177eef254a736088fb0a6"
+    },
+    {
+      "name": "hq--hq-1440.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-1440.png",
+      "role": "hq",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 2154,
+      "sha256": "1e7e823c24171a2cecee90baa46f7eadb79898502f7d0cc2bd39943f9e031c48"
+    },
+    {
+      "name": "hq--hq-390.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-390.png",
+      "role": "hq",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 3360,
+      "sha256": "a8e0334f53dd3d175b816fda9342f2968d616fccc0964f489dd09aed910e967f"
+    },
+    {
+      "name": "hq--hq-768.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-768.png",
+      "role": "hq",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 2800,
+      "sha256": "be11bdad7ae142c9f432d9c8449de3ef6c4b14d211970f552c3086cf6e5314b9"
+    },
+    {
+      "name": "hq--hq-academics-1024.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-academics-1024.png",
+      "role": "hq",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 6092,
+      "sha256": "34a7265d0a6327bf5854e908d01bcd177957d4aff8ede87932e3a045832b8ddc"
+    },
+    {
+      "name": "hq--hq-academics-1440.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-academics-1440.png",
+      "role": "hq",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 4723,
+      "sha256": "93943ca1b82985573f9aad95d7f2b0dff46f4c93509ebd631f787cc522af83bf"
+    },
+    {
+      "name": "hq--hq-academics-390.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-academics-390.png",
+      "role": "hq",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 34704,
+      "sha256": "2b99d3467f3e48949c2c68a7a2165dd8ad237edc55139c0a8cc6f07de1cf6138"
+    },
+    {
+      "name": "hq--hq-academics-768.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-academics-768.png",
+      "role": "hq",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 6137,
+      "sha256": "bf9abf3cf202edbc1ef4a36452fcb2281a6c047c7c81dcd2e5b5cf7f26bbcc7a"
+    },
+    {
+      "name": "hq--hq-assessments-1024.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-assessments-1024.png",
+      "role": "hq",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 4751,
+      "sha256": "3ed6f98ee04a6727eb06091d3961504955877de97a5403d3cf20b5629639ff7d"
+    },
+    {
+      "name": "hq--hq-assessments-1440.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-assessments-1440.png",
+      "role": "hq",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 4608,
+      "sha256": "02cdf80077f9adce705edd1c64174ba3d1196e7d52b22a02395aac5f76b83be1"
+    },
+    {
+      "name": "hq--hq-assessments-390.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-assessments-390.png",
+      "role": "hq",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 19688,
+      "sha256": "41d3961bc0ccab39553cb6873beb49c25ed4ac3866c0af39ea905a7450108bc8"
+    },
+    {
+      "name": "hq--hq-assessments-768.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-assessments-768.png",
+      "role": "hq",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 4765,
+      "sha256": "78d6bed83e093bc2fb2b10c8eca5663abc4083f4d04c0ab05cee5c885603bdaf"
+    },
+    {
+      "name": "hq--hq-rankings-codeforces-1024.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-rankings-codeforces-1024.png",
+      "role": "hq",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 984,
+      "sha256": "2c55d73ceb95452a44cfb88ede3cf4ca9ae9befbb6904214216132828dfc9ac0"
+    },
+    {
+      "name": "hq--hq-rankings-codeforces-1440.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-rankings-codeforces-1440.png",
+      "role": "hq",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 964,
+      "sha256": "ebe6331f958953355edc8a5178b9b361f458ba12b0bc0a41d2018ea2d244cce5"
+    },
+    {
+      "name": "hq--hq-rankings-codeforces-390.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-rankings-codeforces-390.png",
+      "role": "hq",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 1717,
+      "sha256": "5f7092f92a3346bb8a5acb9131fdb95345a14a97766c13c108fa6310e8e4b5c6"
+    },
+    {
+      "name": "hq--hq-rankings-codeforces-768.png",
+      "file": "test-results/hardening-responsive-scree-fe208-ets-hq-at-390-768-1024-1440-hardening/hq--hq-rankings-codeforces-768.png",
+      "role": "hq",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 1164,
+      "sha256": "5f109bde0d76e25ae4cfad2a0b58f2d8d8909a752afd4a6237a7866c1a9158f7"
+    },
+    {
+      "name": "member--app-1024.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-1024.png",
+      "role": "member",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 1113,
+      "sha256": "829a6c43b635e25c655f69ec63d4af0794e58f4f5f54127d99c83be4c23ea3bf"
+    },
+    {
+      "name": "member--app-1440.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-1440.png",
+      "role": "member",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 1077,
+      "sha256": "5487d592f0e8abbe645cc772ae04c34e70fcf6aea914e6a6f2963784373c8d69"
+    },
+    {
+      "name": "member--app-390.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-390.png",
+      "role": "member",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 1873,
+      "sha256": "b6d7274e66d6d71fb0965886fd088bde2d7ec12d690a07e5303bd804046a6ae7"
+    },
+    {
+      "name": "member--app-768.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-768.png",
+      "role": "member",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 1269,
+      "sha256": "b76646b7fb86ad308874475ba60409be49fba1864017697a5624ccb7e03ffd00"
+    },
+    {
+      "name": "member--app-me-work-1024.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-me-work-1024.png",
+      "role": "member",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 900,
+      "sha256": "89f4dc826ca0f41323e9c64106a80d5b630ebfc923726028b2a6efd2c8e1ff4d"
+    },
+    {
+      "name": "member--app-me-work-1440.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-me-work-1440.png",
+      "role": "member",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 900,
+      "sha256": "1186ca1cfab289052145313d80a36746f343ee963b092b7452446a3694bbbed1"
+    },
+    {
+      "name": "member--app-me-work-390.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-me-work-390.png",
+      "role": "member",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 1027,
+      "sha256": "bfd896a0ded4e15559127a03bfa8d07bb9d0015e273320c29f8eb1ccf9023bd7"
+    },
+    {
+      "name": "member--app-me-work-768.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-me-work-768.png",
+      "role": "member",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 900,
+      "sha256": "481b4eeccb5cc3df63fe7bcbe6344ad107084a59487686a72693609d8ac4fe2f"
+    },
+    {
+      "name": "member--app-opportunities-1024.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-opportunities-1024.png",
+      "role": "member",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 900,
+      "sha256": "14562385a30323ba94147a51324d71de487693ef02ccd02d026b9189eab79c49"
+    },
+    {
+      "name": "member--app-opportunities-1440.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-opportunities-1440.png",
+      "role": "member",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 900,
+      "sha256": "898f78fa5db108665e72f43936c6ffcce3b055333e0e4a394a50312c5435f0be"
+    },
+    {
+      "name": "member--app-opportunities-390.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-opportunities-390.png",
+      "role": "member",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 900,
+      "sha256": "9ef93830fa2edc7fc400d470d49117f3d0084495268de7a09534fca1097f5abc"
+    },
+    {
+      "name": "member--app-opportunities-768.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-opportunities-768.png",
+      "role": "member",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 900,
+      "sha256": "ac0dad03566cb476b736a0944ca3290a7685481c4f57eb43d86fb9551f24ae76"
+    },
+    {
+      "name": "member--app-programming-codeforces-1024.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-programming-codeforces-1024.png",
+      "role": "member",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 994,
+      "sha256": "f2a428a0f46d93557f84b2b194a034c35c2432456b56a06fcd7c357cf2108acd"
+    },
+    {
+      "name": "member--app-programming-codeforces-1440.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-programming-codeforces-1440.png",
+      "role": "member",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 910,
+      "sha256": "1de1656233261b34343d2ecd5a43e7c2896a48efae5c6dafdd51e54ed3904b19"
+    },
+    {
+      "name": "member--app-programming-codeforces-390.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-programming-codeforces-390.png",
+      "role": "member",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 1663,
+      "sha256": "d160a0a31b8a4938d85fa82802355820225ad4c526afd2c7bcbc2b8944cd5a26"
+    },
+    {
+      "name": "member--app-programming-codeforces-768.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-programming-codeforces-768.png",
+      "role": "member",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 1128,
+      "sha256": "149ccadd2dcca7c4d25e36f8126024f71bb5eb2f7e172c3f3c09eac95aaa673e"
+    },
+    {
+      "name": "member--app-students-1024.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-students-1024.png",
+      "role": "member",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 900,
+      "sha256": "3d1a84c68b49951cae07ee067baafb353cf9c189d4b942494475ec83d9b6f3b5"
+    },
+    {
+      "name": "member--app-students-1440.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-students-1440.png",
+      "role": "member",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 900,
+      "sha256": "16b1a5e1ea83923dc04c232dfaec629080b59b0a13123f85b6ca1dd83c9a210b"
+    },
+    {
+      "name": "member--app-students-390.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-students-390.png",
+      "role": "member",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 1136,
+      "sha256": "e73449a7cabd8ef991118eec7e82025399c0f54c09d1cf2c11ec382ff6469adc"
+    },
+    {
+      "name": "member--app-students-768.png",
+      "file": "test-results/hardening-responsive-scree-850af-member-at-390-768-1024-1440-hardening/member--app-students-768.png",
+      "role": "member",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 1009,
+      "sha256": "ac58465a6b7be85de8830e9cef629fc676b7dc5f4ffeea6982db3fa101fad278"
+    },
+    {
+      "name": "staff--admin-1024.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-1024.png",
+      "role": "staff",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 7407,
+      "sha256": "238835f52fc000747bf1a156519400ff37389c31b95771342de3300a883728f7"
+    },
+    {
+      "name": "staff--admin-1440.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-1440.png",
+      "role": "staff",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 6571,
+      "sha256": "84db38895ce33a8efa2c697549337a79a92bca0b7ef288baeb688e8cca06cb40"
+    },
+    {
+      "name": "staff--admin-390.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-390.png",
+      "role": "staff",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 10527,
+      "sha256": "637059b8d17e5ce7b44fb70e703b3818adfa050b5324f86dc15060f432583216"
+    },
+    {
+      "name": "staff--admin-768.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-768.png",
+      "role": "staff",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 7781,
+      "sha256": "ee8b81f83cb2d818cc38e495754f3f357532440e17f34dad26e27aaf1ce808e1"
+    },
+    {
+      "name": "staff--admin-assessments-1024.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-assessments-1024.png",
+      "role": "staff",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 4373,
+      "sha256": "2275e5ca65d5a92f71cbf64f2e1bad8dce2d31d412826b024a79a745a647c2ac"
+    },
+    {
+      "name": "staff--admin-assessments-1440.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-assessments-1440.png",
+      "role": "staff",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 4307,
+      "sha256": "ae1e7c3884411f79c15c9eb9f52829184386ed365a4598a9a556f48f65e971d3"
+    },
+    {
+      "name": "staff--admin-assessments-390.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-assessments-390.png",
+      "role": "staff",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 19290,
+      "sha256": "202876ece42c09cc01f6c7e49775f73e1c6d644a5033f8785f35ba7d3109b56b"
+    },
+    {
+      "name": "staff--admin-assessments-768.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-assessments-768.png",
+      "role": "staff",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 4343,
+      "sha256": "aae55a81c475ce55bd2ae2ee0a4834516624904c7924cb396ad816c4da504a08"
+    },
+    {
+      "name": "staff--admin-students-1024.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-students-1024.png",
+      "role": "staff",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 1299,
+      "sha256": "83723a2f7c0aa4594f4f0f39035e79b793a0f13e3476d956b82edc31fce542b8"
+    },
+    {
+      "name": "staff--admin-students-1440.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-students-1440.png",
+      "role": "staff",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 1235,
+      "sha256": "7f6b3f7cb09c7a3cce6fa7ee1255a3b7e65442b232e3b5468156bf49031af9f1"
+    },
+    {
+      "name": "staff--admin-students-390.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-students-390.png",
+      "role": "staff",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 5434,
+      "sha256": "39d705fdc6ef98d0fab9814c5c50737f23285a850bde529136415076a18b31f5"
+    },
+    {
+      "name": "staff--admin-students-768.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-students-768.png",
+      "role": "staff",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 1441,
+      "sha256": "5319ea4d735dd8260df158ff512e7984e7f15f9e0432270299c91b7b380ecd13"
+    },
+    {
+      "name": "staff--admin-verification-1024.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-verification-1024.png",
+      "role": "staff",
+      "viewportWidth": 1024,
+      "width": 1024,
+      "height": 900,
+      "sha256": "fb34323ac4bb5e837942317cfe31842511c6a5cae89a5a3f96e129db21e0c1fd"
+    },
+    {
+      "name": "staff--admin-verification-1440.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-verification-1440.png",
+      "role": "staff",
+      "viewportWidth": 1440,
+      "width": 1440,
+      "height": 900,
+      "sha256": "18ca093261db77ac517fc3094bc760afa5fb36a9a8cd2b8f818e8e98211d9fa2"
+    },
+    {
+      "name": "staff--admin-verification-390.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-verification-390.png",
+      "role": "staff",
+      "viewportWidth": 390,
+      "width": 390,
+      "height": 1035,
+      "sha256": "963fbb9a167f12f0e0a1c62123b030f050cc825ef34dc24ae95459b55fe7c589"
+    },
+    {
+      "name": "staff--admin-verification-768.png",
+      "file": "test-results/hardening-responsive-scree-26a81--staff-at-390-768-1024-1440-hardening/staff--admin-verification-768.png",
+      "role": "staff",
+      "viewportWidth": 768,
+      "width": 768,
+      "height": 900,
+      "sha256": "328a4401736c9d1f23bd6b360b68694d6754aaf47e774c3a45830f149427803f"
+    }
+  ]
+}

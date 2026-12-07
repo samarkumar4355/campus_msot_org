@@ -1,0 +1,3 @@
+ALTER TABLE "import_job_row" ADD COLUMN "activation_outcome" text;--> statement-breakpoint
+ALTER TABLE "import_job_row" ADD COLUMN "activation_attempted_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "import_job_row" ADD CONSTRAINT "import_job_row_activation_outcome_check" CHECK ("import_job_row"."activation_outcome" IS NULL OR "import_job_row"."activation_outcome" IN ('sent', 'failed', 'rate_limited'));

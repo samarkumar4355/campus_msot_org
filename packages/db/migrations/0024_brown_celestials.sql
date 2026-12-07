@@ -1,0 +1,1 @@
+ALTER TABLE "import_job" ADD COLUMN "context" jsonb DEFAULT '{}'::jsonb NOT NULL;

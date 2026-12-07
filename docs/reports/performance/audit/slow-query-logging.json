@@ -1,0 +1,8 @@
+{
+  "log_min_duration_statement": "200ms",
+  "log_parameter_max_length": "0",
+  "log_parameter_max_length_on_error": "0",
+  "log_error_verbosity": "terse",
+  "log_min_error_statement": "panic",
+  "probe": "db-1  | 2026-12-04 10:25:56.730 UTC [11396] LOG:  duration: 211.306 ms  statement: SELECT pg_sleep(0.21) AS phase_24_final_slow_probe"
+}

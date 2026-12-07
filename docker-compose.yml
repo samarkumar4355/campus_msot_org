@@ -1,0 +1,64 @@
+# Local development services only. Never used for staging or production.
+# Usage: cp .env.example .env && docker compose up -d && docker compose ps
+# Ports bind to 127.0.0.1 so these dev-only services are not reachable from the network.
+name: campus-msot
+
+services:
+  db:
+    image: postgres:17-alpine
+    command:
+      [
+        "postgres",
+        "-c",
+        "log_min_duration_statement=200",
+        "-c",
+        "log_parameter_max_length=0",
+        "-c",
+        "log_parameter_max_length_on_error=0",
+        "-c",
+        "log_error_verbosity=terse",
+        "-c",
+        "log_min_error_statement=panic",
+      ]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-msot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (see .env.example)}
+      # Superuser maintenance database only. The app databases (campus_msot_dev, campus_msot_test)
+      # and roles (campus_owner, campus_app) are created by infra/docker/postgres/init/.
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      # Read by the init script. Dev-only defaults; these are NOT production credentials.
+      CAMPUS_OWNER_PASSWORD: ${CAMPUS_OWNER_PASSWORD:-campus_owner_local_dev_only}
+      CAMPUS_APP_PASSWORD: ${CAMPUS_APP_PASSWORD:-campus_app_local_dev_only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Runs once, on first start with an empty volume: creates the campus roles and databases.
+      # Idempotent; re-run on an existing volume with the command in the script header.
+      - ./infra/docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  mailpit:
+    image: axllent/mailpit:v1.34
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${MAILPIT_SMTP_PORT:-1025}:1025" # SMTP
+      - "127.0.0.1:${MAILPIT_UI_PORT:-8025}:8025" # Web UI and API
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  db-data:

@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-05",
+  "prompt": "25.5",
+  "phaseStatus": "BLOCKED",
+  "gateVerdict": "BLOCKED on missing owner inputs (OQ-01, OQ-14, OQ-15, OQ-16, OQ-22, OQ-24, SENTRY_DSN) and unresolved launch actions (OQ-02, OQ-03, human accessibility sign-off, external pen-test, pilot UAT); current-scope local build and verification PASS",
+  "head": "3bf9151c3bf4adc5bf3759652f371b02678f75d6",
+  "branch": "phase-15-progress",
+  "noCommitPushDeployOrNonlocalDb": true,
+  "changedIn25_5": [
+    "pnpm-workspace.yaml",
+    "pnpm-lock.yaml",
+    "e2e/final-system-journey.spec.ts",
+    "e2e/events.spec.ts",
+    "e2e/clubs-and-landing.spec.ts",
+    "docs/reports/phase-25-prompt-25.5.md",
+    "docs/reports/phase-25-final-audit.json",
+    "IMPLEMENTATION_STATUS.md",
+    "PHASE_HANDOFF.md"
+  ],
+  "g1PrerequisiteHashesMatched": 974,
+  "dependencyAudit": {
+    "initialAdvisories": { "high": 1, "low": 1 },
+    "overridesAdded": {
+      "cross-spawn@>=7.0.0 <7.1.1": "7.1.1",
+      "minimatch@>=11.0.6 <11.0.10": "11.0.10"
+    },
+    "finalAdvisories": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0 }
+  },
+  "checks": {
+    "formatLintTypecheckFinalPassed": true,
+    "vitestFilesPassed": 140,
+    "vitestSuitesPassed": 376,
+    "vitestTestsPassed": 1412,
+    "vitestTestsFailed": 0,
+    "vitestDurationSeconds": 296.13,
+    "webAndWorkerBuildsPassed": true
+  },
+  "authzAndIdorFinal": {
+    "filesPassed": 3,
+    "testsPassed": 28,
+    "durationSeconds": 39.31,
+    "actionsCovered": 110,
+    "handlersCovered": 10,
+    "routesCovered": 126,
+    "matrixRows": 236,
+    "missingMatrixEntries": 0,
+    "idorActionsProbed": 72,
+    "idorAuditedDenials": 435,
+    "idorPositiveControls": 134,
+    "idorHttpCases": 25,
+    "idorScopedReadBindings": 19,
+    "readPayloadEndpoints": 11,
+    "readPayloadCases": 99,
+    "auditCompletenessChecked": 99,
+    "auditCompletenessMissing": 0
+  },
+  "e2eFinal": {
+    "uninterruptedPassed": true,
+    "passed": 189,
+    "skipped": 2,
+    "failed": 0,
+    "flaky": 0,
+    "durationMinutes": 22.4,
+    "projects": {
+      "desktop-chromium": 79,
+      "mobile-390": { "total": 79, "passed": 77, "skipped": 2 },
+      "hardening": 16,
+      "production": 17
+    },
+    "connectedRoleJourney": {
+      "spec": "e2e/final-system-journey.spec.ts",
+      "desktopDurationMs": 96742,
+      "mobileDurationMs": 94045,
+      "rolesVerified": [
+        "super_admin",
+        "campus_manager",
+        "faculty_coordinator",
+        "president",
+        "vice_president",
+        "student",
+        "anonymous",
+        "content_editor"
+      ]
+    },
+    "priorFailuresPreserved": [
+      ".next/phase25-5-evidence/e2e-final-interrupted.log",
+      ".next/phase25-5-evidence/e2e-final-events-fk-failure.log"
+    ]
+  },
+  "containersAndRuntime": {
+    "webImageUser": "node (UID 1000)",
+    "workerImageUser": "node (UID 1000)",
+    "missingEnvProbesPassed": 26,
+    "dbOutageReadinessStatus": 503,
+    "scrubbedLocalSentryEnvelopes": ["web", "worker"],
+    "sourceMapsPrivate": true,
+    "legacyRedirectsVerified": ["/register", "/leaderboard", "/admin/settings", "/blogs* -> 410"]
+  },
+  "restoreDrill": {
+    "status": "passed",
+    "tables": 80,
+    "students": 300,
+    "encryptedBytes": 367865,
+    "totalMs": 3554,
+    "pitrVerified": false
+  },
+  "prior25_4EvidenceRetained": {
+    "k6": {
+      "leaderboardP95Ms": 19.511334,
+      "directoryP95Ms": 42.02,
+      "csvMaxMs": 218.010959,
+      "errorRate": 0,
+      "droppedIterations": 0
+    },
+    "livePublicGithubAccountsChecked": 2
+  },
+  "repoScans": {
+    "filesScanned": 1069,
+    "configuredSecretFindings": 0,
+    "trackedEnvFiles": [".env.example"],
+    "brokenRelativeDocLinks": 0,
+    "gitleaksHistoryCommits": 15,
+    "gitleaksHistoryRealSecrets": 0,
+    "gitleaksWorktreeRealSecrets": 0,
+    "deferredModulesUnimplemented": [
+      "prompts.md §12 (Interview Practice)",
+      "prompts.md §13 (Automated opportunity ingestion)"
+    ]
+  },
+  "finalDevDbState": {
+    "students": 300,
+    "users": 0,
+    "sessions": 0,
+    "campuses": 3
+  },
+  "phase25Criteria": {
+    "P25-AC-1": {
+      "status": "BLOCKED",
+      "local": "PASS",
+      "blocker": "SENTRY_DSN, SENTRY_ORG/PROJECT/AUTH_TOKEN and live ingestion/symbolication verification"
+    },
+    "P25-AC-2": {
+      "status": "BLOCKED",
+      "local": "PASS",
+      "blocker": "OQ-15 hosting/managed PG/region selection and provider rollout adapter implementation"
+    },
+    "P25-AC-3": { "status": "PASS", "local": "PASS", "blocker": null },
+    "P25-AC-4": {
+      "status": "BLOCKED",
+      "local": "N/A",
+      "blocker": "OQ-24 approved privacy/terms/help/about, consent and retention/alumni copy; draft banners remain"
+    },
+    "P25-AC-5": {
+      "status": "BLOCKED",
+      "local": "PASS",
+      "blocker": "OQ-15/OQ-14 managed PITR, independent backup storage, schedule/alerts, and scale rehearsal"
+    },
+    "P25-AC-6": {
+      "status": "BLOCKED",
+      "local": "PASS",
+      "blocker": "OQ-14 human accessibility sign-off, pilot UAT, external pen-test and launch checklist owner actions"
+    },
+    "P25-AC-7": { "status": "PASS", "local": "PASS", "blocker": null }
+  },
+  "missingOwnerInputs": ["OQ-15", "OQ-22", "OQ-01", "OQ-24", "SENTRY_DSN", "OQ-14", "OQ-16"],
+  "additionalLaunchOwnerActions": [
+    "OQ-02 / OQ-03 official campus names, activation policy, rosters and academic year map",
+    "Super Admin production bootstrap with TOTP and reviewed staff/admin grants",
+    "HQ sign-off on scoring config v1, assessment types and OSS policy",
+    "Independent external security/tenancy/IDOR pen-test on staging",
+    "Human screen-reader (NVDA/VoiceOver) and desktop/390 px accessibility sign-off",
+    "HQ, campus admin and student pilot UAT on staging"
+  ]
+}

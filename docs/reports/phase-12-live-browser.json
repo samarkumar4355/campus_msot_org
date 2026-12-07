@@ -1,0 +1,18 @@
+{
+  "login": "rishav-raj-genx",
+  "observedAt": "2026-11-28T03:26:50.075Z",
+  "viewport": 390,
+  "summary": {
+    "total": 51,
+    "open": 14,
+    "merged": 24,
+    "closedUnmerged": 13,
+    "repositories": 20,
+    "organisations": 4
+  },
+  "defaultMetric": "merged",
+  "scope": "Your cohort",
+  "ownRowPinned": true,
+  "privateNoticePresent": true,
+  "detailVisible": true
+}

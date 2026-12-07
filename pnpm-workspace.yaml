@@ -1,0 +1,22 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm 11: dependency build scripts are denied by default (strictDepBuilds: true).
+# Each package that ships an install script must be listed here explicitly:
+#   true  = allowed to run its build script
+#   false = explicitly denied (the package works without it)
+allowBuilds:
+  # Postinstall only verifies that the platform binary matches the JS package version.
+  # Used by tsx (worker dev) and the worker production bundle.
+  esbuild: true
+
+overrides:
+  "cross-spawn@>=7.0.0 <7.1.1": 7.1.1
+  "minimatch@>=11.0.6 <11.0.10": 11.0.10
+  "esbuild@<0.25.0": 0.25.12
+
+# Note (Phase 4): @campus-msot/db lists `kysely` only to align peer resolution. better-auth depends
+# on kysely, and drizzle-orm has kysely as an OPTIONAL peer, so packages that see kysely get a
+# separate drizzle-orm instance whose types do not match @campus-msot/db's. Listing it in db makes
+# every workspace package resolve the same drizzle-orm. Keep its version in step with better-auth's.

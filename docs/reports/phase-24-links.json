@@ -1,0 +1,3303 @@
+{
+  "date": "2026-12-04",
+  "checks": 656,
+  "audiences": [
+    "anonymous",
+    "authenticator-key",
+    "challenge-backup",
+    "challenge-totp",
+    "hq",
+    "hq-mobile-cards",
+    "member",
+    "onboarding-step-1",
+    "onboarding-step-2",
+    "onboarding-step-3",
+    "president",
+    "setup",
+    "staff",
+    "staff-mobile-cards"
+  ],
+  "failed": 0,
+  "evidence": [
+    {
+      "role": "member",
+      "path": "/app",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/programming",
+      "status": 307
+    },
+    {
+      "role": "member",
+      "path": "/app/programming/leetcode",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/open-source",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/opportunities",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/profile",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/notifications",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/settings",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/opportunities/hackathons",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/opportunities/fellowships",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/opportunities/internships",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/opportunities/jobs",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/opportunities/other",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/opportunities/saved",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/opportunities/item/01a2417a-b8d1-74bb-8bd6-dc69b73d5d91",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/clubs/demo-qa-f54129d9",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/clubs/kaizen-tech",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/clubs/khel-society",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/clubs/malhar",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/clubs/nexcell",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/clubs",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/programming/leetcode",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/programming/codeforces",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/programming/codechef",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/students/demo-f54129d9-1ikw",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/students/demo-f54129d9-23mz",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/students/demo-f54129d9-3q01",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/open-source/demo-qa-f54129d9",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/readiness",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/students",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work/01a2417a-b8cb-7138-abb1-c08990230244",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/readiness/config",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/assessments",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/rankings/leetcode",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/followup",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/activity",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/verification",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/opportunities",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/events",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/clubs",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/team",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/campus-comparison",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/profile-adoption",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/coding",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/open-source",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/verification",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/opportunities",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/assessments",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/action-required",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/reports.readiness.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/followup.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2417a-b726-71b3-b87e-cc6cce3b0adb",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2417a-b83c-74bc-ae34-8ce76606af61",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2417a-b7b8-77d8-b904-8e5e8fafa950",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-6c4176774ec7",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-718c62da1d6c",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-74408968469d",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-7b0df4f84584",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-7cc88f2b4d85",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-8184f950ea05",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-866263d375f7",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-8a0c8540d122",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-8d0f612bbb40",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-913edf5bdcfc",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-94b94f986d54",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-984210cb109c",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-9f575f8037b7",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-a34147194487",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-a7ba1f426243",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-abf04878e66b",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-ac7d244d731d",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-b14574fb1de5",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-b6225de1f32c",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-bb4ba1468609",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-bd8ad3cd5ea2",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-c0948a41295a",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/followup",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/team.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/audit.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/activity",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/opportunities.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/opportunities/new",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/opportunities/01a2417a-b8d1-74bb-8bd6-dc69b73d5d91",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/events.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/events/new",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/events/01a2417a-b8cf-74ad-b643-26c91701447a",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/clubs.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/clubs/new",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/clubs/01a2417a-b8ce-7134-9b6e-eb964ebe1430",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/clubs/01a2416f-6c72-756d-9d91-d4f09737af78",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/clubs/01a2416f-6c72-756d-9d91-dcc601cb67c6",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/clubs/01a2416f-6c72-756d-9d91-e07811d40a19",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/clubs/01a2416f-6c72-756d-9d91-da5d82609ae3",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/readiness.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2417a-b726-71b3-b87e-cc6cce3b0adb",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2417a-b7b8-77d8-b904-8e5e8fafa950",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2417a-b83c-74bc-ae34-8ce76606af61",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/assessments.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/rankings.leetcode.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/rankings/codeforces",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/rankings/codechef",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/oss.leaderboard.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/oss.prs.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/open-source/demo-qa-f54129d9",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/open-source/demo-qa-f54129d9-president",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/open-source/demo-qa-f54129d9-onboarding",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/oss.prs.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/verification",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/verification",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/opportunities",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/events",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/activity",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/import",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/new",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/students.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-c660600fe178",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-ca0a90dce0e2",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/imports.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-77977d5aad0c",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7bdced8bb1fe",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7eeb8e3f92c8",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/imports.rows.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7bdced8bb1fe",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7bdced8bb1fe",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7bdced8bb1fe",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7bdced8bb1fe",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/api/v1/exports/verification.csv",
+      "status": 200
+    },
+    {
+      "role": "staff",
+      "path": "/admin/verification",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/readiness/config",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/assessments",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/rankings/leetcode",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/followup",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/activity",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/verification",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/opportunities",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/events",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/clubs",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/team",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/campus-comparison",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/profile-adoption",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/coding",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/open-source",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/verification",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/opportunities",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/assessments",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/action-required",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/reports.readiness.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/followup.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2417a-b726-71b3-b87e-cc6cce3b0adb",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2417a-b83c-74bc-ae34-8ce76606af61",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2417a-b7b8-77d8-b904-8e5e8fafa950",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-6c4176774ec7",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-718c62da1d6c",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-74408968469d",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-7b0df4f84584",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-7cc88f2b4d85",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-8184f950ea05",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-866263d375f7",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-8a0c8540d122",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-8d0f612bbb40",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-913edf5bdcfc",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-94b94f986d54",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-984210cb109c",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-9f575f8037b7",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-a34147194487",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-a7ba1f426243",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-abf04878e66b",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-ac7d244d731d",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-b14574fb1de5",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-b6225de1f32c",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-bb4ba1468609",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-bd8ad3cd5ea2",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-c0948a41295a",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/followup",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/team.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/audit.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/activity",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/programming",
+      "status": 307
+    },
+    {
+      "role": "president",
+      "path": "/app/programming/leetcode",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/open-source",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/opportunities",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/profile",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/notifications",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/settings",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/opportunities/hackathons",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/opportunities/fellowships",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/opportunities/internships",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/opportunities/jobs",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/opportunities/other",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/opportunities/saved",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/opportunities/item/01a2417a-b8d1-74bb-8bd6-dc69b73d5d91",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/opportunities.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/opportunities/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/opportunities/01a2417a-b8d1-74bb-8bd6-dc69b73d5d91",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/events",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/events.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/events/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/events/01a2417a-b8cf-74ad-b643-26c91701447a",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/clubs/demo-qa-f54129d9",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/clubs/kaizen-tech",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/clubs/khel-society",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/clubs/malhar",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/clubs/nexcell",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/clubs",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/clubs.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/clubs/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/clubs/01a2417a-b8ce-7134-9b6e-eb964ebe1430",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/clubs/01a2416f-6c72-756d-9d91-d4f09737af78",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/clubs/01a2416f-6c72-756d-9d91-dcc601cb67c6",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/clubs/01a2416f-6c72-756d-9d91-e07811d40a19",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/clubs/01a2416f-6c72-756d-9d91-da5d82609ae3",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/readiness.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2417a-b726-71b3-b87e-cc6cce3b0adb",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2417a-b7b8-77d8-b904-8e5e8fafa950",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2417a-b83c-74bc-ae34-8ce76606af61",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/assessments.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/rankings.leetcode.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/rankings/codeforces",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/rankings/codechef",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/programming/leetcode",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/programming/codeforces",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/programming/codechef",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/students/demo-f54129d9-23mz",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/students/demo-f54129d9-1ikw",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/students/demo-f54129d9-3q01",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/open-source/demo-qa-f54129d9-president",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/oss.leaderboard.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/oss.prs.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/open-source/demo-qa-f54129d9-president",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/open-source/demo-qa-f54129d9",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/open-source/demo-qa-f54129d9-onboarding",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/oss.prs.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work/01a2417a-b8cd-710f-bea9-f5feaa507cd1",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/app/me/work/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/verification",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/verification",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/opportunities",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/events",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/activity",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/import",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/new",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/students.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-c660600fe178",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/students/01a2416f-6c0c-7275-85b8-ca0a90dce0e2",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/imports.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-77977d5aad0c",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7bdced8bb1fe",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7eeb8e3f92c8",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/imports.rows.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7eeb8e3f92c8",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7eeb8e3f92c8",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7eeb8e3f92c8",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/imports/01a2417a-b8d6-75bd-b70b-7eeb8e3f92c8",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/api/v1/exports/verification.csv",
+      "status": 200
+    },
+    {
+      "role": "president",
+      "path": "/admin/verification",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/opportunities",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/events",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/readiness/snapshots",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/readiness/config",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/assessments",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/academics",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/rankings/leetcode",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/verification",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/open-source",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/jobs",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/campuses",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/admins",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/settings",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/audit",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/campus-comparison",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/profile-adoption",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/coding",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/open-source",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/verification",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/opportunities",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/assessments",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/action-required",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/reports.readiness.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/reports/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/audit",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/audit.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/audit",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/opportunities.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/opportunities/new",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/opportunities/01a2417a-b8d1-74bb-8bd6-dc69b73d5d91",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/events.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/events/new",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/events/01a2417a-b8cf-74ad-b643-26c91701447a",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/clubs.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/new",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2417a-b8ce-7134-9b6e-eb964ebe1430",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-d4f09737af78",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-dcc601cb67c6",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-e07811d40a19",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-da5d82609ae3",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-f576688805b5",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-ff314df6c895",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d92-01476ccc69bc",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-f8c543998025",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-e7998d2085e0",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-ee2fcfb9f281",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-f2c0f0873baf",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/clubs/01a2416f-6c72-756d-9d91-e99ff1cd627c",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/readiness.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2417a-b726-71b3-b87e-cc6cce3b0adb",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2417a-b7b8-77d8-b904-8e5e8fafa950",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2417a-b83c-74bc-ae34-8ce76606af61",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/snapshots.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/assessment.types.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/assessments.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/academics/import",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/academics.summary.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/rankings.leetcode.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/rankings/codeforces",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/rankings/codechef",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2417a-b726-71b3-b87e-cc6cce3b0adb",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2417a-b7b8-77d8-b904-8e5e8fafa950",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2417a-b83c-74bc-ae34-8ce76606af61",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/oss.leaderboard.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/oss.prs.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/settings/oss",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/open-source/demo-qa-f54129d9",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/open-source/demo-qa-f54129d9-president",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/open-source/demo-qa-f54129d9-onboarding",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/oss.prs.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/campus.comparison.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/academics",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/academics",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/academics",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/campuses.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/campuses/ghaziabad",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/campuses/jaipur",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/campuses/bangalore",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/sessions.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/programs.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/batches.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/sections.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/year-map.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/admins.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/admins",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/import",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/new",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/students.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-6c4176774ec7",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-718c62da1d6c",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-74408968469d",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-7b0df4f84584",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-7cc88f2b4d85",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-8184f950ea05",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-866263d375f7",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-8a0c8540d122",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-8d0f612bbb40",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-913edf5bdcfc",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-94b94f986d54",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-984210cb109c",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-9f575f8037b7",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-a34147194487",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-a7ba1f426243",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-abf04878e66b",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-ac7d244d731d",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-b14574fb1de5",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-b6225de1f32c",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-bb4ba1468609",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-bd8ad3cd5ea2",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-c0948a41295a",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-c660600fe178",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/students/01a2416f-6c0c-7275-85b8-ca0a90dce0e2",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/imports.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/imports/01a2417a-b8d6-75bd-b70b-77977d5aad0c",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/imports/01a2417a-b8d6-75bd-b70b-7bdced8bb1fe",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/imports/01a2417a-b8d6-75bd-b70b-7eeb8e3f92c8",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/imports.rows.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/imports/01a2417a-b8d6-75bd-b70b-77977d5aad0c",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/imports/01a2417a-b8d6-75bd-b70b-77977d5aad0c",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/imports/01a2417a-b8d6-75bd-b70b-77977d5aad0c",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/imports/01a2417a-b8d6-75bd-b70b-77977d5aad0c",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/jobs.queues.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/jobs.runs.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/jobs.failures.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/jobs.workers.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/jobs.adapters.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/settings/landing",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/settings/privacy",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/landing.cards.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/api/v1/exports/verification.csv",
+      "status": 200
+    },
+    {
+      "role": "hq",
+      "path": "/hq/verification",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/practice",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/activate",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/campuses/ghaziabad",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/campuses/jaipur",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/campuses/bangalore",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/about",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/help",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/privacy",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/terms",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/events/demo-qa-f54129d9",
+      "status": 200
+    },
+    {
+      "role": "anonymous",
+      "path": "/forgot-password",
+      "status": 200
+    },
+    {
+      "role": "setup",
+      "path": "/about",
+      "status": 307
+    },
+    {
+      "role": "setup",
+      "path": "/mfa/setup",
+      "status": 200
+    },
+    {
+      "role": "setup",
+      "path": "/help",
+      "status": 307
+    },
+    {
+      "role": "setup",
+      "path": "/mfa/setup",
+      "status": 200
+    },
+    {
+      "role": "setup",
+      "path": "/privacy",
+      "status": 307
+    },
+    {
+      "role": "setup",
+      "path": "/mfa/setup",
+      "status": 200
+    },
+    {
+      "role": "setup",
+      "path": "/terms",
+      "status": 307
+    },
+    {
+      "role": "setup",
+      "path": "/mfa/setup",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/practice",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/about",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/help",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/privacy",
+      "status": 200
+    },
+    {
+      "role": "member",
+      "path": "/terms",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/programming",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/open-source",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/opportunities",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/me/profile",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/notifications",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-1",
+      "path": "/app/me/settings",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/programming",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/open-source",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/opportunities",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/me/profile",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/notifications",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/me/settings",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-2",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/programming",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/open-source",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/opportunities",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/me/profile",
+      "status": 307
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/notifications",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/me/settings",
+      "status": 200
+    },
+    {
+      "role": "onboarding-step-3",
+      "path": "/app/onboarding",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/reports",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/readiness/config",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/assessments",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/rankings/leetcode",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/open-source",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/followup",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/activity",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/students",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/verification",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/readiness",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/opportunities",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/events",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/clubs",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/admin/team",
+      "status": 200
+    },
+    {
+      "role": "staff-mobile-cards",
+      "path": "/api/v1/exports/assessments.csv",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/reports",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/opportunities",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/events",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/clubs",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/readiness",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/readiness/snapshots",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/readiness/config",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/assessments",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/academics",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/rankings/leetcode",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/verification",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/open-source",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/jobs",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/campuses",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/admins",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/students",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/settings",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/audit",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/hq/academics/import",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/api/v1/exports/academics.summary.csv",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/api/v1/exports/assessment.types.csv",
+      "status": 200
+    },
+    {
+      "role": "hq-mobile-cards",
+      "path": "/api/v1/exports/assessments.csv",
+      "status": 200
+    },
+    {
+      "role": "authenticator-key",
+      "path": "/about",
+      "status": 307
+    },
+    {
+      "role": "authenticator-key",
+      "path": "/mfa/setup",
+      "status": 200
+    },
+    {
+      "role": "authenticator-key",
+      "path": "/help",
+      "status": 307
+    },
+    {
+      "role": "authenticator-key",
+      "path": "/mfa/setup",
+      "status": 200
+    },
+    {
+      "role": "authenticator-key",
+      "path": "/privacy",
+      "status": 307
+    },
+    {
+      "role": "authenticator-key",
+      "path": "/mfa/setup",
+      "status": 200
+    },
+    {
+      "role": "authenticator-key",
+      "path": "/terms",
+      "status": 307
+    },
+    {
+      "role": "authenticator-key",
+      "path": "/mfa/setup",
+      "status": 200
+    },
+    {
+      "role": "challenge-totp",
+      "path": "/practice",
+      "status": 200
+    },
+    {
+      "role": "challenge-totp",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "challenge-totp",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "role": "challenge-totp",
+      "path": "/about",
+      "status": 200
+    },
+    {
+      "role": "challenge-totp",
+      "path": "/help",
+      "status": 200
+    },
+    {
+      "role": "challenge-totp",
+      "path": "/privacy",
+      "status": 200
+    },
+    {
+      "role": "challenge-totp",
+      "path": "/terms",
+      "status": 200
+    },
+    {
+      "role": "challenge-backup",
+      "path": "/practice",
+      "status": 200
+    },
+    {
+      "role": "challenge-backup",
+      "path": "/events",
+      "status": 200
+    },
+    {
+      "role": "challenge-backup",
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "role": "challenge-backup",
+      "path": "/about",
+      "status": 200
+    },
+    {
+      "role": "challenge-backup",
+      "path": "/help",
+      "status": 200
+    },
+    {
+      "role": "challenge-backup",
+      "path": "/privacy",
+      "status": 200
+    },
+    {
+      "role": "challenge-backup",
+      "path": "/terms",
+      "status": 200
+    }
+  ]
+}

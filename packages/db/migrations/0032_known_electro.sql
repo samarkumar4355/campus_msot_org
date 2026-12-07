@@ -1,0 +1,1 @@
+CREATE INDEX "opportunity_target_campus_campus_idx" ON "opportunity_target_campus" USING btree ("campus_id","opportunity_id");

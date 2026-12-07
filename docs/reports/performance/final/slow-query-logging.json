@@ -1,0 +1,8 @@
+{
+  "thresholdMs": 200,
+  "probeLogged": true,
+  "probeDurationMs": 217.464,
+  "settingsEvidence": "/tmp/p24-4-pg-config.log",
+  "logParameterMaxLength": 0,
+  "logParameterMaxLengthOnError": 0
+}

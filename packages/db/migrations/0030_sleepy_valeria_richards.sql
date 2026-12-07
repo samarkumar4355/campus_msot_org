@@ -1,0 +1,1 @@
+CREATE INDEX "readiness_snapshot_row_campus_idx" ON "readiness_snapshot_row" USING btree ("campus_id","snapshot_id");

@@ -1,0 +1,2497 @@
+{
+  "templates": [
+    "route.hq.reports",
+    "route.hq.report",
+    "route.admin.reports",
+    "route.admin.report",
+    "route.admin.followup",
+    "route.admin.team",
+    "route.admin.activity",
+    "route.hq.audit",
+    "route.app.opportunities",
+    "route.app.opportunities_item",
+    "route.app.opportunities_saved",
+    "route.app.opportunities_category",
+    "route.admin.opportunities",
+    "route.admin.opportunities_new",
+    "route.admin.opportunities_detail",
+    "route.hq.opportunities",
+    "route.hq.opportunities_new",
+    "route.hq.opportunities_detail",
+    "route.app.events",
+    "route.admin.events",
+    "route.admin.events_new",
+    "route.admin.events_detail",
+    "route.hq.events",
+    "route.hq.events_new",
+    "route.hq.events_detail",
+    "route.app.clubs",
+    "route.app.club_detail",
+    "route.admin.clubs",
+    "route.admin.clubs_new",
+    "route.admin.clubs_detail",
+    "route.hq.clubs",
+    "route.hq.clubs_new",
+    "route.hq.clubs_detail",
+    "route.hq.readiness",
+    "route.admin.readiness",
+    "route.hq.readiness_snapshots",
+    "route.hq.readiness_config",
+    "route.admin.readiness_config",
+    "route.hq.assessments",
+    "route.admin.assessments",
+    "route.hq.academics.import",
+    "route.hq.academics",
+    "route.admin.rankings",
+    "route.hq.rankings",
+    "route.app.programming",
+    "route.app.programming_platform",
+    "route.app.oss",
+    "route.app.oss_detail",
+    "route.admin.oss",
+    "route.admin.oss_detail",
+    "route.hq.oss",
+    "route.hq.oss_detail",
+    "route.hq.oss_policy",
+    "route.public.home",
+    "route.public.campus",
+    "route.public.practice",
+    "route.public.events",
+    "route.public.event_detail",
+    "route.public.about",
+    "route.public.help",
+    "route.public.privacy",
+    "route.public.terms",
+    "route.auth.activate",
+    "route.auth.activate_verify",
+    "route.auth.login",
+    "route.auth.forgot_password",
+    "route.auth.reset_password",
+    "route.auth.set_password",
+    "route.auth.mfa_setup",
+    "route.auth.mfa_verify",
+    "route.auth.reauth",
+    "route.auth.staff_accept",
+    "route.zone.app",
+    "route.app.onboarding",
+    "route.app.settings",
+    "route.app.profile",
+    "route.app.students",
+    "route.app.student_profile",
+    "route.app.student_profile_modal",
+    "route.app.modal_dismiss",
+    "route.app.readiness",
+    "route.app.work",
+    "route.app.work.new",
+    "route.app.work.detail",
+    "route.zone.admin",
+    "route.admin.students",
+    "route.admin.students_new",
+    "route.admin.student_detail",
+    "route.admin.students_import",
+    "route.admin.import_job",
+    "route.zone.hq",
+    "route.hq.campus_overview",
+    "route.hq.campuses",
+    "route.hq.campus",
+    "route.hq.admins",
+    "route.hq.students",
+    "route.hq.students_new",
+    "route.hq.student_detail",
+    "route.hq.students_import",
+    "route.hq.import_job",
+    "route.hq.jobs",
+    "route.hq.settings",
+    "route.hq.settings_landing",
+    "route.hq.settings_privacy",
+    "route.admin.verification",
+    "route.hq.verification",
+    "route.app.notifications"
+  ],
+  "nonPageRoutes": [
+    {
+      "key": "api.exports.options",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "api.exports.own",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "api.exports.pdf",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "api.exports.status",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "api.exports.download",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "api.exports.notices",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "api.github.callback",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "route.practice.reserved_subpath",
+      "disposition": "redirect checked by anonymous crawler"
+    },
+    {
+      "key": "route.practice.reserved_ide",
+      "disposition": "redirect checked by anonymous crawler"
+    },
+    {
+      "key": "route.practice.reserved_ide_subpath",
+      "disposition": "redirect checked by anonymous crawler"
+    },
+    {
+      "key": "route.practice.reserved_mock_tests",
+      "disposition": "redirect checked by anonymous crawler"
+    },
+    {
+      "key": "route.practice.reserved_contests",
+      "disposition": "redirect checked by anonymous crawler"
+    },
+    {
+      "key": "route.practice.reserved_learn",
+      "disposition": "redirect checked by anonymous crawler"
+    },
+    {
+      "key": "route.api.health",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "route.api.auth",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "api.me.get",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "api.imports.report",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    },
+    {
+      "key": "api.exports.csv",
+      "disposition": "non-HTML endpoint checked by security/AUTHZ suites"
+    }
+  ],
+  "evidence": [
+    {
+      "key": "route.app.opportunities",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_item",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_item",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_saved",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_saved",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_category",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_category",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.events",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.events",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.clubs",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.clubs",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.club_detail",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.club_detail",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.programming",
+      "role": "member",
+      "theme": "light",
+      "disposition": "redirect verified; target scanned",
+      "serious": []
+    },
+    {
+      "key": "route.app.programming",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "redirect verified; target scanned",
+      "serious": []
+    },
+    {
+      "key": "route.app.programming_platform",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.programming_platform",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.oss",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.oss",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.oss_detail",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.oss_detail",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.zone.app",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.zone.app",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.settings",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.settings",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.profile",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.profile",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.students",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.students",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.student_profile",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.student_profile",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.student_profile_modal",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.student_profile_modal",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.modal_dismiss",
+      "role": "member",
+      "theme": "light",
+      "disposition": "null parallel slot; host scanned without stale dialog",
+      "serious": []
+    },
+    {
+      "key": "route.app.modal_dismiss",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "null parallel slot; host scanned without stale dialog",
+      "serious": []
+    },
+    {
+      "key": "route.app.readiness",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.readiness",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work.new",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work.new",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work.detail",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work.detail",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.notifications",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.notifications",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.reports",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.reports",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.report",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.report",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.followup",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.followup",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.team",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.team",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.activity",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.activity",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities_new",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities_new",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities_detail",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities_detail",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events_new",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events_new",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events_detail",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events_detail",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs_new",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs_new",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs_detail",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs_detail",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.readiness",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.readiness",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.readiness_config",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.readiness_config",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.assessments",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.assessments",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.rankings",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.rankings",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.oss",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.oss",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.oss_detail",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.oss_detail",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.zone.admin",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.zone.admin",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students_new",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students_new",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.student_detail",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.student_detail",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students_import",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students_import",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.import_job",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.import_job",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.verification",
+      "role": "staff",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.verification",
+      "role": "staff",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.reports",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.reports",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.report",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.report",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.followup",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.followup",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.team",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.team",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.activity",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.activity",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_item",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_item",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_saved",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_saved",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_category",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.opportunities_category",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities_new",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities_new",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities_detail",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.opportunities_detail",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.events",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.events",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events_new",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events_new",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events_detail",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.events_detail",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.clubs",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.clubs",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.club_detail",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.club_detail",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs_new",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs_new",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs_detail",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.clubs_detail",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.readiness",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.readiness",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.readiness_config",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.readiness_config",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.assessments",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.assessments",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.rankings",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.rankings",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.programming",
+      "role": "president",
+      "theme": "light",
+      "disposition": "redirect verified; target scanned",
+      "serious": []
+    },
+    {
+      "key": "route.app.programming",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "redirect verified; target scanned",
+      "serious": []
+    },
+    {
+      "key": "route.app.programming_platform",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.programming_platform",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.oss",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.oss",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.oss_detail",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.oss_detail",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.oss",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.oss",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.oss_detail",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.oss_detail",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.zone.app",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.zone.app",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.settings",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.settings",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.profile",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.profile",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.students",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.students",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.student_profile",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.student_profile",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.student_profile_modal",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.student_profile_modal",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.modal_dismiss",
+      "role": "president",
+      "theme": "light",
+      "disposition": "null parallel slot; host scanned without stale dialog",
+      "serious": []
+    },
+    {
+      "key": "route.app.modal_dismiss",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "null parallel slot; host scanned without stale dialog",
+      "serious": []
+    },
+    {
+      "key": "route.app.readiness",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.readiness",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work.new",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work.new",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work.detail",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.work.detail",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.zone.admin",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.zone.admin",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students_new",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students_new",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.student_detail",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.student_detail",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students_import",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.students_import",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.import_job",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.import_job",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.verification",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.verification",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.notifications",
+      "role": "president",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.notifications",
+      "role": "president",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.reports",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.reports",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.report",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.report",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.audit",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.audit",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.opportunities",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.opportunities",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.opportunities_new",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.opportunities_new",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.opportunities_detail",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.opportunities_detail",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.events",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.events",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.events_new",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.events_new",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.events_detail",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.events_detail",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.clubs",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.clubs",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.clubs_new",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.clubs_new",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.clubs_detail",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.clubs_detail",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.readiness",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.readiness",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.readiness_snapshots",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.readiness_snapshots",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.readiness_config",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.readiness_config",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.assessments",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.assessments",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.academics.import",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.academics.import",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.academics",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.academics",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.rankings",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.rankings",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.oss",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.oss",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.oss_detail",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.oss_detail",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.oss_policy",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.oss_policy",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.zone.hq",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.zone.hq",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.campus_overview",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.campus_overview",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.campuses",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.campuses",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.campus",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.campus",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.admins",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.admins",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.students",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.students",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.students_new",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.students_new",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.student_detail",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.student_detail",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.students_import",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.students_import",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.import_job",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.import_job",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.jobs",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.jobs",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.settings",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.settings",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.settings_landing",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.settings_landing",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.settings_privacy",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.settings_privacy",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.verification",
+      "role": "hq",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.verification",
+      "role": "hq",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.home",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.home",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.campus",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.campus",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.practice",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.practice",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.events",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.events",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.event_detail",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.event_detail",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.about",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.about",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.help",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.help",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.privacy",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.privacy",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.terms",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.public.terms",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.activate",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.activate",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.activate_verify",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.activate_verify",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.login",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.login",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.forgot_password",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.forgot_password",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.reset_password",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.reset_password",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.set_password",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.set_password",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.mfa_setup",
+      "role": "setup",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.mfa_setup",
+      "role": "setup",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.mfa_verify",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.mfa_verify",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.reauth",
+      "role": "member",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.reauth",
+      "role": "member",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.staff_accept",
+      "role": "anonymous",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.staff_accept",
+      "role": "anonymous",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.onboarding",
+      "role": "onboarding-step-1",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.onboarding",
+      "role": "onboarding-step-1",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.onboarding",
+      "role": "onboarding-step-2",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.onboarding",
+      "role": "onboarding-step-2",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.onboarding",
+      "role": "onboarding-step-3",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.app.onboarding",
+      "role": "onboarding-step-3",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.assessments",
+      "role": "staff-mobile-cards",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.admin.assessments",
+      "role": "staff-mobile-cards",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.academics",
+      "role": "hq-mobile-cards",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.academics",
+      "role": "hq-mobile-cards",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.assessments",
+      "role": "hq-mobile-cards",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.hq.assessments",
+      "role": "hq-mobile-cards",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.mfa_setup",
+      "role": "authenticator-key",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.mfa_setup",
+      "role": "authenticator-key",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.mfa_verify",
+      "role": "challenge-totp",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.mfa_verify",
+      "role": "challenge-totp",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.mfa_verify",
+      "role": "challenge-backup",
+      "theme": "light",
+      "disposition": "rendered template",
+      "serious": []
+    },
+    {
+      "key": "route.auth.mfa_verify",
+      "role": "challenge-backup",
+      "theme": "dark",
+      "disposition": "rendered template",
+      "serious": []
+    }
+  ]
+}

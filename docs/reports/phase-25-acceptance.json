@@ -1,0 +1,1722 @@
+{
+  "date": "2026-12-05",
+  "prompt": "25.4",
+  "phaseStatus": "BLOCKED",
+  "completionGate": "met: PASS or explicit owner BLOCKED per in-scope row",
+  "head": "3bf9151c3bf4adc5bf3759652f371b02678f75d6",
+  "branch": "phase-15-progress",
+  "noCommitPushDeployOrNonlocalDb": true,
+  "changedImplementationFiles": ["perf/run.ts", "perf/README.md"],
+  "globalAcceptance": [
+    {
+      "criterion": "G-01 Server roles and campus boundaries",
+      "status": "PASS",
+      "evidence": "`pnpm test:authz`; `authz-matrix.int.test.ts`, `security.int.test.ts`; generated action/handler/route coverage and negative payload tests."
+    },
+    {
+      "criterion": "G-02 Configurable Mirai verification",
+      "status": "PASS",
+      "evidence": "`activation.int.test.ts`, `activation.spec.ts`: allowed-domain/roster/roll/token rules and rejected-domain privacy. Production domain/sender configuration remains Owner action, not a claim of real institutional delivery."
+    },
+    {
+      "criterion": "G-03 HQ management and cross-campus operations",
+      "status": "PASS",
+      "evidence": "`hq-campuses.spec.ts`, `hq-admins.spec.ts`, `hq-comparison.int.test.ts`, `reports.int.test.ts`: create structures, change grants and compare campuses."
+    },
+    {
+      "criterion": "G-04 Cross-campus isolation for admins/President",
+      "status": "PASS",
+      "evidence": "IDOR action, HTTP and read-payload probes; URL/body/query/direct-handler denial and audits."
+    },
+    {
+      "criterion": "G-05 Profiles, links and work",
+      "status": "PASS",
+      "evidence": "`onboarding.spec.ts`, `profile.int.test.ts`, `work.spec.ts`: completion, optional links, locked-field tampering and persisted submission/review flows."
+    },
+    {
+      "criterion": "G-06 Genuine platform/GitHub data and explicit failure/manual states",
+      "status": "PASS",
+      "evidence": "`codeforces-sync.spec.ts` real link→worker→Updated→503-preservation→canary; fresh real GitHub adapter results for both approved public accounts. Recorded contract tests and synthetic OSS browser fixtures are labelled separately."
+    },
+    {
+      "criterion": "G-07 Rankings, sorting and filters",
+      "status": "PASS",
+      "evidence": "`programming.spec.ts`, `rankings.spec.ts`, `open-source.spec.ts`, ranking/scoring tests: LeetCode default, scope badges, merged-qualifying default, ties and pinned rows."
+    },
+    {
+      "criterion": "G-08 Manual opportunities",
+      "status": "PASS",
+      "evidence": "`opportunities-admin.spec.ts`, `opportunities-student.spec.ts`, integration tests: scoped CRUD, multi-campus visibility, filters/matching/bookmarks and automatic archive. Ingestion is separately deferred."
+    },
+    {
+      "criterion": "G-09 Academics, readiness and snapshots",
+      "status": "PASS",
+      "evidence": "`scoring/engine.test.ts` RDY-GOLD-01 (61.3) and exact category boundaries; academics/assessments/work/config/snapshot browser and DB suites. No formula changed."
+    },
+    {
+      "criterion": "G-10 Full scoped CSV/PDF exports",
+      "status": "PASS",
+      "evidence": "`exports/coverage.test.ts`, `export-completion.int.test.ts`, `export-pdf.int.test.ts`, corresponding browser suites: all registered lists, 237 matching rows, metadata/pagination, filters, scope, CSV injection and requester-only downloads."
+    },
+    {
+      "criterion": "G-11 Safe imports",
+      "status": "PASS",
+      "evidence": "`students-import.spec.ts`, `academic-import.spec.ts`, import integration tests: preview writes no domain rows, all-or-nothing confirmation, cross-campus rejection, blank versus `__CLEAR__`, forbidden academic headers."
+    },
+    {
+      "criterion": "G-12 Public pages disclose no private data",
+      "status": "PASS",
+      "evidence": "Three `security.spec.ts` anonymous crawls; manifest/sitemap/private APIs, seed canaries, public event visibility, speaker consent and fresh CSP nonces."
+    },
+    {
+      "criterion": "G-13 Honest practice boundary",
+      "status": "PASS",
+      "evidence": "`boundaries.spec.ts`, `release.spec.ts`, crawler and ADR-0006: public placeholder and reserved redirects, private member boundaries, no fake IDE/contest controls. The boundary itself is in scope and not deferred."
+    },
+    {
+      "criterion": "G-14 States, responsive UI and accessibility",
+      "status": "BLOCKED",
+      "evidence": "Automated all-template axe, keyboard and four-width evidence is recorded below. Human screen-reader/accessibility sign-off is absent. Owner action: assign a reviewer via OQ-14 and supply signed desktop/390 px NVDA or VoiceOver evidence for the journeys in `docs/qa/keyboard.md` (plan §21.2)."
+    },
+    {
+      "criterion": "G-15 Audit completeness/integrity",
+      "status": "PASS",
+      "evidence": "`audit-completeness.int.test.ts`, AUTHZ and DB privilege tests enumerate audited operations, actor/object/before/after and append-only runtime behavior. Optional audit hash chain remains explicitly outside the mandatory criterion per ADR-0008."
+    },
+    {
+      "criterion": "G-16 Backups and tested restore",
+      "status": "BLOCKED",
+      "evidence": "AC-OPS-01 local restore passed again in 3.146 s. Managed PITR/offsite scheduling and operational ownership are unconfigured. OQ-15: select host/managed PostgreSQL/region and independent backup storage; OQ-14: name backup/on-call owners and confirm RTO 4 h/RPO 15 min, then verify the real provider setup."
+    },
+    {
+      "criterion": "G-17 Documented build/runtime and checks",
+      "status": "PASS",
+      "evidence": "Fresh CHECKS, AUTHZ/IDOR, export coverage, full desktop/mobile/production E2E/crawler and k6; production runtime prerequisites from 25.2/25.3. No deployment or production acceptance is implied."
+    }
+  ],
+  "deferred": [
+    "Practice product except implemented placeholder/public events/privacy boundary (prompts section 12)",
+    "Automated opportunity ingestion only (prompts section 13)"
+  ],
+  "launchChecklist": [
+    {
+      "item": 1,
+      "criterion": "OQ-01/02/03/15/22/24 resolved",
+      "status": "Owner action",
+      "actionOrEvidence": "Record approved production email domains, roster/roll/email activation policy and official campus names, roster counts/formats/labels, hosting/PG/region/budget, sender/provider/DNS, and legal/retention decisions. OQ-02/OQ-03 remain unresolved from earlier phases; local defaults are not owner approval."
+    },
+    {
+      "item": 2,
+      "criterion": "Production domains and SPF/DKIM/DMARC",
+      "status": "Owner action",
+      "actionOrEvidence": "OQ-01/OQ-15/OQ-22: configure the approved application domain/TLS and sending domain; verify all three DNS mechanisms and an institutional delivery test."
+    },
+    {
+      "item": 3,
+      "criterion": "Production campus/session/batch/section/year map",
+      "status": "Owner action",
+      "actionOrEvidence": "OQ-02/OQ-03: approve official names and structure, then authorize creation and review the production year map. DEMO campuses are not production records."
+    },
+    {
+      "item": 4,
+      "criterion": "Every campus roster and real activation email",
+      "status": "Owner action",
+      "actionOrEvidence": "OQ-03/OQ-22: provide approved rosters, review each dry-run report, authorize imports and verify receipt in real institutional inboxes."
+    },
+    {
+      "item": 5,
+      "criterion": "HQ TOTP, campus assignments and accepted invites",
+      "status": "Owner action",
+      "actionOrEvidence": "OQ-14 and HQ: nominate actual operators, authorize production bootstrap, enroll TOTP, assign reviewed grants and verify accepted staff invitations. Local fixture accounts are not production staff."
+    },
+    {
+      "item": 6,
+      "criterion": "Scoring v1, assessment types and OSS policy",
+      "status": "Owner action",
+      "actionOrEvidence": "HQ must review/activate the approved production scoring and OSS policy and verify nine assessment types after bootstrap. Local golden tests and bootstrap evidence do not constitute HQ approval."
+    },
+    {
+      "item": 7,
+      "criterion": "100% authz matrix",
+      "status": "PASS",
+      "actionOrEvidence": "Fresh generated AUTHZ evidence below."
+    },
+    {
+      "item": 8,
+      "criterion": "External tenancy/IDOR/auth pen-test",
+      "status": "Owner action",
+      "actionOrEvidence": "OQ-14/security owner: commission an authorized independent test of the selected staging deployment, provide its report and close/retest findings. Internal negative tests are not an external pen-test."
+    },
+    {
+      "item": 9,
+      "criterion": "Security headers, no defaults, secret manager",
+      "status": "Owner action",
+      "actionOrEvidence": "OQ-15: configure trusted ingress/TLS and secret storage, replace every disposable credential, verify deployed CSP/HSTS/security headers and secret access. Local header/nonce/validation tests are evidence only for the implementation."
+    },
+    {
+      "item": 10,
+      "criterion": "Anonymous privacy crawl",
+      "status": "PASS",
+      "actionOrEvidence": "Fresh desktop/mobile/production crawlers; repeat against the authorized hosted URL before launch."
+    },
+    {
+      "item": 11,
+      "criterion": "Published legally reviewed privacy/terms",
+      "status": "Owner action",
+      "actionOrEvidence": "OQ-24: supply approved privacy, terms, help/about, consent, retention and alumni text; then replace drafts and remove banners. Banners remain in place."
+    },
+    {
+      "item": 12,
+      "criterion": "Runner isolation/version if 5b ships",
+      "status": "DEFERRED",
+      "actionOrEvidence": "prompts.md §12: no runner is deployed or claimed accepted."
+    },
+    {
+      "item": 13,
+      "criterion": "PITR, nightly backup and restore within RTO",
+      "status": "Owner action",
+      "actionOrEvidence": "OQ-15/OQ-14: configure managed PITR ≥7 days (prefer 30), separate encrypted backup storage and schedule/alerts; confirm targets and repeat at representative scale. Local encrypted restore passed in 3.146 s; it does not prove a 15-minute production RPO."
+    },
+    {
+      "item": 14,
+      "criterion": "Live Sentry, uptime, jobs and canaries",
+      "status": "Owner action",
+      "actionOrEvidence": "Configure SENTRY_DSN plus release/source-map credentials outside Git, verify remote symbolication/alerts, one-minute external uptime checks, job-failure routing and deployed adapter canaries. Local collector and live public API checks are not hosted monitoring."
+    },
+    {
+      "item": 15,
+      "criterion": "Load-test targets",
+      "status": "PASS",
+      "actionOrEvidence": "Fresh local k6: 50 rps/1,000 students and five full 10,000-row CSVs. Confirm equivalent staging configuration once OQ-15 is resolved."
+    },
+    {
+      "item": 16,
+      "criterion": "Published runbooks and named on-call",
+      "status": "Owner action",
+      "actionOrEvidence": "OQ-14: name operations/backup/snapshot owners and escalation contacts, publish `docs/ops/` to the operator workspace and rehearse it against the selected host."
+    },
+    {
+      "item": 17,
+      "criterion": "All in-scope ACs green on staging at scale",
+      "status": "Owner action",
+      "actionOrEvidence": "OQ-15 plus explicit staging deployment instruction: provision an isolated environment and rerun this matrix with representative synthetic volumes. Current evidence is local."
+    },
+    {
+      "item": 18,
+      "criterion": "Practice launch content/OQ-09 originality",
+      "status": "DEFERRED",
+      "actionOrEvidence": "prompts.md §12; only the honest placeholder ships in current scope."
+    },
+    {
+      "item": 19,
+      "criterion": "Manual/automated accessibility and responsive sign-off",
+      "status": "Owner action",
+      "actionOrEvidence": "Owner-appointed accessibility reviewer (OQ-14): complete screen-reader/manual review and sign off the four-width artifacts; automated axe/keyboard evidence cannot supply that human sign-off."
+    },
+    {
+      "item": 20,
+      "criterion": "HQ/admin/student pilot UAT and feedback triage",
+      "status": "Owner action",
+      "actionOrEvidence": "HQ/OQ-14: nominate pilot actors, schedule approved staging journeys, record outcomes and triage/fix feedback with acceptance sign-off. Agent-driven E2E is not human UAT."
+    }
+  ],
+  "checks": {
+    "finalPassed": true,
+    "files": 140,
+    "tests": 1412,
+    "seconds": 246.96
+  },
+  "authorization": {
+    "actions": [
+      {
+        "key": "scoring.config_preview_status",
+        "covered": true
+      },
+      {
+        "key": "scoring.config_preview_all",
+        "covered": true
+      },
+      {
+        "key": "scoring.config_preview",
+        "covered": true
+      },
+      {
+        "key": "scoring.config_duplicate",
+        "covered": true
+      },
+      {
+        "key": "scoring.config_save",
+        "covered": true
+      },
+      {
+        "key": "scoring.config_activate",
+        "covered": true
+      },
+      {
+        "key": "academic.grid.save",
+        "covered": true
+      },
+      {
+        "key": "academic.history",
+        "covered": true
+      },
+      {
+        "key": "event.create",
+        "covered": true
+      },
+      {
+        "key": "event.update",
+        "covered": true
+      },
+      {
+        "key": "event.delete",
+        "covered": true
+      },
+      {
+        "key": "notification.read",
+        "covered": true
+      },
+      {
+        "key": "work.create",
+        "covered": true
+      },
+      {
+        "key": "work.submit",
+        "covered": true
+      },
+      {
+        "key": "work.withdraw",
+        "covered": true
+      },
+      {
+        "key": "work.delete",
+        "covered": true
+      },
+      {
+        "key": "work.edit",
+        "covered": true
+      },
+      {
+        "key": "work.request_correction",
+        "covered": true
+      },
+      {
+        "key": "work.review",
+        "covered": true
+      },
+      {
+        "key": "import.academic.preview",
+        "covered": true
+      },
+      {
+        "key": "import.academic.apply",
+        "covered": true
+      },
+      {
+        "key": "assessment.grid.save",
+        "covered": true
+      },
+      {
+        "key": "assessment.configure",
+        "covered": true
+      },
+      {
+        "key": "import.assessment.preview",
+        "covered": true
+      },
+      {
+        "key": "import.assessment.apply",
+        "covered": true
+      },
+      {
+        "key": "role.assign_student",
+        "covered": true
+      },
+      {
+        "key": "role.invite_staff",
+        "covered": true
+      },
+      {
+        "key": "role.revoke",
+        "covered": true
+      },
+      {
+        "key": "role.title_change",
+        "covered": true
+      },
+      {
+        "key": "campus.create",
+        "covered": true
+      },
+      {
+        "key": "campus.update",
+        "covered": true
+      },
+      {
+        "key": "campus.activate",
+        "covered": true
+      },
+      {
+        "key": "campus.deactivate",
+        "covered": true
+      },
+      {
+        "key": "campus.archive",
+        "covered": true
+      },
+      {
+        "key": "campus.restore",
+        "covered": true
+      },
+      {
+        "key": "session.create",
+        "covered": true
+      },
+      {
+        "key": "session.update",
+        "covered": true
+      },
+      {
+        "key": "session.set_current",
+        "covered": true
+      },
+      {
+        "key": "batch.create",
+        "covered": true
+      },
+      {
+        "key": "batch.update",
+        "covered": true
+      },
+      {
+        "key": "batch.year_set",
+        "covered": true
+      },
+      {
+        "key": "section.create",
+        "covered": true
+      },
+      {
+        "key": "section.rename",
+        "covered": true
+      },
+      {
+        "key": "section.delete",
+        "covered": true
+      },
+      {
+        "key": "settings.domain_add",
+        "covered": true
+      },
+      {
+        "key": "settings.domain_set_active",
+        "covered": true
+      },
+      {
+        "key": "settings.update_access",
+        "covered": true
+      },
+      {
+        "key": "settings.update_staleness",
+        "covered": true
+      },
+      {
+        "key": "settings.update_rate_limits",
+        "covered": true
+      },
+      {
+        "key": "settings.update_security",
+        "covered": true
+      },
+      {
+        "key": "settings.update_privacy",
+        "covered": true
+      },
+      {
+        "key": "auth.staff_invite_accept",
+        "covered": true
+      },
+      {
+        "key": "club.create",
+        "covered": true
+      },
+      {
+        "key": "club.update",
+        "covered": true
+      },
+      {
+        "key": "club.delete",
+        "covered": true
+      },
+      {
+        "key": "club.join",
+        "covered": true
+      },
+      {
+        "key": "club.leave",
+        "covered": true
+      },
+      {
+        "key": "landing_card.create",
+        "covered": true
+      },
+      {
+        "key": "landing_card.update",
+        "covered": true
+      },
+      {
+        "key": "landing_card.delete",
+        "covered": true
+      },
+      {
+        "key": "codeforces.resync_own",
+        "covered": true
+      },
+      {
+        "key": "codeforces.resync_student",
+        "covered": true
+      },
+      {
+        "key": "external_account.verify",
+        "covered": true
+      },
+      {
+        "key": "external_account.unlink",
+        "covered": true
+      },
+      {
+        "key": "github.verify_start",
+        "covered": true
+      },
+      {
+        "key": "pr.disqualify",
+        "covered": true
+      },
+      {
+        "key": "oss.policy_activate",
+        "covered": true
+      },
+      {
+        "key": "github.resync",
+        "covered": true
+      },
+      {
+        "key": "handle.link",
+        "covered": true
+      },
+      {
+        "key": "handle.unlink",
+        "covered": true
+      },
+      {
+        "key": "student.handle_correct",
+        "covered": true
+      },
+      {
+        "key": "handle.conflict_resolve",
+        "covered": true
+      },
+      {
+        "key": "import.dry_run",
+        "covered": true
+      },
+      {
+        "key": "import.apply",
+        "covered": true
+      },
+      {
+        "key": "import.activation_send",
+        "covered": true
+      },
+      {
+        "key": "jobs.retry",
+        "covered": true
+      },
+      {
+        "key": "onboarding.save_required",
+        "covered": true
+      },
+      {
+        "key": "onboarding.save_optional",
+        "covered": true
+      },
+      {
+        "key": "onboarding.finish",
+        "covered": true
+      },
+      {
+        "key": "profile.save",
+        "covered": true
+      },
+      {
+        "key": "profile.regenerate_slug",
+        "covered": true
+      },
+      {
+        "key": "opportunity.bookmark",
+        "covered": true
+      },
+      {
+        "key": "opportunity.create",
+        "covered": true
+      },
+      {
+        "key": "opportunity.update",
+        "covered": true
+      },
+      {
+        "key": "opportunity.status",
+        "covered": true
+      },
+      {
+        "key": "opportunity.delete",
+        "covered": true
+      },
+      {
+        "key": "snapshot.create",
+        "covered": true
+      },
+      {
+        "key": "snapshot.hide",
+        "covered": true
+      },
+      {
+        "key": "student.create",
+        "covered": true
+      },
+      {
+        "key": "student.update",
+        "covered": true
+      },
+      {
+        "key": "student.deactivate",
+        "covered": true
+      },
+      {
+        "key": "student.reactivate",
+        "covered": true
+      },
+      {
+        "key": "student.resend_activation",
+        "covered": true
+      },
+      {
+        "key": "student.transfer",
+        "covered": true
+      },
+      {
+        "key": "manual_stats.submit",
+        "covered": true
+      },
+      {
+        "key": "manual_stats.review",
+        "covered": true
+      },
+      {
+        "key": "auth.session_revoke",
+        "covered": true
+      },
+      {
+        "key": "auth.sessions_revoke_all",
+        "covered": true
+      },
+      {
+        "key": "auth.password_change",
+        "covered": true
+      },
+      {
+        "key": "auth.activation_request",
+        "covered": true
+      },
+      {
+        "key": "auth.activation_verify",
+        "covered": true
+      },
+      {
+        "key": "auth.login",
+        "covered": true
+      },
+      {
+        "key": "auth.logout",
+        "covered": true
+      },
+      {
+        "key": "auth.forgot_password",
+        "covered": true
+      },
+      {
+        "key": "auth.reset_password",
+        "covered": true
+      },
+      {
+        "key": "auth.set_password",
+        "covered": true
+      },
+      {
+        "key": "auth.mfa_enable",
+        "covered": true
+      },
+      {
+        "key": "auth.mfa_verify_setup",
+        "covered": true
+      },
+      {
+        "key": "auth.mfa_verify_login",
+        "covered": true
+      },
+      {
+        "key": "auth.reauth",
+        "covered": true
+      }
+    ],
+    "handlers": [
+      {
+        "key": "api.exports.pdf",
+        "covered": true
+      },
+      {
+        "key": "api.exports.status",
+        "covered": true
+      },
+      {
+        "key": "api.exports.download",
+        "covered": true
+      },
+      {
+        "key": "api.exports.notices",
+        "covered": true
+      },
+      {
+        "key": "api.exports.options",
+        "covered": true
+      },
+      {
+        "key": "api.exports.csv",
+        "covered": true
+      },
+      {
+        "key": "api.imports.report",
+        "covered": true
+      },
+      {
+        "key": "api.me.get",
+        "covered": true
+      },
+      {
+        "key": "api.exports.own",
+        "covered": true
+      },
+      {
+        "key": "api.github.callback",
+        "covered": true
+      }
+    ],
+    "routes": [
+      {
+        "key": "api.exports.options",
+        "pattern": "/api/v1/exports/[list]/options",
+        "covered": true
+      },
+      {
+        "key": "api.exports.own",
+        "pattern": "/api/v1/me/export",
+        "covered": true
+      },
+      {
+        "key": "api.exports.pdf",
+        "pattern": "/api/v1/exports/[list]/pdf",
+        "covered": true
+      },
+      {
+        "key": "api.exports.status",
+        "pattern": "/api/v1/exports/status/[id]",
+        "covered": true
+      },
+      {
+        "key": "api.exports.download",
+        "pattern": "/api/v1/exports/download/[id]",
+        "covered": true
+      },
+      {
+        "key": "api.exports.notices",
+        "pattern": "/api/v1/exports/notifications",
+        "covered": true
+      },
+      {
+        "key": "route.hq.reports",
+        "pattern": "/hq/reports",
+        "covered": true
+      },
+      {
+        "key": "route.hq.report",
+        "pattern": "/hq/reports/[key]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.reports",
+        "pattern": "/admin/reports",
+        "covered": true
+      },
+      {
+        "key": "route.admin.report",
+        "pattern": "/admin/reports/[key]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.followup",
+        "pattern": "/admin/followup",
+        "covered": true
+      },
+      {
+        "key": "route.admin.team",
+        "pattern": "/admin/team",
+        "covered": true
+      },
+      {
+        "key": "route.admin.activity",
+        "pattern": "/admin/activity",
+        "covered": true
+      },
+      {
+        "key": "route.hq.audit",
+        "pattern": "/hq/audit",
+        "covered": true
+      },
+      {
+        "key": "route.app.opportunities",
+        "pattern": "/app/opportunities",
+        "covered": true
+      },
+      {
+        "key": "route.app.opportunities_item",
+        "pattern": "/app/opportunities/item/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.app.opportunities_saved",
+        "pattern": "/app/opportunities/saved",
+        "covered": true
+      },
+      {
+        "key": "route.app.opportunities_category",
+        "pattern": "/app/opportunities/[category]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.opportunities",
+        "pattern": "/admin/opportunities",
+        "covered": true
+      },
+      {
+        "key": "route.admin.opportunities_new",
+        "pattern": "/admin/opportunities/new",
+        "covered": true
+      },
+      {
+        "key": "route.admin.opportunities_detail",
+        "pattern": "/admin/opportunities/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.opportunities",
+        "pattern": "/hq/opportunities",
+        "covered": true
+      },
+      {
+        "key": "route.hq.opportunities_new",
+        "pattern": "/hq/opportunities/new",
+        "covered": true
+      },
+      {
+        "key": "route.hq.opportunities_detail",
+        "pattern": "/hq/opportunities/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.app.events",
+        "pattern": "/app/events",
+        "covered": true
+      },
+      {
+        "key": "route.admin.events",
+        "pattern": "/admin/events",
+        "covered": true
+      },
+      {
+        "key": "route.admin.events_new",
+        "pattern": "/admin/events/new",
+        "covered": true
+      },
+      {
+        "key": "route.admin.events_detail",
+        "pattern": "/admin/events/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.events",
+        "pattern": "/hq/events",
+        "covered": true
+      },
+      {
+        "key": "route.hq.events_new",
+        "pattern": "/hq/events/new",
+        "covered": true
+      },
+      {
+        "key": "route.hq.events_detail",
+        "pattern": "/hq/events/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.app.clubs",
+        "pattern": "/app/clubs",
+        "covered": true
+      },
+      {
+        "key": "route.app.club_detail",
+        "pattern": "/app/clubs/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.clubs",
+        "pattern": "/admin/clubs",
+        "covered": true
+      },
+      {
+        "key": "route.admin.clubs_new",
+        "pattern": "/admin/clubs/new",
+        "covered": true
+      },
+      {
+        "key": "route.admin.clubs_detail",
+        "pattern": "/admin/clubs/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.clubs",
+        "pattern": "/hq/clubs",
+        "covered": true
+      },
+      {
+        "key": "route.hq.clubs_new",
+        "pattern": "/hq/clubs/new",
+        "covered": true
+      },
+      {
+        "key": "route.hq.clubs_detail",
+        "pattern": "/hq/clubs/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.readiness",
+        "pattern": "/hq/readiness",
+        "covered": true
+      },
+      {
+        "key": "route.admin.readiness",
+        "pattern": "/admin/readiness",
+        "covered": true
+      },
+      {
+        "key": "route.hq.readiness_snapshots",
+        "pattern": "/hq/readiness/snapshots",
+        "covered": true
+      },
+      {
+        "key": "route.hq.readiness_config",
+        "pattern": "/hq/readiness/config",
+        "covered": true
+      },
+      {
+        "key": "route.admin.readiness_config",
+        "pattern": "/admin/readiness/config",
+        "covered": true
+      },
+      {
+        "key": "route.hq.assessments",
+        "pattern": "/hq/assessments",
+        "covered": true
+      },
+      {
+        "key": "route.admin.assessments",
+        "pattern": "/admin/assessments",
+        "covered": true
+      },
+      {
+        "key": "route.hq.academics.import",
+        "pattern": "/hq/academics/import",
+        "covered": true
+      },
+      {
+        "key": "route.hq.academics",
+        "pattern": "/hq/academics",
+        "covered": true
+      },
+      {
+        "key": "route.admin.rankings",
+        "pattern": "/admin/rankings/[platform]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.rankings",
+        "pattern": "/hq/rankings/[platform]",
+        "covered": true
+      },
+      {
+        "key": "route.app.programming",
+        "pattern": "/app/programming",
+        "covered": true
+      },
+      {
+        "key": "route.app.programming_platform",
+        "pattern": "/app/programming/[platform]",
+        "covered": true
+      },
+      {
+        "key": "route.app.oss",
+        "pattern": "/app/open-source",
+        "covered": true
+      },
+      {
+        "key": "route.app.oss_detail",
+        "pattern": "/app/open-source/[handle]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.oss",
+        "pattern": "/admin/open-source",
+        "covered": true
+      },
+      {
+        "key": "route.admin.oss_detail",
+        "pattern": "/admin/open-source/[handle]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.oss",
+        "pattern": "/hq/open-source",
+        "covered": true
+      },
+      {
+        "key": "route.hq.oss_detail",
+        "pattern": "/hq/open-source/[handle]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.oss_policy",
+        "pattern": "/hq/settings/oss",
+        "covered": true
+      },
+      {
+        "key": "api.github.callback",
+        "pattern": "/api/v1/integrations/github/callback",
+        "covered": true
+      },
+      {
+        "key": "route.public.home",
+        "pattern": "/",
+        "covered": true
+      },
+      {
+        "key": "route.public.campus",
+        "pattern": "/campuses/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.public.practice",
+        "pattern": "/practice",
+        "covered": true
+      },
+      {
+        "key": "route.public.events",
+        "pattern": "/events",
+        "covered": true
+      },
+      {
+        "key": "route.public.event_detail",
+        "pattern": "/events/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.public.about",
+        "pattern": "/about",
+        "covered": true
+      },
+      {
+        "key": "route.public.help",
+        "pattern": "/help",
+        "covered": true
+      },
+      {
+        "key": "route.public.privacy",
+        "pattern": "/privacy",
+        "covered": true
+      },
+      {
+        "key": "route.public.terms",
+        "pattern": "/terms",
+        "covered": true
+      },
+      {
+        "key": "route.auth.activate",
+        "pattern": "/activate",
+        "covered": true
+      },
+      {
+        "key": "route.auth.activate_verify",
+        "pattern": "/activate/verify",
+        "covered": true
+      },
+      {
+        "key": "route.auth.login",
+        "pattern": "/login",
+        "covered": true
+      },
+      {
+        "key": "route.auth.forgot_password",
+        "pattern": "/forgot-password",
+        "covered": true
+      },
+      {
+        "key": "route.auth.reset_password",
+        "pattern": "/reset-password",
+        "covered": true
+      },
+      {
+        "key": "route.auth.set_password",
+        "pattern": "/set-password",
+        "covered": true
+      },
+      {
+        "key": "route.auth.mfa_setup",
+        "pattern": "/mfa/setup",
+        "covered": true
+      },
+      {
+        "key": "route.auth.mfa_verify",
+        "pattern": "/mfa/verify",
+        "covered": true
+      },
+      {
+        "key": "route.auth.reauth",
+        "pattern": "/reauth",
+        "covered": true
+      },
+      {
+        "key": "route.auth.staff_accept",
+        "pattern": "/staff/accept",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_subpath",
+        "pattern": "/practice/*",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_ide",
+        "pattern": "/ide",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_ide_subpath",
+        "pattern": "/ide/*",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_mock_tests",
+        "pattern": "/mock-tests*",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_contests",
+        "pattern": "/contests*",
+        "covered": true
+      },
+      {
+        "key": "route.practice.reserved_learn",
+        "pattern": "/learn*",
+        "covered": true
+      },
+      {
+        "key": "route.zone.app",
+        "pattern": "/app",
+        "covered": true
+      },
+      {
+        "key": "route.app.onboarding",
+        "pattern": "/app/onboarding",
+        "covered": true
+      },
+      {
+        "key": "route.app.settings",
+        "pattern": "/app/me/settings",
+        "covered": true
+      },
+      {
+        "key": "route.app.profile",
+        "pattern": "/app/me/profile",
+        "covered": true
+      },
+      {
+        "key": "route.app.students",
+        "pattern": "/app/students",
+        "covered": true
+      },
+      {
+        "key": "route.app.student_profile",
+        "pattern": "/app/students/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.app.student_profile_modal",
+        "pattern": "/app/students/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.app.modal_dismiss",
+        "pattern": "/app/[...catchAll]",
+        "covered": true
+      },
+      {
+        "key": "route.app.readiness",
+        "pattern": "/app/me/readiness",
+        "covered": true
+      },
+      {
+        "key": "route.app.work",
+        "pattern": "/app/me/work",
+        "covered": true
+      },
+      {
+        "key": "route.app.work.new",
+        "pattern": "/app/me/work/new",
+        "covered": true
+      },
+      {
+        "key": "route.app.work.detail",
+        "pattern": "/app/me/work/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.zone.admin",
+        "pattern": "/admin",
+        "covered": true
+      },
+      {
+        "key": "route.admin.students",
+        "pattern": "/admin/students",
+        "covered": true
+      },
+      {
+        "key": "route.admin.students_new",
+        "pattern": "/admin/students/new",
+        "covered": true
+      },
+      {
+        "key": "route.admin.student_detail",
+        "pattern": "/admin/students/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.admin.students_import",
+        "pattern": "/admin/students/import",
+        "covered": true
+      },
+      {
+        "key": "route.admin.import_job",
+        "pattern": "/admin/imports/[jobId]",
+        "covered": true
+      },
+      {
+        "key": "route.zone.hq",
+        "pattern": "/hq",
+        "covered": true
+      },
+      {
+        "key": "route.hq.campus_overview",
+        "pattern": "/hq/campus-overview",
+        "covered": true
+      },
+      {
+        "key": "route.hq.campuses",
+        "pattern": "/hq/campuses",
+        "covered": true
+      },
+      {
+        "key": "route.hq.campus",
+        "pattern": "/hq/campuses/[slug]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.admins",
+        "pattern": "/hq/admins",
+        "covered": true
+      },
+      {
+        "key": "route.hq.students",
+        "pattern": "/hq/students",
+        "covered": true
+      },
+      {
+        "key": "route.hq.students_new",
+        "pattern": "/hq/students/new",
+        "covered": true
+      },
+      {
+        "key": "route.hq.student_detail",
+        "pattern": "/hq/students/[id]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.students_import",
+        "pattern": "/hq/students/import",
+        "covered": true
+      },
+      {
+        "key": "route.hq.import_job",
+        "pattern": "/hq/imports/[jobId]",
+        "covered": true
+      },
+      {
+        "key": "route.hq.jobs",
+        "pattern": "/hq/jobs",
+        "covered": true
+      },
+      {
+        "key": "route.hq.settings",
+        "pattern": "/hq/settings",
+        "covered": true
+      },
+      {
+        "key": "route.hq.settings_landing",
+        "pattern": "/hq/settings/landing",
+        "covered": true
+      },
+      {
+        "key": "route.hq.settings_privacy",
+        "pattern": "/hq/settings/privacy",
+        "covered": true
+      },
+      {
+        "key": "route.admin.verification",
+        "pattern": "/admin/verification",
+        "covered": true
+      },
+      {
+        "key": "route.hq.verification",
+        "pattern": "/hq/verification",
+        "covered": true
+      },
+      {
+        "key": "route.app.notifications",
+        "pattern": "/app/notifications",
+        "covered": true
+      },
+      {
+        "key": "route.api.ready",
+        "pattern": "/api/ready",
+        "covered": true
+      },
+      {
+        "key": "route.api.health",
+        "pattern": "/api/health",
+        "covered": true
+      },
+      {
+        "key": "route.api.auth",
+        "pattern": "/api/auth/[...all]",
+        "covered": true
+      },
+      {
+        "key": "api.me.get",
+        "pattern": "/api/v1/me",
+        "covered": true
+      },
+      {
+        "key": "api.imports.report",
+        "pattern": "/api/v1/imports/[jobId]/report",
+        "covered": true
+      },
+      {
+        "key": "api.exports.csv",
+        "pattern": "/api/v1/exports/[list]",
+        "covered": true
+      }
+    ],
+    "matrixRows": 236,
+    "missing": []
+  },
+  "idor": {
+    "actions": 72,
+    "denials": 435,
+    "httpCases": 25,
+    "scopedReadCases": 19,
+    "payloadCases": 99,
+    "payloadEndpoints": 11,
+    "payloadActors": 9
+  },
+  "audit": {
+    "registered": 99,
+    "checked": 99,
+    "missing": []
+  },
+  "exports": {
+    "files": 3,
+    "tests": 51
+  },
+  "browser": {
+    "startTime": "2026-12-04T22:00:14.127Z",
+    "duration": 1206775.569,
+    "expected": 187,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "accessibility": {
+    "templates": 107,
+    "scans": 330,
+    "seriousOrCritical": 0,
+    "links": 657,
+    "screenshots": 52,
+    "humanSignoff": false
+  },
+  "crawlers": [
+    {
+      "artifact": ".next/phase25-4-evidence/e2e-results/security-anonymous-manifes-8de45-ction-CSP-uses-fresh-nonces-desktop-chromium/crawler.json",
+      "publicPaths": [
+        "/",
+        "/about",
+        "/activate",
+        "/activate/verify",
+        "/campuses/bangalore",
+        "/campuses/ghaziabad",
+        "/campuses/jaipur",
+        "/contests",
+        "/events",
+        "/events/demo-crawler-90433374",
+        "/forgot-password",
+        "/help",
+        "/ide",
+        "/ide/python",
+        "/learn/diagrams/tcp",
+        "/login",
+        "/mfa/setup",
+        "/mfa/verify",
+        "/mock-tests",
+        "/practice",
+        "/practice/dsa",
+        "/privacy",
+        "/reauth",
+        "/reset-password",
+        "/set-password",
+        "/staff/accept",
+        "/terms"
+      ],
+      "privateRoutes": 88,
+      "studentCanaries": 300,
+      "nonceVerified": true
+    },
+    {
+      "artifact": ".next/phase25-4-evidence/e2e-results/security-anonymous-manifes-8de45-ction-CSP-uses-fresh-nonces-mobile-390/crawler.json",
+      "publicPaths": [
+        "/",
+        "/about",
+        "/activate",
+        "/activate/verify",
+        "/campuses/bangalore",
+        "/campuses/ghaziabad",
+        "/campuses/jaipur",
+        "/contests",
+        "/events",
+        "/events/demo-crawler-0a935a35",
+        "/forgot-password",
+        "/help",
+        "/ide",
+        "/ide/python",
+        "/learn/diagrams/tcp",
+        "/login",
+        "/mfa/setup",
+        "/mfa/verify",
+        "/mock-tests",
+        "/practice",
+        "/practice/dsa",
+        "/privacy",
+        "/reauth",
+        "/reset-password",
+        "/set-password",
+        "/staff/accept",
+        "/terms"
+      ],
+      "privateRoutes": 88,
+      "studentCanaries": 300,
+      "nonceVerified": true
+    },
+    {
+      "artifact": ".next/phase25-4-evidence/e2e-results/security-anonymous-manifes-8de45-ction-CSP-uses-fresh-nonces-production/crawler.json",
+      "publicPaths": [
+        "/",
+        "/about",
+        "/activate",
+        "/activate/verify",
+        "/campuses/bangalore",
+        "/campuses/ghaziabad",
+        "/campuses/jaipur",
+        "/contests",
+        "/events",
+        "/events/demo-crawler-98df3e77",
+        "/forgot-password",
+        "/help",
+        "/ide",
+        "/ide/python",
+        "/learn/diagrams/tcp",
+        "/login",
+        "/mfa/setup",
+        "/mfa/verify",
+        "/mock-tests",
+        "/practice",
+        "/practice/dsa",
+        "/privacy",
+        "/reauth",
+        "/reset-password",
+        "/set-password",
+        "/staff/accept",
+        "/terms"
+      ],
+      "privateRoutes": 88,
+      "studentCanaries": 300,
+      "nonceVerified": true
+    }
+  ],
+  "liveGithub": {
+    "source": "real GitHub API; approved public accounts; no fixture substitution",
+    "results": [
+      {
+        "account": "rishav-raj-genx",
+        "observedAt": "2026-12-04T21:51:51.000Z",
+        "status": "PASS",
+        "pullRequests": 90,
+        "contributions365d": 945
+      },
+      {
+        "account": "Divyanshgupta2580",
+        "observedAt": "2026-12-04T21:51:57.000Z",
+        "status": "PASS",
+        "pullRequests": 76,
+        "contributions365d": 919
+      }
+    ]
+  },
+  "liveCodeforces": [
+    {
+      "evidence": "live_codeforces_trace",
+      "project": "desktop-chromium",
+      "handle": "MikeMirzayanov",
+      "solvedTotal": 48,
+      "contestsCount": 0,
+      "rating": null,
+      "lastSuccessAt": "2026-12-04T22:03:09.658Z",
+      "preservedOn503": true,
+      "canaryHealthy": true
+    },
+    {
+      "evidence": "live_codeforces_trace",
+      "project": "mobile-390",
+      "handle": "MikeMirzayanov",
+      "solvedTotal": 48,
+      "contestsCount": 0,
+      "rating": null,
+      "lastSuccessAt": "2026-12-04T22:09:56.848Z",
+      "preservedOn503": true,
+      "canaryHealthy": true
+    }
+  ],
+  "restoreDrill": {
+    "date": "2026-12-04T21:50:37.212Z",
+    "status": "passed",
+    "source": "local disposable dev DB",
+    "destination": "fresh isolated PostgreSQL 17 container / campus_msot_restore_test",
+    "tables": 80,
+    "counts": {
+      "drizzle.__drizzle_migrations": 40,
+      "pgboss.bam": 0,
+      "pgboss.instance": 1,
+      "pgboss.job": 0,
+      "pgboss.job_common": 0,
+      "pgboss.job_dependency": 0,
+      "pgboss.queue": 21,
+      "pgboss.queue_stats": 0,
+      "pgboss.queue_stats_20261204": 0,
+      "pgboss.queue_stats_20261205": 0,
+      "pgboss.schedule": 11,
+      "pgboss.subscription": 0,
+      "pgboss.version": 1,
+      "pgboss.warning": 0,
+      "public.academic_profile": 0,
+      "public.academic_session": 1,
+      "public.account": 0,
+      "public.achievement": 0,
+      "public.activation_token": 0,
+      "public.adapter_health": 2,
+      "public.allowed_email_domain": 2,
+      "public.assessment_score": 0,
+      "public.assessment_type": 9,
+      "public.audit_log": 0,
+      "public.batch": 5,
+      "public.batch_session_year": 5,
+      "public.campus": 3,
+      "public.certificate": 0,
+      "public.club": 12,
+      "public.club_membership": 0,
+      "public.codeforces_cursor": 0,
+      "public.coding_metrics_current": 0,
+      "public.coding_metrics_history": 0,
+      "public.enrolment": 300,
+      "public.event": 0,
+      "public.export_job": 0,
+      "public.external_account": 70,
+      "public.field_visibility_override": 0,
+      "public.gh_owner": 0,
+      "public.gh_pull_request": 0,
+      "public.gh_repository": 0,
+      "public.github_activity_current": 0,
+      "public.github_oauth_state": 0,
+      "public.hackathon_entry": 0,
+      "public.handle_conflict": 0,
+      "public.import_job": 0,
+      "public.import_job_row": 0,
+      "public.internal_assessment": 0,
+      "public.landing_card": 0,
+      "public.manual_stat_submission": 0,
+      "public.notification": 0,
+      "public.opportunity": 0,
+      "public.opportunity_bookmark": 0,
+      "public.opportunity_target_campus": 0,
+      "public.oss_evidence": 0,
+      "public.oss_metrics_current": 0,
+      "public.oss_policy_version": 1,
+      "public.oss_program": 0,
+      "public.platform_sync_state": 0,
+      "public.program": 1,
+      "public.project": 0,
+      "public.provider_request_clock": 0,
+      "public.rate_limit_bucket": 0,
+      "public.readiness_score_current": 0,
+      "public.readiness_snapshot": 0,
+      "public.readiness_snapshot_row": 0,
+      "public.role_assignment": 0,
+      "public.scoring_config_version": 1,
+      "public.section": 10,
+      "public.semester_result": 0,
+      "public.session": 0,
+      "public.student": 300,
+      "public.student_profile": 300,
+      "public.system_setting": 14,
+      "public.two_factor": 0,
+      "public.user": 0,
+      "public.verification": 0,
+      "public.work_item": 0,
+      "public.work_review": 0,
+      "public.worker_heartbeat": 1
+    },
+    "samples": {
+      "campus": {
+        "rows": 3,
+        "sha256": "c7ac95b9d6eea0f9d788273d738ab9ed3ee634a8e3f00baf23965cf95d919775"
+      },
+      "student": {
+        "rows": 5,
+        "sha256": "ab8eb8add90d9c7c3da0247bbb9062d287afd5fb4fd517b9564039195ab2dde5"
+      },
+      "academic_session": {
+        "rows": 1,
+        "sha256": "708409e869ddc2b7f0d3736843ae581ef408ffbe8c8c1ba0dc1cf6ee7551c0ff"
+      },
+      "scoring_config_version": {
+        "rows": 1,
+        "sha256": "1bc8151350833721eef2536b8aa4592aeeb9e0a4690956b4eb64a34e7b83b291"
+      }
+    },
+    "backup": {
+      "bytes": 348245,
+      "sha256": "b364a086613ba4dd1caa6510502eb44cd2b96d9e8cddbf71502924f16043544f",
+      "encrypted": "age",
+      "plaintextOnDisk": false
+    },
+    "timingsMs": {
+      "dumpEncryptMs": 235,
+      "provisionMs": 1169,
+      "decryptRestoreMs": 275,
+      "migrateMs": 1158,
+      "verifyMs": 58
+    },
+    "totalMs": 3146,
+    "migrations": "applied after restore; inventory unchanged",
+    "runtimeRole": "campus_app can read; cannot create schema objects",
+    "sourceUnchanged": true,
+    "rtoTargetSeconds": 14400,
+    "rpoTargetSeconds": 900,
+    "pitrVerified": false
+  },
+  "performance": {
+    "leaderboard": {
+      "p95": 19.511334,
+      "max": 56.849209,
+      "requests": 3001,
+      "errorRate": 0,
+      "dropped": 0,
+      "thresholds": {
+        "p(95)<300": false
+      }
+    },
+    "directory": {
+      "p95": 42.02,
+      "max": 170.201584,
+      "requests": 3001,
+      "errorRate": 0,
+      "dropped": 0
+    },
+    "csv": {
+      "p95": 216.5966672,
+      "max": 218.010959,
+      "requests": 5,
+      "errorRate": 0,
+      "dropped": 0,
+      "thresholds": {
+        "max<10000": false
+      }
+    }
+  },
+  "history": {
+    "seededTestRun": {
+      "failedFiles": 39,
+      "passedFiles": 101,
+      "failedTests": 146,
+      "passedTests": 1266,
+      "seconds": 82.03,
+      "resolution": "Guarded reset/migrate of isolated test DB; fixtures own their transactional data."
+    },
+    "firstPerformanceRun": {
+      "status": "failed before load",
+      "missing": ["SENTRY_DSN", "SENTRY_RELEASE", "SMTP_PASSWORD", "SMTP_USER"],
+      "resolution": "Production launcher and local-only configuration/collector; successful full rerun."
+    }
+  },
+  "finalHygiene": {
+    "baselineFiles": 971,
+    "unchangedFiles": 968,
+    "intentionallyChanged": ["perf/run.ts", "IMPLEMENTATION_STATUS.md", "PHASE_HANDOFF.md"],
+    "applicationOrConfigurationChanges": 0,
+    "performanceHarnessChanges": ["perf/run.ts", "perf/README.md"],
+    "sourceFingerprint": "11f2e4ddb36a617dbb96a2266b0c6f34b60a5a87c222ce67eebb7cd8457d987f",
+    "configuredSecretsChecked": 7,
+    "headAndIndexUnchanged": true,
+    "capturedLogsPrivacyScanned": 5,
+    "finalDevState": {
+      "students": 300,
+      "users": 0,
+      "sessions": 0
+    },
+    "ownedApplicationListenersStopped": true,
+    "restoreContainersRemoved": true
+  }
+}

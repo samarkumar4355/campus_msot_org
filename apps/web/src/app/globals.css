@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+/* Tailwind's `dark:` variant follows the `.dark` class (as in the legacy app), not the OS setting.
+   The class is set before first paint by the inline theme script (src/lib/theme.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens (plan.md §15.1). Values are hex so the contrast test (src/app/tokens.test.ts) can
+ * parse them; it checks every pair it lists, in both themes (text ≥ 4.5:1, UI elements ≥ 3:1).
+ * A token may alias another with var(--x) and nothing else.
+ *
+ * Legacy tokens (git show 9b79ad9:client/src/app/globals.css) keep their values. Placeholder brand:
+ * legacy indigo (OQ-26 not required). Note that the legacy dark `--primary` (#6366f1) is only 4.47:1
+ * with white text, so solid fills use `--primary-solid` and accent text uses `--accent-text`.
+ */
+:root {
+  color-scheme: light;
+
+  /* Legacy */
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card-bg: #f8fafc;
+  --card-border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --text-muted: #64748b;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+
+  /* Brand roles */
+  --primary-solid: #4f46e5;
+  --primary-solid-hover: #4338ca;
+  --on-primary: #ffffff;
+  --accent-text: #4f46e5;
+
+  /* Surfaces and elevation: borders first, shadows only for floating layers */
+  --surface: var(--background);
+  --surface-sunken: var(--card-bg);
+  --surface-raised: #ffffff;
+  --border-subtle: var(--card-border);
+  --border-strong: #64748b;
+  --overlay: rgba(15, 23, 42, 0.5);
+  --elevation-raised: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.1);
+  --elevation-overlay:
+    0 10px 15px -3px rgba(15, 23, 42, 0.12), 0 4px 6px -4px rgba(15, 23, 42, 0.1);
+
+  /* Focus */
+  --focus-ring: #4f46e5;
+
+  /* Semantic status (fg = text/icon, bg = fill, border = UI boundary) */
+  --success-fg: #166534;
+  --success-bg: #f0fdf4;
+  --success-border: #15803d;
+  --warning-fg: #92400e;
+  --warning-bg: #fffbeb;
+  --warning-border: #b45309;
+  --danger-fg: #991b1b;
+  --danger-bg: #fef2f2;
+  --danger-border: #dc2626;
+  --danger-solid: #b91c1c;
+  --on-danger: #ffffff;
+  --info-fg: #1e40af;
+  --info-bg: #eff6ff;
+  --info-border: #2563eb;
+  --neutral-fg: #334155;
+  --neutral-bg: #f1f5f9;
+  --neutral-border: #64748b;
+
+  /* Readiness categories (plan.md §12) */
+  --ready-fg: #065f46;
+  --ready-bg: #ecfdf5;
+  --ready-border: #059669;
+  --almost-fg: #854d0e;
+  --almost-bg: #fefce8;
+  --almost-border: #a16207;
+  --needs-work-fg: #9f1239;
+  --needs-work-bg: #fff1f2;
+  --needs-work-border: #e11d48;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Legacy */
+  --background: #090d16;
+  --foreground: #f8fafc;
+  --card-bg: #111827;
+  --card-border: #1f2937;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --text-muted: #94a3b8;
+  --nav-bg: rgba(9, 13, 22, 0.85);
+
+  /* Brand roles */
+  --primary-solid: #4f46e5;
+  --primary-solid-hover: #4338ca;
+  --on-primary: #ffffff;
+  --accent-text: #818cf8;
+
+  /* Surfaces and elevation */
+  --surface: var(--background);
+  --surface-sunken: var(--card-bg);
+  --surface-raised: #1f2937;
+  --border-subtle: var(--card-border);
+  --border-strong: #7c8aa0;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --elevation-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --elevation-overlay: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+
+  /* Focus */
+  --focus-ring: #818cf8;
+
+  /* Semantic status */
+  --success-fg: #86efac;
+  --success-bg: #052e16;
+  --success-border: #22c55e;
+  --warning-fg: #fcd34d;
+  --warning-bg: #451a03;
+  --warning-border: #f59e0b;
+  --danger-fg: #fca5a5;
+  --danger-bg: #450a0a;
+  --danger-border: #ef4444;
+  --danger-solid: #b91c1c;
+  --on-danger: #ffffff;
+  --info-fg: #93c5fd;
+  --info-bg: #172554;
+  --info-border: #3b82f6;
+  --neutral-fg: #cbd5e1;
+  --neutral-bg: #1e293b;
+  --neutral-border: #94a3b8;
+
+  /* Readiness categories */
+  --ready-fg: #6ee7b7;
+  --ready-bg: #022c22;
+  --ready-border: #10b981;
+  --almost-fg: #fde047;
+  --almost-bg: #422006;
+  --almost-border: #eab308;
+  --needs-work-fg: #fda4af;
+  --needs-work-bg: #4c0519;
+  --needs-work-border: #f43f5e;
+}
+
+/* Data states (plan.md §12.6) alias the semantic set, so they follow the theme automatically. */
+:root,
+.dark {
+  --state-ok-fg: var(--success-fg);
+  --state-ok-bg: var(--success-bg);
+  --state-ok-border: var(--success-border);
+  --state-stale-fg: var(--warning-fg);
+  --state-stale-bg: var(--warning-bg);
+  --state-stale-border: var(--warning-border);
+  --state-failed-fg: var(--danger-fg);
+  --state-failed-bg: var(--danger-bg);
+  --state-failed-border: var(--danger-border);
+  --state-pending-fg: var(--info-fg);
+  --state-pending-bg: var(--info-bg);
+  --state-pending-border: var(--info-border);
+  --state-not-linked-fg: var(--neutral-fg);
+  --state-not-linked-bg: var(--neutral-bg);
+  --state-not-linked-border: var(--neutral-border);
+}
+
+/* Static scales: the modular type scale 12/14/16/20/24/30/36 (plan.md §15.1) replaces Tailwind's,
+   so off-scale sizes (text-lg, text-5xl …) do not exist. Radius 6/10 px. */
+@theme {
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+
+  --radius-control: 6px;
+  --radius-card: 10px;
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-text-muted: var(--text-muted);
+  --color-nav-bg: var(--nav-bg);
+
+  --color-primary-solid: var(--primary-solid);
+  --color-primary-solid-hover: var(--primary-solid-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent-text: var(--accent-text);
+
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-raised: var(--surface-raised);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-overlay: var(--overlay);
+  --shadow-raised: var(--elevation-raised);
+  --shadow-overlay: var(--elevation-overlay);
+
+  --color-focus-ring: var(--focus-ring);
+
+  --color-success-fg: var(--success-fg);
+  --color-success-bg: var(--success-bg);
+  --color-success-border: var(--success-border);
+  --color-warning-fg: var(--warning-fg);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-border: var(--warning-border);
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-danger-solid: var(--danger-solid);
+  --color-on-danger: var(--on-danger);
+  --color-info-fg: var(--info-fg);
+  --color-info-bg: var(--info-bg);
+  --color-info-border: var(--info-border);
+  --color-neutral-fg: var(--neutral-fg);
+  --color-neutral-bg: var(--neutral-bg);
+  --color-neutral-border: var(--neutral-border);
+
+  --color-ready-fg: var(--ready-fg);
+  --color-ready-bg: var(--ready-bg);
+  --color-ready-border: var(--ready-border);
+  --color-almost-fg: var(--almost-fg);
+  --color-almost-bg: var(--almost-bg);
+  --color-almost-border: var(--almost-border);
+  --color-needs-work-fg: var(--needs-work-fg);
+  --color-needs-work-bg: var(--needs-work-bg);
+  --color-needs-work-border: var(--needs-work-border);
+
+  --color-state-ok-fg: var(--state-ok-fg);
+  --color-state-ok-bg: var(--state-ok-bg);
+  --color-state-ok-border: var(--state-ok-border);
+  --color-state-stale-fg: var(--state-stale-fg);
+  --color-state-stale-bg: var(--state-stale-bg);
+  --color-state-stale-border: var(--state-stale-border);
+  --color-state-failed-fg: var(--state-failed-fg);
+  --color-state-failed-bg: var(--state-failed-bg);
+  --color-state-failed-border: var(--state-failed-border);
+  --color-state-pending-fg: var(--state-pending-fg);
+  --color-state-pending-bg: var(--state-pending-bg);
+  --color-state-pending-border: var(--state-pending-border);
+  --color-state-not-linked-fg: var(--state-not-linked-fg);
+  --color-state-not-linked-bg: var(--state-not-linked-bg);
+  --color-state-not-linked-border: var(--state-not-linked-border);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  /* Tabular numerals wherever numbers are compared (plan.md §15.1); also the `tabular-nums` utility. */
+  table,
+  output,
+  data,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  :where(main a):not(:where(p a, .sr-only)) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+  }
+
+  :where(
+    button,
+    summary,
+    input:not([type="hidden"]),
+    select,
+    textarea,
+    label:has(> input[type="checkbox"], > input[type="radio"])
+  ) {
+    min-height: 1.5rem;
+    min-width: 1.5rem;
+  }
+}
+
+/* The legacy app animated every element's colours; keep that only for users who allow motion. */
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+}

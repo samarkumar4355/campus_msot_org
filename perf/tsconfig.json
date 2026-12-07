@@ -1,0 +1,5 @@
+{
+  "extends": "../packages/config/tsconfig.base.json",
+  "compilerOptions": { "types": ["node", "k6"], "lib": ["ES2022", "DOM"] },
+  "include": ["**/*.ts"]
+}

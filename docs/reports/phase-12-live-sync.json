@@ -1,0 +1,78 @@
+{
+  "verifiedLogin": "rishav-raj-genx",
+  "ownershipVerifiedAt": "2026-11-28T03:01:24.898Z",
+  "observedAt": "2026-11-28T03:03:20.801Z",
+  "runs": [
+    {
+      "login": "rishav-raj-genx",
+      "pass": "incremental",
+      "jobId": "dd0d79d8-44a2-44d4-a533-8ecf3766cee5",
+      "prs": 53,
+      "uniquePrs": 53,
+      "contributions365d": 874,
+      "restrictedContributions365d": 0,
+      "ownershipVerified": true,
+      "qualifying": 51,
+      "mergedExternalVerified": 24,
+      "asOf": "2026-11-28T03:02:53.000Z",
+      "incremental": true,
+      "fetchedPrs": 16
+    },
+    {
+      "login": "rishav-raj-genx",
+      "pass": "incremental",
+      "jobId": "9514f768-26e9-4ba0-a9ef-711f97adafac",
+      "prs": 53,
+      "uniquePrs": 53,
+      "contributions365d": 874,
+      "restrictedContributions365d": 0,
+      "ownershipVerified": true,
+      "qualifying": 51,
+      "mergedExternalVerified": 24,
+      "asOf": "2026-11-28T03:03:02.000Z",
+      "incremental": true,
+      "fetchedPrs": 16
+    },
+    {
+      "login": "Divyanshgupta2580",
+      "pass": "initial",
+      "jobId": "dd5d2c04-e8a0-43a0-a9d0-f19d4485c9fc",
+      "prs": 24,
+      "uniquePrs": 24,
+      "contributions365d": 681,
+      "restrictedContributions365d": 192,
+      "ownershipVerified": false,
+      "qualifying": 0,
+      "mergedExternalVerified": 0,
+      "asOf": "2026-11-28T03:03:08.000Z",
+      "incremental": false,
+      "fetchedPrs": 24
+    },
+    {
+      "login": "Divyanshgupta2580",
+      "pass": "incremental",
+      "jobId": "feaa94dd-e83d-4c88-9035-32720d78aaeb",
+      "prs": 24,
+      "uniquePrs": 24,
+      "contributions365d": 681,
+      "restrictedContributions365d": 192,
+      "ownershipVerified": false,
+      "qualifying": 0,
+      "mergedExternalVerified": 0,
+      "asOf": "2026-11-28T03:03:15.000Z",
+      "incremental": true,
+      "fetchedPrs": 1
+    }
+  ],
+  "bootstrapWorker": {
+    "id": "7984c961-c204-4132-b6f6-e9c88a1892c8",
+    "state": "completed",
+    "startedAt": "2026-11-28T03:02:22.148593+00:00",
+    "completedAt": "2026-11-28T03:02:30.045977+00:00",
+    "output": {
+      "prs": 53,
+      "incremental": false,
+      "contributions365d": 874
+    }
+  }
+}

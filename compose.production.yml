@@ -1,0 +1,51 @@
+name: campus-msot-production-local
+
+x-runtime: &runtime
+  NODE_ENV: production
+  APP_BASE_URL: ${APP_BASE_URL:?required}
+  DATABASE_URL: ${DATABASE_URL:?required}
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?required}
+  SMTP_HOST: ${SMTP_HOST:?required}
+  SMTP_PORT: ${SMTP_PORT:?required}
+  SMTP_USER: ${SMTP_USER:?required}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:?required}
+  MAIL_FROM: ${MAIL_FROM:?required}
+  GITHUB_OAUTH_CLIENT_ID: ${GITHUB_OAUTH_CLIENT_ID:?required}
+  GITHUB_OAUTH_CLIENT_SECRET: ${GITHUB_OAUTH_CLIENT_SECRET:?required}
+  GITHUB_SYNC_TOKEN: ${GITHUB_SYNC_TOKEN:-}
+  GITHUB_APP_ID: ${GITHUB_APP_ID:-}
+  GITHUB_APP_PRIVATE_KEY: ${GITHUB_APP_PRIVATE_KEY:-}
+  GITHUB_APP_INSTALLATION_ID: ${GITHUB_APP_INSTALLATION_ID:-}
+  SENTRY_DSN: ${SENTRY_DSN:?required}
+  SENTRY_RELEASE: ${SENTRY_RELEASE:?required}
+  SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-staging}
+  AUTH_TRUST_PROXY_HEADERS: "false"
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: campus-msot-web:local
+    environment: *runtime
+    ports: ["127.0.0.1:${WEB_PORT:-3400}:3000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 15s
+  worker:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    image: campus-msot-worker:local
+    environment: *runtime
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 15s

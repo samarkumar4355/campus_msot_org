@@ -1,0 +1,144 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks (format, lint, typecheck, test, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      # Integration tests (Phase 2+). CI-only throwaway credentials, not secrets.
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: msot
+          POSTGRES_PASSWORD: msot_ci_only
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U msot -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      mailpit:
+        image: axllent/mailpit:v1.34
+        ports:
+          - 1025:1025
+          - 8025:8025
+    env:
+      CAMPUS_OWNER_PASSWORD: campus_owner_ci_only
+      CAMPUS_APP_PASSWORD: campus_app_ci_only
+      TEST_DATABASE_URL: postgres://campus_app:campus_app_ci_only@localhost:5432/campus_msot_test
+      TEST_DATABASE_URL_MIGRATOR: postgres://campus_owner:campus_owner_ci_only@localhost:5432/campus_msot_test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # version comes from package.json "packageManager"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Generate disposable test signing key
+        run: echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      # Same roles and databases as local Compose (service containers cannot mount the init dir).
+      - name: Create campus DB roles and databases
+        run: >-
+          docker exec -i
+          -e CAMPUS_OWNER_PASSWORD -e CAMPUS_APP_PASSWORD
+          ${{ job.services.postgres.id }}
+          psql -U msot -d postgres -v ON_ERROR_STOP=1 -q
+          < infra/docker/postgres/init/01-campus-roles-and-databases.sql
+      - run: pnpm format:check
+      - run: pnpm audit --audit-level=high
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: |
+          set -o pipefail
+          pnpm test 2>&1 | tee /tmp/campus-msot-tests.log
+      - run: pnpm -F @campus-msot/core exec tsx scripts/scan-security-logs.ts /tmp/campus-msot-tests.log
+      - run: pnpm build
+
+  e2e:
+    name: E2E (Playwright, desktop + 390 px + template hardening)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      POSTGRES_USER: msot
+      POSTGRES_PASSWORD: msot_ci_only
+      CAMPUS_OWNER_PASSWORD: campus_owner_ci_only
+      CAMPUS_APP_PASSWORD: campus_app_ci_only
+      DATABASE_URL: postgres://campus_app:campus_app_ci_only@localhost:5432/campus_msot_dev
+      DATABASE_URL_MIGRATOR: postgres://campus_owner:campus_owner_ci_only@localhost:5432/campus_msot_dev
+      APP_BASE_URL: http://localhost:3100
+      SMTP_HOST: localhost
+      SMTP_PORT: 1025
+      MAIL_FROM: Campus MSOT <no-reply@mirai.test>
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Generate disposable test signing key
+        run: echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: docker compose up -d --wait
+      - run: pnpm db:migrate && pnpm db:seed:dev && pnpm db:seed:prod-bootstrap
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm -F web build
+      - run: |
+          set -o pipefail
+          pnpm e2e 2>&1 | tee /tmp/campus-msot-e2e.log
+        env:
+          CI: "true"
+      - run: pnpm -F @campus-msot/core exec tsx scripts/scan-security-logs.ts /tmp/campus-msot-e2e.log
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  images:
+    name: Build production ${{ matrix.app }} image
+    needs: [checks, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [web, worker]
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f "apps/$APP/Dockerfile" -t "campus-msot-$APP:ci" .
+        env:
+          APP: ${{ matrix.app }}
+
+  operations:
+    name: Backup and release script checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update && sudo apt-get install -y age shellcheck
+      - run: shellcheck scripts/backup/*.sh scripts/release/*.sh
+      - run: node --test scripts/backup/*.test.mjs scripts/release/*.test.mjs
