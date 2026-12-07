@@ -20,4 +20,5 @@ export * from "./landing";
 export * from "./exports";
 export * from "./community";
 export * from "./blogs";
+export * from "./practice";
 export * from "./products";

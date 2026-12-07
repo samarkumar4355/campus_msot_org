@@ -3,6 +3,8 @@ import { sanitizeNextPath } from "@campus-msot/core/url";
 export const PUBLIC_ROUTES = [
   "/",
   "/practice",
+  "/practice/questions",
+  "/practice/roadmaps",
   "/events",
   "/blogs",
   "/campus-blogs",
@@ -24,12 +26,11 @@ export const PUBLIC_ROUTES = [
 ] as const;
 
 /**
- * Reserved paths for the deferred Interview Practice milestone (prompts.md §12.1).
- * Exact `/practice` renders the public placeholder; all paths listed below redirect (307) to
- * `/practice`.
+ * Reserved paths for Interview Practice surfaces that are not implemented yet.
+ * The catalogue, track/topic outlines, and question/roadmap index previews render directly; paths
+ * listed below redirect (307) to `/practice`.
  */
 export const RESERVED_PRACTICE_ROUTES = [
-  "/practice/*",
   "/ide",
   "/ide/*",
   "/mock-tests*",
@@ -44,7 +45,6 @@ export function matchesPrefix(pathname: string, prefix: string): boolean {
 }
 
 export function isReservedPracticePath(pathname: string): boolean {
-  if (pathname.startsWith("/practice/")) return true;
   if (pathname === "/ide" || pathname.startsWith("/ide/")) return true;
   if (pathname.startsWith("/mock-tests")) return true;
   if (pathname.startsWith("/contests")) return true;

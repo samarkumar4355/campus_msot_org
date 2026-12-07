@@ -624,6 +624,38 @@ const BASE_ROUTE_MANIFEST: readonly RouteManifestEntry[] = [
     appFile: "hq/products/[slug]/page.tsx",
   },
   {
+    key: "route.public.practice_questions",
+    pattern: "/practice/questions",
+    samplePath: "/practice/questions",
+    zone: "public",
+    module: "practice",
+    appFile: "(public)/practice/questions/page.tsx",
+  },
+  {
+    key: "route.public.practice_roadmaps",
+    pattern: "/practice/roadmaps",
+    samplePath: "/practice/roadmaps",
+    zone: "public",
+    module: "practice",
+    appFile: "(public)/practice/roadmaps/page.tsx",
+  },
+  {
+    key: "route.public.practice_category",
+    pattern: "/practice/[category]",
+    samplePath: "/practice/system-design",
+    zone: "public",
+    module: "practice",
+    appFile: "(public)/practice/[category]/page.tsx",
+  },
+  {
+    key: "route.public.practice_topic",
+    pattern: "/practice/[category]/[topic]",
+    samplePath: "/practice/dsa/arrays-and-strings",
+    zone: "public",
+    module: "practice",
+    appFile: "(public)/practice/[category]/[topic]/page.tsx",
+  },
+  {
     key: "route.public.events",
     pattern: "/events",
     samplePath: "/events",
@@ -788,13 +820,6 @@ const BASE_ROUTE_MANIFEST: readonly RouteManifestEntry[] = [
   },
 
   // Reserved Interview Practice redirects (307 -> /practice in proxy.ts)
-  {
-    key: "route.practice.reserved_subpath",
-    pattern: "/practice/*",
-    samplePath: "/practice/dsa",
-    zone: "practice_reserved",
-    module: "practice",
-  },
   {
     key: "route.practice.reserved_ide",
     pattern: "/ide",

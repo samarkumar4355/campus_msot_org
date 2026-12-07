@@ -10,7 +10,7 @@
     "bootstrap:super-admin": "pnpm -F @campus-msot/core bootstrap:super-admin",
     "dev": "pnpm -r --parallel --if-present dev",
     "build": "pnpm -r --if-present build",
-    "lint": "eslint .",
+    "lint": "pnpm -F web exec next typegen && eslint .",
     "typecheck": "tsc -p tsconfig.json && tsc -p perf/tsconfig.json && pnpm -r --if-present typecheck",
     "test": "vitest run",
     "test:authz": "vitest run --project integration apps/web/test/authz/authz-matrix.int.test.ts apps/web/test/authz/security.int.test.ts apps/web/test/authz/audit-completeness.int.test.ts",

@@ -35,15 +35,20 @@ describe("routes and proxy next sanitizer", () => {
   it("keeps canonical public and reserved practice route constants", () => {
     expect(PUBLIC_ROUTES).toContain("/");
     expect(PUBLIC_ROUTES).toContain("/practice");
+    expect(PUBLIC_ROUTES).toContain("/practice/questions");
+    expect(PUBLIC_ROUTES).toContain("/practice/roadmaps");
     expect(PUBLIC_ROUTES).toContain("/events");
     expect(RESERVED_PRACTICE_ROUTES).toContain("/ide");
     expect(RESERVED_PRACTICE_ROUTES).toContain("/mock-tests*");
   });
 
-  it("matches reserved practice paths while keeping /practice itself as placeholder", () => {
+  it("keeps practice preview routes public while redirecting unfinished surfaces", () => {
     expect(isReservedPracticePath("/practice")).toBe(false);
-    expect(isReservedPracticePath("/practice/dsa")).toBe(true);
-    expect(isReservedPracticePath("/practice/questions/two-sum")).toBe(true);
+    expect(isReservedPracticePath("/practice/questions")).toBe(false);
+    expect(isReservedPracticePath("/practice/roadmaps")).toBe(false);
+    expect(isReservedPracticePath("/practice/dsa")).toBe(false);
+    expect(isReservedPracticePath("/practice/dsa/arrays-and-strings")).toBe(false);
+    expect(isReservedPracticePath("/practice/questions/two-sum")).toBe(false);
     expect(isReservedPracticePath("/ide")).toBe(true);
     expect(isReservedPracticePath("/ide/python")).toBe(true);
     expect(isReservedPracticePath("/mock-tests")).toBe(true);

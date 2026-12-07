@@ -532,6 +532,9 @@ describe("Field registry and project()", () => {
       club: schema.club,
       club_membership: schema.clubMembership,
       event: schema.event,
+      practice_category: schema.practiceCategory,
+      practice_topic: schema.practiceTopic,
+      practice_content_version: schema.practiceContentVersion,
     } as const;
 
     // Non-DTO auth/infrastructure/configuration tables explicitly excluded from FIELD_REGISTRY.
@@ -619,7 +622,13 @@ describe("Field registry and project()", () => {
       "category",
       "speakerName",
     ]);
-
+    const expectedPublicPracticeCategoryFields = new Set([
+      "id",
+      "slug",
+      "title",
+      "displayOrder",
+      "parentId",
+    ]);
     for (const [entity, defs] of Object.entries(FIELD_REGISTRY)) {
       for (const def of defs) {
         if (def.maxAudience === "anonymous") {
@@ -627,6 +636,10 @@ describe("Field registry and project()", () => {
             expect(expectedPublicCampusFields.has(def.key), `${entity}.${def.key}`).toBe(true);
           } else if (entity === "event") {
             expect(expectedPublicEventFields.has(def.key), `${entity}.${def.key}`).toBe(true);
+          } else if (entity === "practice_category") {
+            expect(expectedPublicPracticeCategoryFields.has(def.key), `${entity}.${def.key}`).toBe(
+              true,
+            );
           } else {
             throw new Error(`Unexpected anonymous maxAudience on ${entity}.${def.key}`);
           }
@@ -691,8 +704,36 @@ describe("Field registry and project()", () => {
     const clamped = allowedKeysFor("student", "members", {
       audiences: { "student.rollNo": "members", "student.phone": "anonymous" },
     });
+
     expect(clamped).not.toContain("rollNo");
     expect(clamped).not.toContain("phone");
+  });
+
+  it("keeps practice topics and content versions out of anonymous projections", () => {
+    const draftTopic = {
+      id: "topic-1",
+      slug: "arrays",
+      categoryId: "category-1",
+      title: "Arrays",
+      summary: "A draft topic",
+      bodyMd: "Unpublished content",
+      difficulty: "easy",
+      tags: ["dsa"],
+      status: "draft",
+      licence: "original",
+      sourceNote: "Internal rights review",
+      ownerReviewedAt: new Date("2026-12-07T10:00:00Z"),
+      ownerReviewedBy: "owner-1",
+      publishedVersionId: "version-1",
+    };
+
+    expect(project(draftTopic, "practice_topic", "anonymous")).toEqual({});
+    expect(project({ ...draftTopic, status: "published" }, "practice_topic", "anonymous")).toEqual(
+      {},
+    );
+    expect(
+      project({ body: { answerKey: "private" } }, "practice_content_version", "anonymous"),
+    ).toEqual({});
   });
 
   it("handles resume opt-in and public campus projection cleanly", () => {

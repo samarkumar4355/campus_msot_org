@@ -379,6 +379,8 @@ const ROUTE_IDENTIFIERS: Readonly<Record<string, string>> = {
   "route.admin.product_detail":
     "Product ID; every president reads it, only the owner's campus president sees edit controls",
   "route.hq.product_detail": "Product slug; HQ reads every product, read-only",
+  "route.public.practice_category": "Public practice category slug; unknown slugs return 404",
+  "route.public.practice_topic": "Public practice category/topic slugs; unknown slugs return 404",
   "route.public.campus": "Public allowlisted campus slug; crawler covers real and missing slugs",
   "route.public.event_detail":
     "Public allowlisted event slug; crawler checks public visibility and speaker consent",

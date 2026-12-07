@@ -659,6 +659,30 @@ const MATRIX_ROWS: readonly AuthzMatrixRow[] = [
   },
   { key: "route.public.practice", kind: "route", module: "practice", outcomes: PUBLIC_ALLOW_ALL },
   {
+    key: "route.public.practice_questions",
+    kind: "route",
+    module: "practice",
+    outcomes: PUBLIC_ALLOW_ALL,
+  },
+  {
+    key: "route.public.practice_roadmaps",
+    kind: "route",
+    module: "practice",
+    outcomes: PUBLIC_ALLOW_ALL,
+  },
+  {
+    key: "route.public.practice_category",
+    kind: "route",
+    module: "practice",
+    outcomes: PUBLIC_ALLOW_ALL,
+  },
+  {
+    key: "route.public.practice_topic",
+    kind: "route",
+    module: "practice",
+    outcomes: PUBLIC_ALLOW_ALL,
+  },
+  {
     key: "route.public.blogs",
     kind: "route",
     module: "blogs",
@@ -737,12 +761,6 @@ const MATRIX_ROWS: readonly AuthzMatrixRow[] = [
   },
 
   // ── Reserved Interview Practice redirect routes ────────────────────────────────────────────────
-  {
-    key: "route.practice.reserved_subpath",
-    kind: "route",
-    module: "practice",
-    outcomes: RESERVED_PRACTICE_REDIRECT_ALL,
-  },
   {
     key: "route.practice.reserved_ide",
     kind: "route",

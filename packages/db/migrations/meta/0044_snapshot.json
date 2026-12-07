@@ -1,5 +1,5 @@
 {
-  "id": "ec6d3a19-9e08-4987-a5d4-b8b1af7f537d",
+  "id": "3db83673-a8d4-4b5c-8749-8244da00cecf",
   "prevId": "4eb81f3f-0d21-4d33-88c4-f32c5c25801c",
   "version": "7",
   "dialect": "postgresql",
@@ -9407,6 +9407,421 @@
       },
       "isRLSEnabled": false
     },
+    "public.practice_category": {
+      "name": "practice_category",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "display_order": {
+          "name": "display_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "practice_category_parent_order_idx": {
+          "name": "practice_category_parent_order_idx",
+          "columns": [
+            {
+              "expression": "parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "display_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "practice_category_parent_id_practice_category_id_fk": {
+          "name": "practice_category_parent_id_practice_category_id_fk",
+          "tableFrom": "practice_category",
+          "tableTo": "practice_category",
+          "columnsFrom": [
+            "parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "practice_category_slug_key": {
+          "name": "practice_category_slug_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "practice_category_slug_format_check": {
+          "name": "practice_category_slug_format_check",
+          "value": "\"practice_category\".\"slug\" ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$' AND char_length(\"practice_category\".\"slug\") BETWEEN 2 AND 120"
+        },
+        "practice_category_title_check": {
+          "name": "practice_category_title_check",
+          "value": "char_length(trim(\"practice_category\".\"title\")) BETWEEN 1 AND 160"
+        },
+        "practice_category_display_order_check": {
+          "name": "practice_category_display_order_check",
+          "value": "\"practice_category\".\"display_order\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.practice_content_version": {
+      "name": "practice_content_version",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "entity_type": {
+          "name": "entity_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entity_id": {
+          "name": "entity_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "body": {
+          "name": "body",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_id": {
+          "name": "author_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "practice_content_version_author_id_user_id_fk": {
+          "name": "practice_content_version_author_id_user_id_fk",
+          "tableFrom": "practice_content_version",
+          "tableTo": "user",
+          "columnsFrom": [
+            "author_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "practice_content_version_entity_version_key": {
+          "name": "practice_content_version_entity_version_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "entity_type",
+            "entity_id",
+            "version"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "practice_content_version_version_check": {
+          "name": "practice_content_version_version_check",
+          "value": "\"practice_content_version\".\"version\" > 0"
+        },
+        "practice_content_version_entity_type_check": {
+          "name": "practice_content_version_entity_type_check",
+          "value": "char_length(trim(\"practice_content_version\".\"entity_type\")) BETWEEN 1 AND 80"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.practice_topic": {
+      "name": "practice_topic",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "category_id": {
+          "name": "category_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "summary": {
+          "name": "summary",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "body_md": {
+          "name": "body_md",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "''"
+        },
+        "difficulty": {
+          "name": "difficulty",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tags": {
+          "name": "tags",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::text[]"
+        },
+        "status": {
+          "name": "status",
+          "type": "practice_content_status",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'draft'"
+        },
+        "licence": {
+          "name": "licence",
+          "type": "practice_content_licence",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source_note": {
+          "name": "source_note",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "owner_reviewed_at": {
+          "name": "owner_reviewed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "owner_reviewed_by": {
+          "name": "owner_reviewed_by",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published_version_id": {
+          "name": "published_version_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "practice_topic_category_status_idx": {
+          "name": "practice_topic_category_status_idx",
+          "columns": [
+            {
+              "expression": "category_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "practice_topic_category_id_practice_category_id_fk": {
+          "name": "practice_topic_category_id_practice_category_id_fk",
+          "tableFrom": "practice_topic",
+          "tableTo": "practice_category",
+          "columnsFrom": [
+            "category_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "practice_topic_owner_reviewed_by_user_id_fk": {
+          "name": "practice_topic_owner_reviewed_by_user_id_fk",
+          "tableFrom": "practice_topic",
+          "tableTo": "user",
+          "columnsFrom": [
+            "owner_reviewed_by"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "practice_topic_published_version_id_practice_content_version_id_fk": {
+          "name": "practice_topic_published_version_id_practice_content_version_id_fk",
+          "tableFrom": "practice_topic",
+          "tableTo": "practice_content_version",
+          "columnsFrom": [
+            "published_version_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "practice_topic_slug_key": {
+          "name": "practice_topic_slug_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "practice_topic_slug_format_check": {
+          "name": "practice_topic_slug_format_check",
+          "value": "\"practice_topic\".\"slug\" ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$' AND char_length(\"practice_topic\".\"slug\") BETWEEN 2 AND 180"
+        },
+        "practice_topic_title_check": {
+          "name": "practice_topic_title_check",
+          "value": "char_length(trim(\"practice_topic\".\"title\")) BETWEEN 1 AND 200"
+        },
+        "practice_topic_summary_check": {
+          "name": "practice_topic_summary_check",
+          "value": "char_length(trim(\"practice_topic\".\"summary\")) BETWEEN 1 AND 500"
+        },
+        "practice_topic_difficulty_check": {
+          "name": "practice_topic_difficulty_check",
+          "value": "\"practice_topic\".\"difficulty\" IS NULL OR \"practice_topic\".\"difficulty\" IN ('easy', 'medium', 'hard')"
+        },
+        "practice_topic_published_review_check": {
+          "name": "practice_topic_published_review_check",
+          "value": "\"practice_topic\".\"status\" <> 'published' OR (\n        \"practice_topic\".\"published_version_id\" IS NOT NULL AND\n        char_length(trim(\"practice_topic\".\"body_md\")) > 0 AND\n        \"practice_topic\".\"licence\" IS NOT NULL AND\n        \"practice_topic\".\"source_note\" IS NOT NULL AND char_length(trim(\"practice_topic\".\"source_note\")) > 0 AND\n        \"practice_topic\".\"owner_reviewed_at\" IS NOT NULL AND\n        \"practice_topic\".\"owner_reviewed_by\" IS NOT NULL\n      )"
+        },
+        "practice_topic_owner_review_pair_check": {
+          "name": "practice_topic_owner_review_pair_check",
+          "value": "(\"practice_topic\".\"owner_reviewed_at\" IS NULL) = (\"practice_topic\".\"owner_reviewed_by\" IS NULL)"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "public.product": {
       "name": "product",
       "schema": "",
@@ -9784,335 +10199,6 @@
       },
       "isRLSEnabled": false
     },
-    "public.product_report": {
-      "name": "product_report",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "product_id": {
-          "name": "product_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "review_id": {
-          "name": "review_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "reporter_student_id": {
-          "name": "reporter_student_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "reason": {
-          "name": "reason",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "note": {
-          "name": "note",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "resolved_at": {
-          "name": "resolved_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "resolved_by": {
-          "name": "resolved_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "resolution": {
-          "name": "resolution",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "product_report_open_idx": {
-          "name": "product_report_open_idx",
-          "columns": [
-            {
-              "expression": "product_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "where": "\"product_report\".\"resolved_at\" IS NULL",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "product_report_product_id_product_id_fk": {
-          "name": "product_report_product_id_product_id_fk",
-          "tableFrom": "product_report",
-          "tableTo": "product",
-          "columnsFrom": [
-            "product_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "product_report_review_id_product_review_id_fk": {
-          "name": "product_report_review_id_product_review_id_fk",
-          "tableFrom": "product_report",
-          "tableTo": "product_review",
-          "columnsFrom": [
-            "review_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "product_report_reporter_student_id_student_id_fk": {
-          "name": "product_report_reporter_student_id_student_id_fk",
-          "tableFrom": "product_report",
-          "tableTo": "student",
-          "columnsFrom": [
-            "reporter_student_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        },
-        "product_report_resolved_by_user_id_fk": {
-          "name": "product_report_resolved_by_user_id_fk",
-          "tableFrom": "product_report",
-          "tableTo": "user",
-          "columnsFrom": [
-            "resolved_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "product_report_reason_check": {
-          "name": "product_report_reason_check",
-          "value": "\"product_report\".\"reason\" IN ('spam','offensive','fake','other')"
-        },
-        "product_report_note_check": {
-          "name": "product_report_note_check",
-          "value": "\"product_report\".\"note\" IS NULL OR char_length(\"product_report\".\"note\") <= 500"
-        },
-        "product_report_resolution_check": {
-          "name": "product_report_resolution_check",
-          "value": "(\"product_report\".\"resolved_at\" IS NULL) = (\"product_report\".\"resolution\" IS NULL) AND (\"product_report\".\"resolution\" IS NULL OR \"product_report\".\"resolution\" IN ('hidden','dismissed'))"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "public.product_review": {
-      "name": "product_review",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "product_id": {
-          "name": "product_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "student_id": {
-          "name": "student_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "rating": {
-          "name": "rating",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "body": {
-          "name": "body",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "reply": {
-          "name": "reply",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "replied_at": {
-          "name": "replied_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "hidden_at": {
-          "name": "hidden_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "hidden_by": {
-          "name": "hidden_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "product_review_product_idx": {
-          "name": "product_review_product_idx",
-          "columns": [
-            {
-              "expression": "product_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "product_review_product_id_product_id_fk": {
-          "name": "product_review_product_id_product_id_fk",
-          "tableFrom": "product_review",
-          "tableTo": "product",
-          "columnsFrom": [
-            "product_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "product_review_student_id_student_id_fk": {
-          "name": "product_review_student_id_student_id_fk",
-          "tableFrom": "product_review",
-          "tableTo": "student",
-          "columnsFrom": [
-            "student_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        },
-        "product_review_hidden_by_user_id_fk": {
-          "name": "product_review_hidden_by_user_id_fk",
-          "tableFrom": "product_review",
-          "tableTo": "user",
-          "columnsFrom": [
-            "hidden_by"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "product_review_student_key": {
-          "name": "product_review_student_key",
-          "nullsNotDistinct": false,
-          "columns": [
-            "product_id",
-            "student_id"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "product_review_rating_check": {
-          "name": "product_review_rating_check",
-          "value": "\"product_review\".\"rating\" BETWEEN 1 AND 5"
-        },
-        "product_review_body_check": {
-          "name": "product_review_body_check",
-          "value": "char_length(trim(\"product_review\".\"body\")) BETWEEN 1 AND 2000"
-        },
-        "product_review_reply_check": {
-          "name": "product_review_reply_check",
-          "value": "\"product_review\".\"reply\" IS NULL OR char_length(trim(\"product_review\".\"reply\")) BETWEEN 1 AND 2000"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "public.product_screenshot": {
       "name": "product_screenshot",
       "schema": "",
@@ -10188,98 +10274,6 @@
         "product_screenshot_position_check": {
           "name": "product_screenshot_position_check",
           "value": "\"product_screenshot\".\"position\" BETWEEN 0 AND 4"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "public.product_vote": {
-      "name": "product_vote",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "product_id": {
-          "name": "product_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "student_id": {
-          "name": "student_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "value": {
-          "name": "value",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "product_vote_product_id_product_id_fk": {
-          "name": "product_vote_product_id_product_id_fk",
-          "tableFrom": "product_vote",
-          "tableTo": "product",
-          "columnsFrom": [
-            "product_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "product_vote_student_id_student_id_fk": {
-          "name": "product_vote_student_id_student_id_fk",
-          "tableFrom": "product_vote",
-          "tableTo": "student",
-          "columnsFrom": [
-            "student_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "product_vote_student_key": {
-          "name": "product_vote_student_key",
-          "nullsNotDistinct": false,
-          "columns": [
-            "product_id",
-            "student_id"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "product_vote_value_check": {
-          "name": "product_vote_value_check",
-          "value": "\"product_vote\".\"value\" IN (-1, 1)"
         }
       },
       "isRLSEnabled": false
@@ -10418,6 +10412,25 @@
       "values": [
         "api",
         "manual"
+      ]
+    },
+    "public.practice_content_licence": {
+      "name": "practice_content_licence",
+      "schema": "public",
+      "values": [
+        "original",
+        "cc-by",
+        "licensed",
+        "other"
+      ]
+    },
+    "public.practice_content_status": {
+      "name": "practice_content_status",
+      "schema": "public",
+      "values": [
+        "draft",
+        "in_review",
+        "published"
       ]
     },
     "public.student_status": {

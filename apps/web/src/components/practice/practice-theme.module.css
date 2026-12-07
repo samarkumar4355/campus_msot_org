@@ -1,0 +1,125 @@
+.frame {
+  --practice-navy: #102a43;
+  --practice-blue: #1f5a7a;
+  --practice-blue-soft: #e8f1f7;
+  --practice-tile-ink: #102a43;
+  --practice-accent: #edbd78;
+  --practice-border: #d7e1e9;
+  --practice-surface: #ffffff;
+  --practice-surface-soft: #f4f8fb;
+  --practice-text: #173047;
+  --practice-muted: #52677a;
+  --practice-copy-on-navy: #dce7f0;
+  --practice-paper: #ffffff;
+}
+
+:global(.dark) .frame {
+  --practice-navy: #0c1e30;
+  --practice-blue: #9ac9eb;
+  --practice-blue-soft: #1a3043;
+  --practice-tile-ink: #eaf3fa;
+  --practice-accent: #f0c47f;
+  --practice-border: #304357;
+  --practice-surface: #111f2e;
+  --practice-surface-soft: #142638;
+  --practice-text: #edf3f8;
+  --practice-muted: #b6c4d2;
+  --practice-copy-on-navy: #dce7f0;
+  --practice-paper: #f7fafc;
+}
+
+.navyPanel {
+  background-color: var(--practice-navy);
+  color: var(--practice-paper);
+}
+
+.heroCopy {
+  color: var(--practice-copy-on-navy);
+}
+
+.heroEyebrow,
+.heroAccent {
+  color: var(--practice-accent);
+}
+
+.heroPill {
+  border: 1px solid rgb(255 255 255 / 28%);
+  background-color: rgb(255 255 255 / 8%);
+  color: var(--practice-paper);
+}
+
+.previewPill {
+  border: 1px solid var(--practice-border);
+  background-color: var(--practice-blue-soft);
+  color: var(--practice-blue);
+}
+
+.lightButton {
+  background-color: var(--practice-paper);
+  color: var(--practice-navy);
+}
+
+.lightButton:hover {
+  background-color: var(--practice-blue-soft);
+}
+
+.heroLink {
+  color: var(--practice-paper);
+  text-decoration-color: var(--practice-accent);
+}
+
+.softPanel {
+  background-color: var(--practice-surface-soft);
+  border-color: var(--practice-border);
+}
+
+.card {
+  background-color: var(--practice-surface);
+  border-color: var(--practice-border);
+}
+
+.card:hover {
+  border-color: var(--practice-blue);
+}
+
+.ink {
+  color: var(--practice-text);
+}
+
+.muted {
+  color: var(--practice-muted);
+}
+
+.blueText {
+  color: var(--practice-blue);
+}
+
+.blueTile {
+  background-color: var(--practice-blue-soft);
+  color: var(--practice-tile-ink);
+}
+
+.coverShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgb(16 42 67 / 55%) 100%);
+  pointer-events: none;
+}
+
+.coverBadge {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 9999px;
+  background-color: rgb(16 42 67 / 78%);
+  color: #ffffff;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+}
+
+.divider {
+  border-color: var(--practice-border);
+}

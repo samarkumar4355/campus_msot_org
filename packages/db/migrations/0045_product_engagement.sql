@@ -55,6 +55,7 @@ ALTER TABLE "product_vote" ADD CONSTRAINT "product_vote_product_id_product_id_fk
 ALTER TABLE "product_vote" ADD CONSTRAINT "product_vote_student_id_student_id_fk" FOREIGN KEY ("student_id") REFERENCES "public"."student"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "product_report_open_idx" ON "product_report" USING btree ("product_id") WHERE "product_report"."resolved_at" IS NULL;--> statement-breakpoint
 CREATE INDEX "product_review_product_idx" ON "product_review" USING btree ("product_id","created_at");--> statement-breakpoint
+--> statement-breakpoint
 GRANT SELECT, INSERT, UPDATE, DELETE ON product_vote, product_review, product_report TO campus_app;--> statement-breakpoint
 CREATE TRIGGER product_vote_set_updated_at BEFORE UPDATE ON product_vote FOR EACH ROW EXECUTE FUNCTION set_updated_at();--> statement-breakpoint
 CREATE TRIGGER product_review_set_updated_at BEFORE UPDATE ON product_review FOR EACH ROW EXECUTE FUNCTION set_updated_at();--> statement-breakpoint
