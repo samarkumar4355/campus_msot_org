@@ -27,7 +27,7 @@ interface TestUrls {
   migrator: string;
 }
 
-/** Validated test URLs. Throws a helpful error if they are missing or not a local `_test` DB. */
+/** Validated test URLs. Throws a helpful error if they are missing or not an allowed `_test` DB. */
 export function testDatabaseUrls(): TestUrls {
   const env = loadServerEnv();
   const runtime = env.TEST_DATABASE_URL;
@@ -35,7 +35,7 @@ export function testDatabaseUrls(): TestUrls {
   if (!runtime || !migrator) {
     throw new Error(
       "Integration tests need TEST_DATABASE_URL and TEST_DATABASE_URL_MIGRATOR (see .env.example) " +
-        "and a running database (`docker compose up -d`).",
+        "pointing at the Supabase TEST project (docs/setup/supabase.md).",
     );
   }
   const a = assertLocalDisposableDatabase(runtime, { allowed: "test-only" });

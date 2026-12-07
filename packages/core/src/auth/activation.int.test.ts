@@ -253,7 +253,7 @@ describe("P6-AC-1, P6-AC-2, P6-AC-4 student activation request", () => {
       const reachable = await isMailpitReachable();
       if (!reachable) {
         if (process.env.CI) return;
-        throw new Error(`Mailpit is not reachable at ${MAILPIT_BASE}; run docker compose up -d`);
+        throw new Error(`Mailpit is not reachable at ${MAILPIT_BASE}; start it with "mailpit"`);
       }
 
       const campus = await makeCampus(db);

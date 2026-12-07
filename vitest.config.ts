@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "vitest/config";
 
-// One .env at the repo root serves web, worker, Compose and tests. Variables that are already set
+// One .env at the repo root serves web, worker and tests. Variables that are already set
 // (CI, the shell) are never overridden.
 if (existsSync(".env")) process.loadEnvFile(".env");
 
@@ -14,9 +14,10 @@ if (existsSync(".env")) process.loadEnvFile(".env");
  * - unit: fast, no I/O. Files named `*.test.ts` under apps/* and packages/*.
  * - dom: React component tests (`*.test.tsx` in apps/web) in jsdom with Testing Library, jest-dom
  *   matchers and axe (setup: apps/web/test/setup-dom.ts).
- * - integration: `*.int.test.ts`, against the Docker Postgres test database (TEST_DATABASE_URL as
- *   campus_app). The global setup migrates it once per run; tests isolate state with
- *   `withRollback` from `@campus-msot/db/test-harness`. Needs `docker compose up -d`.
+ * - integration: `*.int.test.ts`, against the Supabase TEST project's campus_msot_test database
+ *   (TEST_DATABASE_URL as campus_app; CI uses a Postgres service instead). The global setup
+ *   migrates it once per run; tests isolate state with `withRollback` from
+ *   `@campus-msot/db/test-harness`. Some also need Mailpit running (`mailpit`).
  * Playwright specs live in e2e/ and are never collected by Vitest.
  */
 export default defineConfig({

@@ -10,7 +10,7 @@ interface Context {
   readonly memberCookie: string;
   readonly expectedRows: number;
 }
-const context = JSON.parse(open("/data/context.json")) as Context;
+const context = JSON.parse(open(__ENV.CONTEXT_FILE ?? "")) as Context;
 const workload = __ENV.WORKLOAD;
 if (!["leaderboard", "directory", "csv"].includes(workload ?? ""))
   throw new Error("Choose WORKLOAD leaderboard, directory or csv.");
