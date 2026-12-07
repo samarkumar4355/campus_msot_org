@@ -8,6 +8,10 @@
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 
 import { campusCondition, getDb, schema, type Executor } from "@campus-msot/db";
+import {
+  fetchGithubPublicProfile,
+  type GithubPublicProfileResult,
+} from "@campus-msot/integrations/github";
 
 import {
   ForbiddenError,
@@ -30,6 +34,7 @@ const {
   campus,
   certificate,
   codingMetricsCurrent,
+  codingMetricsHistory,
   enrolment,
   externalAccount,
   fieldVisibilityOverride,
@@ -64,6 +69,11 @@ export interface MemberProfileLink {
   readonly url: string;
 }
 
+export interface ActivityHeatmapDay {
+  readonly date: string;
+  readonly count: number;
+}
+
 export interface MemberCodingCard {
   readonly platform: CodingDetailPlatform;
   readonly handle: string | null;
@@ -78,11 +88,20 @@ export interface MemberCodingCard {
   readonly solvedMedium: number | null;
   readonly solvedHard: number | null;
   readonly contestsCount: number | null;
+  readonly globalRank: number | null;
   readonly streakCurrent: number | null;
+  readonly streakMax: number | null;
+  readonly lastContestDelta: number | null;
   readonly problemPoints: number | null;
   readonly source: "api" | "manual" | null;
   readonly asOf: Date | null;
   readonly lastSuccessAt: Date | null;
+  readonly history: readonly {
+    readonly at: Date;
+    readonly rating: number | null;
+    readonly solvedTotal: number | null;
+  }[];
+  readonly activityHeatmap?: readonly ActivityHeatmapDay[] | null;
 }
 
 export interface MemberOpenSourceSummary {
@@ -116,6 +135,8 @@ export interface MemberOpenSourceSummary {
     readonly htmlUrl: string;
     readonly count: number;
   }[];
+  readonly publicProfile: GithubPublicProfileResult | null;
+  readonly activityHeatmap?: readonly ActivityHeatmapDay[] | null;
 }
 
 export interface MemberProjectCard {
@@ -287,6 +308,7 @@ export async function getStudentMemberProfile(
       githubActivityRows,
       qualifyingPrRows,
       verifiedWorkRows,
+      codingHistoryRows,
     ] = await Promise.all([
       getHqFieldAudiences(db),
       db
@@ -334,7 +356,10 @@ export async function getStudentMemberProfile(
           solvedMedium: codingMetricsCurrent.solvedMedium,
           solvedHard: codingMetricsCurrent.solvedHard,
           contestsCount: codingMetricsCurrent.contestsCount,
+          globalRank: codingMetricsCurrent.globalRank,
           streakCurrent: codingMetricsCurrent.streakCurrent,
+          streakMax: codingMetricsCurrent.streakMax,
+          lastContestDelta: codingMetricsCurrent.lastContestDelta,
           problemPoints: codingMetricsCurrent.problemPoints,
           source: codingMetricsCurrent.source,
           asOf: codingMetricsCurrent.asOf,
@@ -406,6 +431,17 @@ export async function getStudentMemberProfile(
           ),
         )
         .orderBy(desc(workItem.verifiedAt), desc(workItem.createdAt), workItem.id),
+      db
+        .select({
+          platform: codingMetricsHistory.platform,
+          rating: codingMetricsHistory.rating,
+          solvedTotal: codingMetricsHistory.solvedTotal,
+          capturedAt: codingMetricsHistory.capturedAt,
+        })
+        .from(codingMetricsHistory)
+        .where(eq(codingMetricsHistory.studentId, studentId))
+        .orderBy(desc(codingMetricsHistory.capturedAt))
+        .limit(260),
     ]);
 
     const studentAudiences: Record<string, FieldAudienceCeiling> = {};
@@ -542,6 +578,23 @@ export async function getStudentMemberProfile(
           )
         : {};
       const state: MemberSyncState = acc ? (acc.syncStatus ?? "pending_first_sync") : "not_linked";
+      const history = acc
+        ? codingHistoryRows
+            .filter((row) => row.platform === platform)
+            .map((row) => {
+              const projected = project(row, "coding_metrics_history", "members", visibility);
+              return {
+                at: asDate(projected.capturedAt),
+                rating: numOrNull(projected.rating),
+                solvedTotal: numOrNull(projected.solvedTotal),
+              };
+            })
+            .filter(
+              (row): row is { at: Date; rating: number | null; solvedTotal: number | null } =>
+                row.at !== null,
+            )
+            .reverse()
+        : [];
       return {
         platform,
         handle: acc?.handle ?? null,
@@ -556,11 +609,15 @@ export async function getStudentMemberProfile(
         solvedMedium: numOrNull(pm.solvedMedium),
         solvedHard: numOrNull(pm.solvedHard),
         contestsCount: numOrNull(pm.contestsCount),
+        globalRank: numOrNull(pm.globalRank),
         streakCurrent: numOrNull(pm.streakCurrent),
+        streakMax: numOrNull(pm.streakMax),
+        lastContestDelta: numOrNull(pm.lastContestDelta),
         problemPoints: numOrNull(pm.problemPoints),
         source: pm.source === "api" || pm.source === "manual" ? pm.source : null,
         asOf: asDate(pm.asOf),
         lastSuccessAt: acc?.lastSuccessAt ?? null,
+        history,
       };
     });
 
@@ -610,12 +667,17 @@ export async function getStudentMemberProfile(
       }
     }
 
+    const publicProfile = githubAcc?.handle
+      ? await fetchGithubPublicProfile(githubAcc.handle)
+      : null;
+
     const openSource: MemberOpenSourceSummary = {
       handle: githubAcc?.handle ?? null,
       profileUrl: githubUrl,
       ownershipVerified: githubAcc?.ownershipVerified ?? false,
       state: githubAcc ? (githubAcc.syncStatus ?? "pending_first_sync") : "not_linked",
       lastSuccessAt: githubAcc?.lastSuccessAt ?? null,
+      publicProfile,
       metrics:
         rawOssMetrics &&
         typeof rawOssMetrics.totalQualifying === "number" &&
