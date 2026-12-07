@@ -1,13 +1,22 @@
 import Link from "next/link";
 
 import { scopeFor } from "@campus-msot/core/authz";
+import { listOpenProductReports } from "@campus-msot/core/products";
 
+import { ResolveReportForm } from "@/components/products/product-engagement-forms";
 import { ProductFilterForm, ProductGrid } from "@/components/products/product-views";
 import { Notice } from "@/components/ui/notice";
 import { loadProductList, productFilters, type ProductSearchParams } from "@/lib/products-page";
 import { checkAdminZoneAccess } from "@/lib/zone-guards";
 
 export const metadata = { title: "Products · Campus Admin" };
+
+const REASONS: Readonly<Record<string, string>> = {
+  spam: "Spam",
+  offensive: "Offensive",
+  fake: "Fake or misleading",
+  other: "Other",
+};
 
 /** All campuses' products; the president edits, hides or deletes their own campus's. */
 export default async function AdminProductsPage({
@@ -21,6 +30,7 @@ export default async function AdminProductsPage({
   const mine = params.mine === "1";
   const scope = await scopeFor(access.data.viewer, "products", "read");
   const ownCampusId = scope.campusIds === "all" ? undefined : scope.campusIds[0];
+  const reports = await listOpenProductReports(scope);
   const { products, campuses, imageUrls } = await loadProductList(
     scope,
     productFilters(mine && ownCampusId ? { ...params, campus: ownCampusId } : params),
@@ -35,6 +45,41 @@ export default async function AdminProductsPage({
         </p>
       </header>
       {params.saved === "deleted" ? <Notice>Product deleted.</Notice> : null}
+      {params.saved === "report" ? <Notice>Report handled.</Notice> : null}
+      <section id="reports" className="flex flex-col gap-3">
+        <h2 className="text-xl font-semibold">Open reports ({reports.length})</h2>
+        {reports.length ? (
+          <ul className="flex flex-col gap-3">
+            {reports.map((report) => (
+              <li
+                key={report.id}
+                className="flex min-w-0 flex-col gap-2 rounded-card border border-border-subtle bg-card-bg p-4"
+              >
+                <p className="font-medium [overflow-wrap:anywhere]">
+                  <Link className="underline" href={`/admin/products/${report.productId}`}>
+                    {report.productName}
+                  </Link>{" "}
+                  · {report.reviewId ? "a review" : "the product"} · {REASONS[report.reason]}
+                </p>
+                {report.reviewBody ? (
+                  <p className="text-sm whitespace-pre-wrap text-text-muted [overflow-wrap:anywhere]">
+                    Review: {report.reviewBody}
+                  </p>
+                ) : null}
+                {report.note ? (
+                  <p className="text-sm [overflow-wrap:anywhere]">Note: {report.note}</p>
+                ) : null}
+                <ResolveReportForm
+                  reportId={report.id}
+                  targetLabel={report.reviewId ? "review" : "product"}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-text-muted">No open reports for {access.data.campusName}.</p>
+        )}
+      </section>
       <nav aria-label="Which campus" className="flex gap-3">
         <Link
           aria-current={!mine ? "page" : undefined}

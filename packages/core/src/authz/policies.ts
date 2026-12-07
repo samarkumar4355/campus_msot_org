@@ -366,6 +366,12 @@ export const ACTION_POLICIES: Readonly<Record<Action, ActionPolicy>> = {
     module: "products",
     allowedRoles: ["campus_admin"],
   },
+  // Votes, reviews and reports: any student on any campus, never on their own or team product.
+  "products:engage": {
+    module: "products",
+    allowedRoles: ["student"],
+    openToAllCampuses: true,
+  },
 };
 
 function deny(layer: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8, reason: DenyReason, message: string): Decision {

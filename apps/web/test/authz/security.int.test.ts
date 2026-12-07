@@ -157,6 +157,11 @@ const SELF_RESOURCES = new Set([
   "work.delete",
   "work.edit",
 ]);
+/**
+ * Open to students on every campus by design (votes, reviews and reports on any campus's product),
+ * so a campus J student acting on a campus G product is an authorized control, not an IDOR.
+ */
+const CROSS_CAMPUS_ACTIONS = new Set(["product.vote", "product.review_save", "product.report"]);
 class CaseRollback extends Error {}
 
 async function isolated(tx: Tx, run: (sp: Tx) => Promise<void>): Promise<void> {
@@ -1005,7 +1010,10 @@ describe("Phase 24 security inventory", () => {
                   (SELF_RESOURCES.has(key) && actor !== owner)
                 ) {
                   const sameCampusMember =
-                    !SELF_RESOURCES.has(key) && actor === "stuJ1" && owner === "stuG1";
+                    !SELF_RESOURCES.has(key) &&
+                    !CROSS_CAMPUS_ACTIONS.has(key) &&
+                    actor === "stuJ1" &&
+                    owner === "stuG1";
                   if (actor === "caJ" || SELF_RESOURCES.has(key) || sameCampusMember) {
                     const target = atPath(original, selector.path);
                     const replacement = typeof target === "string" ? target : world.campuses.G.id;

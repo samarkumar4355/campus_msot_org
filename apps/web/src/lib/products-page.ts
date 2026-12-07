@@ -25,6 +25,7 @@ export function productFilters(values: ProductFilterValues, mine = false): Produ
     ...(isProductStage(values.stage) ? { stage: values.stage } : {}),
     ...(values.tag?.trim() ? { tag: values.tag.trim().slice(0, 30) } : {}),
     ...(mine ? { mine: true } : {}),
+    ...(values.sort === "top" || values.sort === "reviewed" ? { sort: values.sort } : {}),
   };
 }
 

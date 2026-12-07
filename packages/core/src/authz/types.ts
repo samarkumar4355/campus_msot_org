@@ -168,7 +168,8 @@ export type Action =
   | "meetings:manage"
   | "products:read"
   | "products:mutate_own"
-  | "products:moderate";
+  | "products:moderate"
+  | "products:engage";
 
 export type Capability =
   "anonymous" | "student" | "campus_admin" | "super_admin" | "content_editor";

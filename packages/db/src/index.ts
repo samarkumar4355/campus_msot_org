@@ -17,8 +17,10 @@ export { EVENT_CATEGORIES, EVENT_VISIBILITIES } from "./schema/events";
 export { CLUB_CATEGORIES, CLUB_MEMBER_ROLES, type ClubMentor } from "./schema/clubs";
 export {
   PRODUCT_CATEGORIES,
+  PRODUCT_REPORT_REASONS,
   PRODUCT_STAGES,
   type ProductCategory,
+  type ProductReportReason,
   type ProductStage,
   type ProductStatus,
 } from "./schema/products";

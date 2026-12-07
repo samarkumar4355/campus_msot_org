@@ -570,6 +570,9 @@ describe("Field registry and project()", () => {
       "product",
       "product_screenshot",
       "product_member",
+      "product_vote",
+      "product_review",
+      "product_report",
     ]);
 
     const registeredTableSet = new Set<string>(

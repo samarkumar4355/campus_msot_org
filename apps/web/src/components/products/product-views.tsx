@@ -37,6 +37,30 @@ export interface ProductFilterValues {
   readonly category?: string;
   readonly stage?: string;
   readonly tag?: string;
+  readonly sort?: string;
+}
+
+const SORT_OPTIONS = [
+  { value: "newest", label: "Newest" },
+  { value: "top", label: "Top voted" },
+  { value: "reviewed", label: "Most reviewed" },
+];
+
+/** "▲ 12 · ★ 4.5 (8 reviews)" */
+export function ProductStats({
+  product,
+}: {
+  readonly product: Pick<ProductCard, "score" | "reviewCount" | "averageRating">;
+}) {
+  return (
+    <p className="text-sm text-text-muted">
+      <span aria-label={`Score ${product.score}`}>▲ {product.score}</span>
+      {" · "}
+      {product.reviewCount
+        ? `★ ${product.averageRating ?? "-"} (${product.reviewCount} ${product.reviewCount === 1 ? "review" : "reviews"})`
+        : "No reviews yet"}
+    </p>
+  );
 }
 
 /** Search and filters as a plain GET form, so results are shareable links. */
@@ -96,6 +120,16 @@ export function ProductFilterForm({
         Tech tag
         <input name="tag" defaultValue={values.tag} placeholder="e.g. React" className={control} />
       </label>
+      <label className="flex flex-col gap-1 text-sm">
+        Sort
+        <select name="sort" defaultValue={values.sort ?? "newest"} className={control}>
+          {SORT_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </label>
       {extra}
       <button
         type="submit"
@@ -144,6 +178,7 @@ export function ProductGrid({
             <span className={pill}>{STAGE_LABELS[product.stage]}</span>
             {product.status === "hidden" ? <span className={pill}>Hidden</span> : null}
           </div>
+          <ProductStats product={product} />
           <p className="mt-auto text-xs text-text-muted">
             {product.ownerName} · {product.campusName}
           </p>
